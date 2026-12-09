@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<!-- signal-article-shell-v6.html — canonical shell for all Signal articles
+     Built against Signal v6 Build Specification (frozen September 2026)
+     Start every new article from this file directly.
+
+     v6 changes vs v5:
+     (1) Overview landing tab — no tab bar, article-category above byline,
+         IN 60 SECONDS callout, side-by-side Quick Read / Full Analysis choice cards
+     (2) Quick Read tab — conclusion-first, no repeated summary, What To Remember optional
+     (3) Full Analysis tabs — existing multi-tab narrative architecture unchanged
+     (4) WhatsApp chip in eng-bar — href="#" set by JS from hardcoded constants
+     (5) Continue the Argument — 3 curated cross-links on last content tab
+     (6) What To Remember — optional component, especially for Quick Read
+     (7) Inline Related Signal — optional, max 2 per article between paragraphs
+     (8) Sources & Evidence — 3-tier structure, Cite This Page on Sources tab
+     (9) Hero image slot — commented out by default, uncomment when warranted
+    (10) Topic metadata — signal-section + signal-tags in <head>, data-section + data-tags on <main>
+    (11) CURRENT_FILENAME — always hardcoded string literal, never derived from the page URL
+
+     GOVERNING PRINCIPLE: V6 adds publication intelligence, not visual complexity.
+     Components not used for a particular article must be omitted entirely — no empty headings. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caste Discrimination Law in the United States: SB 403 and After — The Signal</title>
+
+    <!-- V6 canonical section + tag metadata — stored now, navigation activated when topic pages exist -->
+    <meta name="signal-section" content="america-civic">
+    <meta name="signal-tags" content="civic-life,us-policy,hindu-americans">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://anandsinhausa.com/signal/caste-discrimination.html">
+    <meta property="og:title" content="Caste Discrimination Law in the United States: SB 403 and After">
+    <meta property="og:description" content="Beyond one workplace dispute: what the debate means for careers, families and future generations.">
+    <meta property="og:image" content="https://anandsinhausa.com/signal/assets/caste-discrimination-og.jpg">
+    <meta name="description" content="Beyond one workplace dispute: what the debate means for careers, families and future generations.">
+    <link rel="canonical" href="https://anandsinhausa.com/signal/caste-discrimination.html">
+
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC85E1GR1M"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KC85E1GR1M');</script>
+
+    <style>
+        /* ══ RESET ══ */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{overflow-x:clip;width:100%}
+        body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;
+             color:#222;background:#faf8f4;overflow-x:clip;width:100%;padding-bottom:68px}
+
+        /* ══ HEADER ══ */
+        header{background:#1a1a1a;padding:16px 0 0;position:sticky;top:0;
+               z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center}
+        .signal-masthead a{text-decoration:none}
+        .main-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+                    font-weight:700;letter-spacing:4px;text-transform:uppercase;
+                    color:#ffffff;margin:0;transition:color 0.2s}
+        .signal-masthead a:hover .main-title{color:#D4AF37}
+        .header-article-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);
+                               letter-spacing:0.3px;padding:7px 20px 0;
+                               max-width:1200px;margin:0 auto;
+                               white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+        /* ══ TAB BAR ══ */
+        .tab-container{background:transparent;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+        .tab-container::-webkit-scrollbar{display:none}
+        .overview-active .tab-container{display:none}
+        .overview-active header{padding-bottom:16px}
+        .tabs{display:flex;gap:0;padding:0 14px;flex-wrap:nowrap;
+              max-width:1200px;margin:0 auto;
+              border-bottom:1px solid rgba(255,255,255,0.1)}
+        .tab{padding:10px 20px 9px;color:rgba(255,255,255,0.4);
+             font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+             font-size:10px;font-weight:700;letter-spacing:1px;
+             text-transform:uppercase;white-space:nowrap;cursor:pointer;
+             border-bottom:2px solid transparent;margin-bottom:-1px;
+             transition:color 0.15s,border-color 0.15s;
+             -webkit-tap-highlight-color:transparent}
+        .tab:hover{color:rgba(255,255,255,0.82)}
+        .tab.active{color:#D4AF37;border-bottom-color:#D4AF37}
+
+        /* ══ ARTICLE CONTAINER ══ */
+        .container{max-width:680px;margin:0 auto;padding:40px 20px 60px;background:#ffffff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+
+        /* ══ TYPOGRAPHY ══ */
+        .article-category{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                          color:#999;margin-bottom:20px}
+        .article-parent-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:13px;font-weight:500;color:#999;margin:0 0 6px}
+        h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+           font-weight:700;line-height:1.3;margin:0 0 20px;color:#000}
+        .subtitle{font-size:20px;font-style:italic;color:#555;margin-bottom:30px}
+        .article-meta{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#999;margin-bottom:35px;
+                      padding-bottom:25px;border-bottom:1px solid #e5e5e5;
+                      letter-spacing:0.3px}
+        .article-meta .author{color:#666;font-weight:600}
+        p{font-family:Georgia,serif;font-size:18px;line-height:1.7;
+          color:#222;margin-bottom:14px;text-align:left}
+        hr{border:none;border-top:1px solid #e5e5e5;margin:40px 0}
+
+        /* ══ SECTION RULES ══ */
+        .section-rule{display:flex;align-items:center;margin:40px 0 20px}
+        .section-rule-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:20px;font-weight:700;color:#000;
+                          white-space:nowrap;flex-shrink:0}
+        .section-rule-line{flex:1;height:1px;background:#e5e5e5;margin-left:16px}
+        @media(max-width:600px){.section-rule-tag{white-space:normal;
+            max-width:calc(100vw - 48px);line-height:1.25;overflow-wrap:anywhere}}
+
+        /* ══ CALLOUT BOXES ══ */
+        .callout-box{background:#f8f6f0;border-left:3px solid #D4AF37;
+                     padding:20px 25px;margin:30px 0}
+        .callout-box p{margin:0;font-size:18px;font-weight:700;color:#1a1a1a}
+        .callout-box.note p{font-weight:400;font-size:17px;color:#333}
+
+        /* ══ OVERVIEW — READER CHOICE CARDS ══ */
+        .read-choice-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:700;letter-spacing:1.5px;
+                           text-transform:uppercase;color:#999;
+                           margin:30px 0 14px;text-align:center}
+        .read-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+        .read-choice{padding:18px 14px 20px;border:1px solid #e0ddd8;background:#fff;
+                     cursor:pointer;border-radius:3px;display:flex;flex-direction:column;
+                     transition:border-color 0.15s;-webkit-tap-highlight-color:transparent}
+        .read-choice:hover{border-color:#D4AF37}
+        .read-choice-primary{border-color:#D4AF37;background:#fffdf7}
+        .read-choice-time{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:700;letter-spacing:1px;
+                          text-transform:uppercase;color:#D4AF37;margin-bottom:6px}
+        .read-choice-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:16px;font-weight:700;color:#000;
+                          margin-bottom:6px;line-height:1.2}
+        .read-choice-desc{font-family:Georgia,serif;font-size:12px;color:#888;
+                          line-height:1.45;flex:1}
+        .read-choice-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:20px;color:#D4AF37;margin-top:14px}
+
+        /* ══ HERO IMAGE (default OFF — uncomment in article when used) ══ */
+        .article-hero-img{width:100%;height:auto;display:block;margin:0 0 32px;border-radius:2px}
+        .article-hero-caption{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;color:#999;text-align:center;
+                               margin:-24px 0 32px;font-style:italic}
+
+        /* ══ INLINE RELATED SIGNAL ══ */
+        .related-signal-inline{border-left:3px solid #D4AF37;padding:10px 16px;
+                                margin:24px 0;background:#faf8f4}
+        .rsi-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:8px;font-weight:800;letter-spacing:2px;
+                   text-transform:uppercase;color:#b8860b;display:block;margin-bottom:4px}
+        .rsi-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:600;color:#1a1a1a;text-decoration:none}
+        .rsi-link:hover{color:#b8860b}
+        .rsi-desc{font-weight:400;color:#666}
+
+        /* ══ WHAT TO REMEMBER ══ */
+        .what-to-remember{background:#f8f6f0;border-left:3px solid #D4AF37;
+                          padding:24px 28px;margin:36px 0}
+        .wtr-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:9px;font-weight:800;letter-spacing:2.5px;
+                   text-transform:uppercase;color:#b8860b;margin-bottom:16px}
+        .wtr-list{list-style:none;padding:0;margin:0}
+        .wtr-list li{font-family:Georgia,serif;font-size:16px;color:#333;
+                     line-height:1.65;padding:8px 0;border-bottom:1px solid #e8e4dc;
+                     padding-left:20px;position:relative}
+        .wtr-list li:last-child{border-bottom:none}
+        .wtr-list li::before{content:"—";color:#D4AF37;position:absolute;left:0;font-weight:700}
+
+        /* ══ NEXT-TAB NAV ══ */
+        .next-tab-nav{margin:40px 0 30px;text-align:center;
+                      border-top:1px solid #e5e5e5;padding-top:36px}
+        .next-tab-teaser{font-style:italic;color:#555;font-size:18px;
+                         line-height:1.7;margin-bottom:24px}
+        .next-tab-prompt{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:15px;margin-bottom:20px;color:#444}
+        .next-tab-btn{display:block;width:100%;max-width:420px;margin:0 auto;
+                      padding:16px 30px;background:#D4AF37;color:#000;
+                      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:16px;font-weight:700;border:none;border-radius:4px;
+                      cursor:pointer;transition:opacity 0.2s}
+        .next-tab-btn:hover{opacity:0.85}
+
+        /* ══ ENGAGEMENT BOX ══ */
+        .engagement-box{background:#f8f6f0;border-left:4px solid #D4AF37;
+                        padding:30px;margin:40px 0;text-align:center}
+        .engagement-box h3{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           margin:0 0 8px;color:#000}
+        .engagement-box p{margin-bottom:20px;color:#666}
+        .engagement-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .engagement-btn{display:inline-block;padding:12px 26px;font-weight:bold;
+                        font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                        font-size:14px;border-radius:4px;border:none;cursor:pointer}
+        .engagement-btn.primary{background:#D4AF37;color:#000}
+        .engagement-btn.secondary{background:#2b3e50;color:#fff}
+        .engagement-btn.tertiary{background:#fff;color:#2b3e50;border:1px solid #2b3e50}
+        .engagement-btn:hover{opacity:0.9}
+
+        /* ══ CONTINUE THE ARGUMENT ══ */
+        .continue-argument{margin:40px 0 0;padding-top:36px;border-top:1px solid #e5e5e5}
+        .continue-argument-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                                  font-size:9px;font-weight:800;letter-spacing:2.5px;
+                                  text-transform:uppercase;color:#b8860b;margin-bottom:20px}
+        .ca-item{display:block;text-decoration:none;padding:16px 0;
+                 border-bottom:1px solid #f0ece4;transition:all 0.15s}
+        .ca-item:last-child{border-bottom:none}
+        .ca-item:hover .ca-title{color:#b8860b}
+        .ca-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:16px;font-weight:700;color:#1a1a1a;
+                  margin-bottom:4px;line-height:1.3}
+        .ca-desc{font-family:Georgia,serif;font-size:14px;color:#777;line-height:1.55}
+        .ca-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;color:#D4AF37;margin-top:6px;display:block;font-weight:700}
+
+        /* ══ CITE THIS PAGE ══ */
+        .cite-this-page{background:#f8f6f0;border:1px solid #e0ddd8;
+                        padding:20px 24px;margin:32px 0}
+        .cite-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2px;
+                    text-transform:uppercase;color:#999;margin-bottom:10px}
+        .cite-text{font-family:Georgia,serif;font-size:14px;color:#333;
+                   line-height:1.6;margin-bottom:14px}
+        .cite-copy-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:11px;font-weight:700;letter-spacing:0.8px;
+                       text-transform:uppercase;color:#2b3e50;
+                       border:1px solid #2b3e50;background:#fff;
+                       padding:7px 16px;cursor:pointer;transition:all 0.15s}
+        .cite-copy-btn:hover{background:#2b3e50;color:#fff}
+        .cite-confirm{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#2a7a2a;margin-left:10px;font-weight:600}
+
+        /* ══ AUTHOR NOTE ══ */
+        .author-note{background:#f5ede0;border:2px solid #D4AF37;
+                     padding:34px 30px;margin:32px 0 0}
+        .author-note-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:800;letter-spacing:2.5px;
+                           text-transform:uppercase;color:#b8860b;margin-bottom:18px}
+        .author-note-text{font-family:Georgia,serif;font-size:16px;
+                          line-height:1.75;color:#333;margin-bottom:14px}
+        .author-note-sig{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;color:#666;margin-top:20px;margin-bottom:24px}
+        .author-note-btn{display:inline-block;padding:13px 34px;background:#2b3e50;
+                         color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;font-weight:800;letter-spacing:0.5px;border:none;
+                         border-radius:4px;cursor:pointer;text-transform:uppercase;
+                         transition:opacity 0.2s;text-decoration:none}
+        .author-note-btn:hover{opacity:0.85}
+
+        /* ══ ABOUT AUTHOR ══ */
+        .about-author{border:2px solid #ddd5c4;padding:28px;margin:32px 0}
+        .about-author-rule{display:flex;align-items:center;margin-bottom:18px}
+        .about-author-tag{background:#2b3e50;color:#D4AF37;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:800;letter-spacing:2.5px;
+                          text-transform:uppercase;padding:7px 14px}
+        .about-author-line{flex:1;height:1px;background:#ddd5c4;margin-left:12px}
+        .about-author-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:18px;font-weight:800;color:#000;margin-bottom:5px}
+        .about-author-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                            font-size:11px;font-weight:600;letter-spacing:1.5px;
+                            text-transform:uppercase;color:#D4AF37;margin-bottom:16px}
+        .about-author-bio{font-family:Georgia,serif;font-size:15px;
+                          line-height:1.75;color:#444;margin-bottom:12px}
+        .about-author-bio strong{color:#000}
+        .about-author-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        .about-author-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#2b3e50;text-decoration:none;
+                           border:1px solid #2b3e50;padding:7px 14px;transition:all 0.2s}
+        .about-author-link:hover{background:#2b3e50;color:#D4AF37}
+
+        /* ══ ENGAGEMENT BAR v2 ══ */
+        .eng-bar{position:fixed;bottom:0;left:0;right:0;background:#fdf8ee;
+                 border-top:1px solid #e8dfc4;display:flex;align-items:center;
+                 justify-content:space-between;padding:10px 16px;gap:8px;
+                 z-index:500;box-shadow:0 -1px 6px rgba(0,0,0,0.06)}
+        .eng-bar-left{display:flex;align-items:center;gap:7px;flex:1;
+                      overflow-x:auto;scrollbar-width:none}
+        .eng-bar-left::-webkit-scrollbar{display:none}
+        .eng-chip{display:flex;align-items:center;gap:5px;padding:7px 13px;
+                  border-radius:20px;border:1px solid rgba(212,175,55,0.3);
+                  background:#fff;cursor:pointer;transition:background 0.15s;
+                  white-space:nowrap;flex-shrink:0;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:500;color:#333;text-decoration:none}
+        .eng-chip:hover{background:#faf6ed}
+        .eng-subscribe{display:flex;align-items:center;padding:8px 18px;
+                       border-radius:20px;background:#D4AF37;border:none;
+                       cursor:pointer;transition:background 0.15s;white-space:nowrap;
+                       flex-shrink:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:13px;font-weight:700;color:#1a1a1a}
+        .eng-subscribe:hover{background:#c9a227}
+        @media(max-width:380px){.eng-chip{padding:7px 9px;font-size:11px}
+            .eng-subscribe{padding:8px 12px}}
+
+        /* ══ FOOTER ══ */
+        footer{background:#faf8f4;padding:28px 20px 24px;
+               max-width:680px;margin:0 auto}
+        .footer-copy{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:13px;color:#888;margin-bottom:8px}
+        .footer-copy a{color:#888;text-decoration:none}
+        .footer-tags{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:11px;color:#bbb;letter-spacing:0.3px}
+        .topic-tag{display:inline-block;margin-right:8px;cursor:default}
+
+        /* ══ SHARE TOAST ══ */
+        #shareToast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+                    background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:13px;font-weight:500;z-index:600;opacity:0;
+                    transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+
+        /* ══ MODALS ══ */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);
+                       z-index:999;align-items:center;justify-content:center;padding:20px}
+        .modal-box{background:#fff;max-width:480px;width:100%;padding:36px;position:relative}
+        .modal-close{position:absolute;top:16px;right:16px;background:none;
+                     border:none;font-size:20px;cursor:pointer;color:#999}
+        .modal-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:16px;font-weight:800;letter-spacing:1px;
+                     text-transform:uppercase;color:#000;margin-bottom:20px}
+        .modal-field{margin-bottom:16px}
+        .modal-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#666;margin-bottom:6px}
+        .modal-field input,.modal-field textarea{width:100%;padding:10px 12px;
+                                                  border:1px solid #ccc;
+                                                  font-family:Georgia,serif;
+                                                  font-size:16px;color:#222}
+        .modal-field textarea{height:100px;resize:vertical}
+        .modal-submit{width:100%;padding:13px;background:#D4AF37;color:#000;
+                      border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:14px;font-weight:800;letter-spacing:0.5px;
+                      text-transform:uppercase;cursor:pointer;margin-top:8px;
+                      transition:opacity 0.2s}
+        .modal-submit:hover{opacity:0.85}
+        .modal-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:13px;margin-top:10px;min-height:20px}
+        .star-row{display:flex;gap:8px;margin-bottom:16px}
+        .star-btn{font-size:28px;background:none;border:none;cursor:pointer;
+                  color:#e0d8cc;transition:color 0.15s;line-height:1}
+        .star-btn.active{color:#D4AF37}
+
+
+        /* ══ ARTICLE-SPECIFIC ADDITIONS (tables, citations, source list) ══ */
+        .container p a{color:#7a5c0a;text-underline-offset:2px}
+        .subhead{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:#000;margin:26px 0 10px}
+        .disclosure{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#888;line-height:1.5;margin-top:22px;text-align:left}
+        .tablewrap{overflow-x:auto;margin:18px 0 22px}
+        table{border-collapse:collapse;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#222}
+        th,td{padding:9px 10px;border-bottom:1px solid #e5e5e5;text-align:left;vertical-align:top}
+        th{background:#f8f6f0;font-weight:700}
+        sup{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;vertical-align:super;line-height:0}
+        .cite-ref a{color:#b8860b;text-decoration:none;font-weight:700}
+        .cite-ref a:hover{text-decoration:underline}
+        .src-item{display:flex;gap:8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#333;margin-bottom:10px;scroll-margin-top:110px}
+        .src-num{flex:0 0 34px;color:#999;font-weight:700}
+        .src-body{flex:1;min-width:0;overflow-wrap:anywhere}
+        .src-item a{color:#2b3e50}
+        .src-back{margin-left:8px;color:#b8860b!important;text-decoration:none;font-weight:700}
+        .flash{background:#fff3c4;transition:background 1.5s}
+        .cite-ref.flash,.src-item.flash{border-radius:2px}
+        .engagement-box p{font-size:16px}
+
+        /* ══ RESPONSIVE ══ */
+        @media(max-width:768px){body{font-size:16px}h2{font-size:26px}
+            .main-title{font-size:22px}.tab{font-size:9px;padding:10px 14px}}
+        @media(max-width:400px){.tab{font-size:8px;padding:8px 10px}}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="signal-masthead">
+            <a href="https://anandsinhausa.com/signal/" style="text-decoration:none;">
+                <h1 class="main-title">THE SIGNAL</h1>
+            </a>
+        </div>
+    </div>
+    <div class="header-article-title">Caste Discrimination Law in the United States: SB 403 and After</div>
+    <div class="tab-container">
+        <nav class="tabs">
+            <div class="tab active" data-tab="overview">Overview</div>
+            <div class="tab" data-tab="quickread">Quick Read</div>
+            <div class="tab" data-tab="case">The Case</div>
+            <div class="tab" data-tab="workhome">Work &amp; Family</div>
+            <div class="tab" data-tab="policy">Policy &amp; Advocacy</div>
+            <div class="tab" data-tab="research">Research</div>
+            <div class="tab" data-tab="sources">Sources &amp; Evidence</div>
+        </nav>
+    </div>
+</header>
+
+<main class="container"
+      data-section="america-civic"
+      data-tags="civic-life,us-policy,hindu-americans">
+
+<article id="overview" class="tab-content active">
+<div class="article-category">America & Civic Life</div>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>Edition <span id="edition-number">31</span></span>&nbsp;&middot;&nbsp;
+<span>10 min read</span>
+</div>
+
+<div class="callout-box note">
+<p><strong>IN 60 SECONDS</strong><br><br>
+Imagine spending years building a career, only to find yourself defending a workplace decision against an allegation of discrimination based on an inherited social identity. What would that mean for your reputation, your family and your peace of mind?<br><br>
+In 2020, California's civil rights agency sued Cisco and two managers over allegations of caste discrimination. In 2023 the claims against the individual managers were dismissed. The documentary <a href="https://youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25" rel="noopener" target="_blank">CASTEGATE</a> presents their experiences and the controversy surrounding the case.<br><br>
+But the public-policy debate extends well beyond Cisco. Seattle and Fresno adopted caste-related ordinances, California's legislature passed a bill that its governor vetoed, and universities have incorporated caste into nondiscrimination policies.<br><br>
+Discrimination deserves effective remedies. Equally, investigations must protect individuals from assumptions about their ancestry, religion or surname. How can institutions accomplish both? And what happens when children who have never identified with caste encounter policies that explicitly name it?<br><br>
+The answers require looking beyond one lawsuit, at how evidence becomes policy and how policy affects everyday life.</p>
+</div>
+
+<hr>
+
+<div class="read-choice-label">How would you like to read this?</div>
+<div class="read-choices">
+<div class="read-choice read-choice-primary" onclick="switchToTab('quickread')">
+<div class="read-choice-time">3 min</div>
+<div class="read-choice-name">Quick Read</div>
+<div class="read-choice-desc">Conclusions first. What you need to know and do.</div>
+<div class="read-choice-arrow">&rarr;</div>
+</div>
+<div class="read-choice" onclick="switchToTab('case')">
+<div class="read-choice-time">10 min</div>
+<div class="read-choice-name">Full Analysis</div>
+<div class="read-choice-desc">The case, the policy landscape, everyday effects and the evidence behind the debate.</div>
+<div class="read-choice-arrow">&rarr;</div>
+</div>
+</div>
+<p class="disclosure">Author disclosure: Anand Sinha serves as National CIO and Chair, Social Media, Americans4Hindus. Published by The Signal.</p>
+</article>
+
+<article id="quickread" class="tab-content">
+<p class="article-parent-title">Caste Discrimination Law in the United States: SB 403 and After</p>
+<h2>One case, a much larger question</h2>
+<p class="subtitle"><em>Beyond one workplace dispute: what the debate means for careers, families and future generations.</em></p>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>3 min read &nbsp;&middot;&nbsp; Quick Read</span>
+</div>
+<p>In June 2020 California's civil rights agency brought a case against Cisco and two managers, Sundar Iyer and Ramana Kompella. A Dalit engineer alleged discrimination at work. The agency dismissed its claims against the two managers in April 2023; the separate claims against Cisco continued at that point. Dismissal of the individuals is not a judgment resolving every allegation against the company. <sup class="cite-ref" id="cite-17"><a href="#ref-17" data-ref="17">[17]</a></sup><sup class="cite-ref" id="cite-5"><a href="#ref-5" data-ref="5">[5]</a></sup><sup class="cite-ref" id="cite-94"><a href="#ref-94" data-ref="94">[94]</a></sup></p>
+<p>The documentary <a href="https://youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25" rel="noopener" target="_blank">CASTEGATE</a> gives the accused and other participants an opportunity to describe their experiences. Its account of years spent defending themselves reminds us that a lawsuit is not merely a case number. It involves people who have to go home, face their families and live with uncertainty. At 1:19:03–1:19:10, a participant asks who is accountable for the three years of pain endured by the individual and family. <sup class="cite-ref" id="cite-37"><a href="#ref-37" data-ref="37">[37]</a></sup></p>
+<p>But this is one case. The policy debate is not confined to it.</p>
+<p>Seattle and Fresno adopted caste-related ordinances in 2023. California's SB 403 passed the legislature but was vetoed that October. New York has considered similar bills. Universities including Brandeis and California State University have explicitly addressed caste in their policies. These are different kinds of measures, not interchangeable laws. See the research tracker for their scope and verification status. <sup class="cite-ref" id="cite-1"><a href="#ref-1" data-ref="1">[1]</a></sup><sup class="cite-ref" id="cite-4"><a href="#ref-4" data-ref="4">[4]</a></sup><sup class="cite-ref" id="cite-2"><a href="#ref-2" data-ref="2">[2]</a></sup><sup class="cite-ref" id="cite-34"><a href="#ref-34" data-ref="34">[34]</a></sup><sup class="cite-ref" id="cite-16"><a href="#ref-16" data-ref="16">[16]</a></sup></p>
+<div class="section-rule"><span class="section-rule-tag">From the workplace to the home</span><div class="section-rule-line"></div></div>
+<p>Consider a hypothetical manager choosing between two candidates for promotion. An unsuccessful candidate alleges caste discrimination. The employer should investigate. But what evidence will establish whether caste played a role? A surname, religion or ancestral background cannot establish an individual's intentions. Performance records, contemporaneous communications, consistent criteria and witness evidence are far more relevant.</p>
+<p>A fair investigation protects the person reporting discrimination as well as the person accused. It matters even to employees who have never identified with caste.</p>
+<p>Professional uncertainty does not end when the working day ends. A prolonged dispute can affect sleep, relationships, finances and confidence. A spouse may share the uncertainty; children may sense the distress. A proceeding can end long before its personal consequences do. These are possible effects, not a prediction of what every complaint will cause.</p>
+<p>Now consider children born and raised in America who have never identified with an ancestral caste. When they enter universities or workplaces with caste-specific policies, how will those institutions teach about discrimination without stereotyping their heritage? Naming a protected characteristic does not itself assign an identity, but implementation must avoid doing so.</p>
+<div class="section-rule"><span class="section-rule-tag">How evidence becomes policy</span><div class="section-rule-line"></div></div>
+<p>California's bill analysis cited the Cisco case and university policies. Research also informed the debate. Equality Labs' 2018 volunteer survey documented respondents' experiences; Carnegie's later weighted survey asked Indian Americans about discrimination in the previous year. Their findings cannot be directly compared as prevalence estimates. <sup class="cite-ref"><a href="#ref-4" data-ref="4">[4]</a></sup><sup class="cite-ref" id="cite-7"><a href="#ref-7" data-ref="7">[7]</a></sup><sup class="cite-ref" id="cite-8"><a href="#ref-8" data-ref="8">[8]</a></sup></p>
+<p>Supporters argue that naming caste makes protections clearer and helps victims report harm. Critics question whether existing civil-rights protections already cover the conduct and whether implementation could encourage profiling. Governor Newsom's veto expressed the view that existing California law already prohibits caste discrimination. That is a policy and legal judgment, not a definitive judicial ruling. <sup class="cite-ref"><a href="#ref-1" data-ref="1">[1]</a></sup></p>
+<p>The debate also raises questions about the advocacy ecosystem: Equality Labs’ research and campaigning, differing positions among Hindu organizations including HfHR, and the philanthropic funding that supports advocacy. The longer analysis examines these relationships and the criticism that caste-specific policies can stigmatize Hindu identity. Funding and coalition participation alone do not establish a deliberate campaign against a religious community.</p>
+<div class="section-rule"><span class="section-rule-tag">What can we do?</span><div class="section-rule-line"></div></div>
+<p>Understand the rules in your workplace and your children's universities. Follow proposed laws before votes take place. Read the original text, ask how complaints will be investigated, and participate in public consultations. Support effective remedies for discrimination, privacy and fair procedures for everyone.</p>
+<p>Americans4Hindus (A4H) is a political action committee whose activities include civic education, voter information and engagement with elected representatives. Readers can review its mission, activities and membership terms through its organizational resources.</p>
+<p><a class="join" href="https://anandsinhausa.com/JoinA4H">Join A4H — membership information</a></p>
+<div class="section-rule"><span class="section-rule-tag">Recommended viewing</span><div class="section-rule-line"></div></div>
+<p><a href="https://youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25">CASTEGATE: The Untold Story</a> — optional background. Hear the participants in their own voices. This article takes the discussion beyond the film. The film presents a critical perspective on the litigation and caste advocacy.</p>
+<div class="next-tab-nav">
+<p class="next-tab-teaser">The full analysis covers the case, the policy landscape, everyday effects and the evidence behind the debate.</p>
+<p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>The Case</strong> above.</p>
+<button class="next-tab-btn" onclick="switchToTab('case')">Read: The Full Analysis &rarr;</button>
+</div>
+</article>
+
+<article id="case" class="tab-content">
+<p class="article-parent-title">Caste Discrimination Law in the United States: SB 403 and After</p>
+<h2>The Case and the Policy Landscape</h2>
+<p class="subtitle"><em>What happened in one workplace case, and where the policy debate extends beyond it.</em></p>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>Part I of 3 &nbsp;&middot;&nbsp; The Case</span>
+</div>
+<div class="section-rule"><span class="section-rule-tag">1. The people behind the case</span><div class="section-rule-line"></div></div>
+<p>A workplace dispute can become a public event with consequences that neither the complainant nor the accused can fully anticipate. In 2020 California's civil rights agency alleged that a Cisco engineer experienced caste discrimination and brought proceedings involving Cisco and two managers. The allegations became a prominent example in the American debate about caste. <sup class="cite-ref"><a href="#ref-17" data-ref="17">[17]</a></sup></p>
+<p>The agency dismissed its claims against Sundar Iyer and Ramana Kompella in April 2023. The claims against the company were separate and continued at that point. A July 2025 federal order described the corporate case as pending; its current status is unverified. <sup class="cite-ref" id="cite-6"><a href="#ref-6" data-ref="6">[6]</a></sup> <sup class="cite-ref"><a href="#ref-5" data-ref="5">[5]</a></sup><sup class="cite-ref"><a href="#ref-94" data-ref="94">[94]</a></sup> The distinction matters: an allegation is not a finding, and a dismissal is not necessarily a merits determination of every disputed fact.</p>
+<p><a href="https://youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25" rel="noopener" target="_blank">CASTEGATE</a> presents the experiences of people involved in the controversy. At 1:19:03–1:19:10, a participant asks who is accountable for the three years of pain experienced by the individual and family. <sup class="cite-ref"><a href="#ref-37" data-ref="37">[37]</a></sup> The account is testimony, not a court finding. Hearing it directly conveys something a legislative summary cannot.</p>
+<p>The question is not whether every disputed workplace decision resembles Cisco. It is whether the broader policy debate has implications that extend beyond those individuals.</p>
+<div class="section-rule"><span class="section-rule-tag">2. Beyond Cisco: the policy landscape</span><div class="section-rule-line"></div></div>
+<p>The movement to explicitly name caste has reached municipal codes, state legislative proposals and institutional policies. The following overview is a working historical inventory, not a certified current nationwide census.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Jurisdiction</th>
+<th>Measure</th>
+<th>Historical outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seattle</td>
+<td>Ordinance 126767</td>
+<td>Adopted 2023</td>
+</tr>
+<tr>
+<td>Fresno</td>
+<td>B-27</td>
+<td>Adopted 2023</td>
+</tr>
+<tr>
+<td>California</td>
+<td>SB 403</td>
+<td>Vetoed October 2023</td>
+</tr>
+<tr>
+<td>New York</td>
+<td>S6531 / A6920</td>
+<td>Reported to have died in committee <sup class="cite-ref" id="cite-99"><a href="#ref-99" data-ref="99">[99]</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>Texas HB 5373 and New York S6531/A6920 are reported by the Hindu American Foundation as having failed to advance out of committee; these outcomes are attributed to that organization rather than independently verified here. <sup class="cite-ref"><a href="#ref-99" data-ref="99">[99]</a></sup> Other reported measures are not included as confirmed legislation. University policies are a separate category. A municipal ordinance has a different legal scope from a state bill, a university policy or a private employer's code.</p>
+<p>This distinction is important for anyone trying to understand their actual obligations. A California veto does not repeal a Seattle ordinance or a university policy. Nor does a proposal in one state establish a legal requirement in another.</p>
+<div class="next-tab-nav">
+<p class="next-tab-teaser">The next section turns from the case to everyday professional and family life.</p>
+<p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Work &amp; Family</strong> above.</p>
+<button class="next-tab-btn" onclick="switchToTab('workhome')">Read: Work &amp; Family &rarr;</button>
+</div>
+</article>
+
+<article id="workhome" class="tab-content">
+<p class="article-parent-title">Caste Discrimination Law in the United States: SB 403 and After</p>
+<h2>Work, Family and the Next Generation</h2>
+<p class="subtitle"><em>How evidence, procedure and implementation shape everyday life.</em></p>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>Part II of 3 &nbsp;&middot;&nbsp; Work &amp; Family</span>
+</div>
+<div class="section-rule"><span class="section-rule-tag">3. Could this affect everyday professional life?</span><div class="section-rule-line"></div></div>
+<p>Imagine a promotion decision in a large company. Two candidates have comparable qualifications. A manager selects one based on documented performance. The other believes the decision was influenced by caste. The company has an obligation to take the complaint seriously under applicable policy and law.</p>
+<p>The investigative question is whether discriminatory conduct occurred. What did the decision-maker say? Were criteria consistently applied? Did comparable employees receive different treatment? Was there retaliation? These are questions about evidence. A person's name, religious observance or ancestry alone cannot establish discriminatory intent.</p>
+<p>Consider the employee who reports discrimination. A clear complaint mechanism, confidentiality where possible and protection against retaliation are essential. A process that dismisses concerns simply because they are difficult to prove can leave real harms unaddressed. Conversely, a process that treats an allegation as a conclusion can harm innocent respondents.</p>
+<p>Consider also an executive responsible for hiring or a small business owner who lacks a dedicated HR department. Clear job criteria, consistent evaluations and contemporaneous records help protect all parties. Training should explain prohibited conduct without presenting a cultural or religious community as inherently suspect.</p>
+<p>One potential unintended effect deserves research: employers could respond to uncertainty by making assumptions about people from particular backgrounds. Such assumptions would themselves raise fairness concerns. The existence of a caste policy does not demonstrate that this is happening; complaint data and actual employment outcomes would be needed to establish it.</p>
+<div class="section-rule"><span class="section-rule-tag">4. When work follows you home</span><div class="section-rule-line"></div></div>
+<p>A legal case can be measured in filings, hearings and dates. A family experiences it differently. There may be sleepless nights, fear about income, difficult conversations with a spouse and uncertainty about what children should be told. Professional relationships may become strained. Even after a dispute ends, rebuilding confidence and reputation may take time.</p>
+<p>The documentary's participants describe the personal burden of the Cisco proceedings. At 1:19:03–1:19:10, the speaker asks who will answer for the pain endured by the family during three years of proceedings. <sup class="cite-ref"><a href="#ref-37" data-ref="37">[37]</a></sup> The question is not answered simply by closing a case.</p>
+<p>The lesson is broader than the merits of one case. Prompt, impartial investigations, protection from retaliation, appropriate confidentiality and a meaningful opportunity to respond are not procedural luxuries. They matter to people's lives. They benefit complainants and respondents alike.</p>
+<div class="section-rule"><span class="section-rule-tag">5. Children and grandchildren</span><div class="section-rule-line"></div></div>
+<p>An American-born child may grow up without any personal caste identification. That child may enter a university where caste is named in the nondiscrimination policy. The institution must be able to address actual harassment while avoiding the suggestion that ancestry determines character.</p>
+<p>A policy can protect someone from discrimination based on an identity they do not claim, including a perceived identity. That is valuable when people are targeted on mistaken assumptions. The challenge is to ensure that the investigation does not reproduce the very stereotyping it seeks to prevent.</p>
+<p>Parents can ask universities what their policies actually say, how training is designed, what information is collected and how privacy is protected. They can ask whether examples distinguish conduct from heritage. These questions apply to all institutions, not just those with caste-specific language.</p>
+<div class="next-tab-nav">
+<p class="next-tab-teaser">The final section examines advocacy, evidence and how a narrative becomes policy.</p>
+<p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Policy &amp; Advocacy</strong> above.</p>
+<button class="next-tab-btn" onclick="switchToTab('policy')">Read: Policy &amp; Advocacy &rarr;</button>
+</div>
+</article>
+
+<article id="policy" class="tab-content">
+<p class="article-parent-title">Caste Discrimination Law in the United States: SB 403 and After</p>
+<h2>Advocacy, Evidence and Civic Participation</h2>
+<p class="subtitle"><em>How a narrative becomes policy, and what readers can do.</em></p>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>Part III of 3 &nbsp;&middot;&nbsp; Policy &amp; Advocacy</span>
+</div>
+<div class="section-rule"><span class="section-rule-tag">6. From social justice advocacy to American public policy</span><div class="section-rule-line"></div></div>
+<p class="subhead">6.1 Equality Labs: research, ideology and advocacy</p>
+<p>Equality Labs describes itself as a transnational feminist organization combining organizing, technology and cultural work. Its caste-equity program explicitly seeks changes in laws and institutional policies, and its campaign account identifies its leadership role in SB 403. <sup class="cite-ref" id="cite-95"><a href="#ref-95" data-ref="95">[95]</a></sup><sup class="cite-ref" id="cite-96"><a href="#ref-96" data-ref="96">[96]</a></sup> This is a documented political and institutional program, not merely an academic survey.</p>
+<p>The Hindu American Foundation's opposition submission argues that some caste advocacy associates Hindu religious and cultural practices with oppression and questions the reliability of the survey used in legislative discussions. <sup class="cite-ref" id="cite-97"><a href="#ref-97" data-ref="97">[97]</a></sup> Equality Labs describes its objective differently: protection for people experiencing caste-based exclusion. These competing accounts should be evaluated against the actual materials, rather than treating either organization's characterization as conclusive.</p>
+<p>The distinction matters when a research finding is converted into training or enforcement. Evidence of discriminatory behavior by particular people cannot establish that a religious tradition or its adherents are collectively responsible. Conversely, religious identity does not exempt anyone from accountability for discriminatory conduct.</p>
+<p class="subhead">6.2 Funding and institutional capacity</p>
+<p>Philanthropy can enable research, staffing, training, communications and coalition work. The relevant questions are who received support, for what purpose, through which intermediary and during which period. Funding for digital security, for instance, is not equivalent to funding a legislative campaign. The earlier research identifies Ford Foundation grants of $250,000 (2019–2021) and $350,000 (2021–2023) through Fractured Atlas for digital security and related civil society work, and lists Luminate, Nathan Cummings Foundation, San Francisco Foundation and Libra Foundation as supporters. These grant details are carried forward from the research record and have not been independently rechecked. Luminate identifies itself as founded by The Omidyar Group. <sup class="cite-ref" id="cite-68"><a href="#ref-68" data-ref="68">[68]</a></sup> The reported Open Society relationship is not established by that record. Nor does shared funding establish a common intention to target a religious community.</p>
+<p class="subhead">6.3 Hindu representation and disagreement</p>
+<p>The SB 403 debate included Hindu organizations on both sides. Hindus for Caste Equity supported the proposal; the Hindu American Foundation opposed it. <sup class="cite-ref"><a href="#ref-97" data-ref="97">[97]</a></sup><sup class="cite-ref" id="cite-98"><a href="#ref-98" data-ref="98">[98]</a></sup> Hindus for Human Rights publicly urged support for SB 403 in July 2023, as reported by American Kahani. It is distinct from Hindus for Caste Equity, a named cosponsor. <sup class="cite-ref" id="cite-62"><a href="#ref-62" data-ref="62">[62]</a></sup> A religious organization's endorsement is evidence of its own position, not a mandate from all adherents. Lawmakers benefit from hearing a range of affected people, including those reporting caste discrimination and those concerned about religious profiling.</p>
+<p class="subhead">6.4 How a narrative becomes policy</p>
+<p>California's legislative analysis drew on the Equality Labs survey, the Cisco dispute and institutional policies. <sup class="cite-ref"><a href="#ref-4" data-ref="4">[4]</a></sup><sup class="cite-ref"><a href="#ref-98" data-ref="98">[98]</a></sup> This is a concrete example of how research and litigation enter legislative deliberation. The subsequent dismissal of the individual claims is relevant when evaluating the legislative example. A legislative example is not necessarily a judicial finding. Policymakers must assess both the original allegations and subsequent developments.</p>
+<div class="section-rule"><span class="section-rule-tag">7. What problem was additional legislation intended to solve?</span><div class="section-rule-line"></div></div>
+<p>California's final SB 403 would have expressly included caste within ancestry. Governor Newsom vetoed it on the ground that existing state protections already covered caste discrimination. <sup class="cite-ref"><a href="#ref-1" data-ref="1">[1]</a></sup><sup class="cite-ref"><a href="#ref-98" data-ref="98">[98]</a></sup> Federal employment law also prohibits discrimination based on race, color, religion, sex and national origin; the applicability of those protections to particular caste allegations depends on the facts and legal jurisdiction. California's interpretation is not a nationwide ruling.</p>
+<p>Brown University removed explicit caste language in 2025 while stating that existing protections covered caste discrimination. <sup class="cite-ref" id="cite-12"><a href="#ref-12" data-ref="12">[12]</a></sup> Supporters argue that explicit naming helps people recognize discrimination and seek remedies. Opponents argue that it can reinforce inherited classifications and encourage profiling. The empirical question is whether naming caste improves access to remedies without introducing new harms. Useful measures include complaint resolution, retaliation, time to disposition, privacy and evidence of stereotyping.</p>
+<p>The Equality Labs volunteer survey and Carnegie's weighted online survey differ in population, sampling, wording and timeframe. <sup class="cite-ref"><a href="#ref-7" data-ref="7">[7]</a></sup><sup class="cite-ref"><a href="#ref-8" data-ref="8">[8]</a></sup> Neither establishes the comparative effectiveness of alternative legal approaches. Carnegie's reported 77 percent support for new laws or regulations prohibiting caste discrimination does not establish support for a separately named category rather than enforcement through existing categories.</p>
+<div class="section-rule"><span class="section-rule-tag">8. Religious identity and collective stigmatization</span><div class="section-rule-line"></div></div>
+<p>Critics including the makers of <a href="https://youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25" rel="noopener" target="_blank">CASTEGATE</a> argue that caste advocacy can extend beyond opposition to discriminatory conduct into negative generalizations about Hinduism. The concern deserves examination through specific statements, training materials and actual institutional outcomes. The available evidence does not establish a coordinated global campaign or a common donor intention.</p>
+<p>The practical risk is understandable without assuming coordination. If an investigator treats a surname, religious observance or ancestral background as proof of discriminatory intent, an innocent person can be placed under suspicion. If a classroom presents children as representatives of inherited oppression, it can reinforce identities they do not claim. These are possible consequences of poor implementation, not inevitable results of naming caste.</p>
+<p>The same standard protects a person who experiences caste-based harassment and a person who is stereotyped because of Hindu identity: assess conduct and evidence, not collective guilt. Institutions should use clear definitions, consistent investigation standards, appropriate confidentiality, protection from retaliation, timely decisions and meaningful opportunities to respond.</p>
+<div class="section-rule"><span class="section-rule-tag">9. From understanding to civic participation</span><div class="section-rule-line"></div></div>
+<p>Read proposed legislation rather than relying on headlines. Ask what problem is documented, what existing protections apply and how the proposed measure changes them. Follow hearings, public consultations and legislative calendars. Ask employers and universities for actual policy text. Share verified records rather than untested claims. Participate respectfully in public discussions and insist on evidence and equal treatment.</p>
+<p>Civic organizations offer different forms of participation, from education and research to legal advocacy and political engagement. Americans4Hindus (A4H) is a political action committee with activities including Rajneeti Academy, voter information and engagement with elected representatives. Its organizational and membership information should be evaluated alongside other civic resources. <a class="join" href="https://anandsinhausa.com/JoinA4H">Join A4H — membership information</a>.</p>
+<p>The Cisco controversy illustrates why the quality of evidence and fairness of procedures matter. The larger lesson is that public policy deserves informed scrutiny before, during and after adoption. Protecting people from discrimination and protecting individuals from stereotyping are complementary responsibilities.</p>
+
+<div class="engagement-box">
+<h3>What Did You Think?</h3>
+<p>The Signal covers civic and analytical questions with sourced evidence and no partisan direction.</p>
+<div class="engagement-buttons">
+<button class="engagement-btn primary" onclick="openModal('subscribeModal')">Subscribe</button>
+<button class="engagement-btn secondary" onclick="openModal('feedbackModal')">Send Feedback</button>
+<button class="engagement-btn tertiary" onclick="openModal('rateModal')">Rate This Article</button>
+</div>
+</div>
+
+<div class="author-note">
+<div class="author-note-label">A Note from the Author</div>
+<p class="author-note-text">Public debate about caste law moves faster than the record behind it. I wrote this piece to separate what documents show from what each side asserts, and to ask the same questions of every institution. Please read the underlying texts and judge the evidence for yourself.</p>
+<div class="author-note-sig">&mdash; Anand Sinha &nbsp;&middot;&nbsp; anandsinhausa.com/signal</div>
+<div>
+<a href="https://anandsinhausa.com/signal/" class="author-note-btn">Explore Other Articles &rarr;</a>
+</div>
+</div>
+<div class="about-author">
+            <div class="about-author-rule">
+                <div class="about-author-tag">About the Author</div>
+                <div class="about-author-line"></div>
+            </div>
+            <div class="about-author-name">Anand Sinha</div>
+            <div class="about-author-title">Writer &middot; Independent Analyst &middot; Founder, The Signal</div>
+            <p class="about-author-bio">Anand Sinha is an independent writer and analyst based in Metro Detroit. He publishes <strong>The Signal</strong>, exploring geopolitics, economics, technology, elections, and civilizational history for readers who want to go beyond the headlines &mdash; examining the evidence, questioning conventional narratives, and connecting ideas across disciplines.</p>
+            <p class="about-author-bio">His work draws on a career spanning technology, business, and leadership, along with a continuing interest in public policy, history, and the forces shaping America, India, and the wider world.</p>
+            <div class="about-author-links">
+                <a href="https://anandsinhausa.com/signal/" class="about-author-link">The Signal Archive</a>
+                <a href="#" class="about-author-link" onclick="openModal('feedbackModal'); return false;">Write to the Author</a>
+            </div>
+        </div></article>
+
+<article id="research" class="tab-content">
+<p class="article-parent-title">Caste Discrimination Law in the United States: SB 403 and After</p>
+<h2>Comprehensive research</h2>
+<p class="subtitle"><em>Chronology, cases, surveys, funding and policy trackers.</em></p>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>Research</span>
+</div>
+<div class="section-rule"><span class="section-rule-tag">Terminology and policy chronology</span><div class="section-rule-line"></div></div>
+<p>Varna refers to the theoretical fourfold social framework; jati refers to numerous hereditary, often endogamous social groups. Perceived caste concerns how another person understands an individual's inherited status, not necessarily the individual's own identification. See <sup class="cite-ref" id="cite-14"><a href="#ref-14" data-ref="14">[14]</a></sup>, <sup class="cite-ref" id="cite-23"><a href="#ref-23" data-ref="23">[23]</a></sup>, <sup class="cite-ref" id="cite-24"><a href="#ref-24" data-ref="24">[24]</a></sup>.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Development</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018</td>
+<td>Equality Labs survey released</td>
+<td><sup class="cite-ref"><a href="#ref-7" data-ref="7">[7]</a></sup>, <sup class="cite-ref" id="cite-15"><a href="#ref-15" data-ref="15">[15]</a></sup></td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Brandeis policy interpretation</td>
+<td><sup class="cite-ref"><a href="#ref-16" data-ref="16">[16]</a></sup>, <sup class="cite-ref" id="cite-78"><a href="#ref-78" data-ref="78">[78]</a></sup></td>
+</tr>
+<tr>
+<td>2020</td>
+<td>California Cisco enforcement action</td>
+<td><sup class="cite-ref"><a href="#ref-17" data-ref="17">[17]</a></sup></td>
+</tr>
+<tr>
+<td>2021</td>
+<td>UC Davis, Colby and Harvard graduate union</td>
+<td><sup class="cite-ref"><a href="#ref-24" data-ref="24">[24]</a></sup>, <sup class="cite-ref" id="cite-27"><a href="#ref-27" data-ref="27">[27]</a></sup>, <sup class="cite-ref" id="cite-28"><a href="#ref-28" data-ref="28">[28]</a></sup></td>
+</tr>
+<tr>
+<td>2022</td>
+<td>CSU and Brown policies</td>
+<td><sup class="cite-ref" id="cite-11"><a href="#ref-11" data-ref="11">[11]</a></sup>, <sup class="cite-ref" id="cite-29"><a href="#ref-29" data-ref="29">[29]</a></sup></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>Seattle and Fresno enact ordinances; SB 403 vetoed</td>
+<td><sup class="cite-ref"><a href="#ref-1" data-ref="1">[1]</a></sup>, <sup class="cite-ref"><a href="#ref-2" data-ref="2">[2]</a></sup>, <sup class="cite-ref" id="cite-3"><a href="#ref-3" data-ref="3">[3]</a></sup>, <sup class="cite-ref" id="cite-18"><a href="#ref-18" data-ref="18">[18]</a></sup></td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Brown removes explicit category; federal procedural decisions</td>
+<td><sup class="cite-ref"><a href="#ref-6" data-ref="6">[6]</a></sup>, <sup class="cite-ref" id="cite-9"><a href="#ref-9" data-ref="9">[9]</a></sup>, <sup class="cite-ref" id="cite-10"><a href="#ref-10" data-ref="10">[10]</a></sup>, <sup class="cite-ref"><a href="#ref-12" data-ref="12">[12]</a></sup></td>
+</tr>
+<tr>
+<td>2025–26</td>
+<td>New York bills do not advance</td>
+<td><sup class="cite-ref"><a href="#ref-34" data-ref="34">[34]</a></sup>, <sup class="cite-ref" id="cite-35"><a href="#ref-35" data-ref="35">[35]</a></sup>, <sup class="cite-ref" id="cite-88"><a href="#ref-88" data-ref="88">[88]</a></sup>, <sup class="cite-ref" id="cite-89"><a href="#ref-89" data-ref="89">[89]</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<div class="section-rule"><span class="section-rule-tag">Cisco and judicial challenges</span><div class="section-rule-line"></div></div>
+<p>The state action is Santa Clara Superior Court No. 20-cv-372366. The federal filing was announced June 30, 2020; sources conflict on the state filing date. Individual claims were dismissed April 2023. A July 2025 federal order describes the company case as pending. Later aggregator reports are not confirmation of the court register. <sup class="cite-ref"><a href="#ref-5" data-ref="5">[5]</a></sup>, <sup class="cite-ref"><a href="#ref-6" data-ref="6">[6]</a></sup>, <sup class="cite-ref"><a href="#ref-17" data-ref="17">[17]</a></sup>, <sup class="cite-ref" id="cite-42"><a href="#ref-42" data-ref="42">[42]</a></sup>, <sup class="cite-ref" id="cite-43"><a href="#ref-43" data-ref="43">[43]</a></sup>, <sup class="cite-ref" id="cite-49"><a href="#ref-49" data-ref="49">[49]</a></sup>, <sup class="cite-ref" id="cite-50"><a href="#ref-50" data-ref="50">[50]</a></sup>.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bagal v. Sawant</td>
+<td>Ninth Circuit affirmed dismissal for lack of standing, January 2025; Supreme Court review reportedly declined October 2025. <sup class="cite-ref"><a href="#ref-9" data-ref="9">[9]</a></sup>, <sup class="cite-ref" id="cite-39"><a href="#ref-39" data-ref="39">[39]</a></sup>, <sup class="cite-ref" id="cite-75"><a href="#ref-75" data-ref="75">[75]</a></sup></td>
+</tr>
+<tr>
+<td>Kumar v. Koester</td>
+<td>Ninth Circuit affirmed and remanded for dismissal without prejudice on standing, March 2025. <sup class="cite-ref"><a href="#ref-10" data-ref="10">[10]</a></sup></td>
+</tr>
+<tr>
+<td>HAF v. Kish</td>
+<td>July 2025 dismissal on standing and Younger abstention, without leave to amend. <sup class="cite-ref"><a href="#ref-6" data-ref="6">[6]</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>These three cases did not resolve the constitutional merits of naming caste.</p>
+<div class="section-rule"><span class="section-rule-tag">Survey methodology</span><div class="section-rule-line"></div></div>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Equality Labs 2018</th>
+<th>Carnegie/YouGov 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample</td>
+<td>1,534 responses cleaned to 1,200</td>
+<td>1,206 adults</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>Self-selected South Asian heritage respondents</td>
+<td>Weighted opt-in Indian American panel</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>While in diaspora; no stated window</td>
+<td>Previous 12 months</td>
+</tr>
+<tr>
+<td>Finding</td>
+<td>About two-thirds of Dalit respondents reported unfair workplace treatment</td>
+<td>7% reported caste discrimination</td>
+</tr>
+<tr>
+<td>Policy question</td>
+<td>Not asked</td>
+<td>77% support new laws or regulations prohibiting caste discrimination</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources <sup class="cite-ref"><a href="#ref-7" data-ref="7">[7]</a></sup>, <sup class="cite-ref"><a href="#ref-8" data-ref="8">[8]</a></sup>, <sup class="cite-ref" id="cite-55"><a href="#ref-55" data-ref="55">[55]</a></sup>, <sup class="cite-ref" id="cite-56"><a href="#ref-56" data-ref="56">[56]</a></sup>. The measures are not directly comparable. Carnegie reported 32% no caste identity and 14% did not know.</p>
+<div class="section-rule"><span class="section-rule-tag">SB 403 legislative journey</span><div class="section-rule-line"></div></div>
+<p>Introduced February 9, 2023 by Aisha Wahab, coauthored by Jasmeet Bains. Senate passage May 11, 34–1; Assembly Judiciary July 5, 9–0; Assembly passage August 28, 55–3; Senate concurrence September 5, 31–5; enrolled September 7; veto October 7; veto sustained January 25, 2024. The bill moved from a named category to inclusion within ancestry. Original and intermediate texts were not all retrieved in the supplied research. <sup class="cite-ref"><a href="#ref-1" data-ref="1">[1]</a></sup>, <sup class="cite-ref"><a href="#ref-4" data-ref="4">[4]</a></sup>, <sup class="cite-ref"><a href="#ref-18" data-ref="18">[18]</a></sup>, <sup class="cite-ref" id="cite-32"><a href="#ref-32" data-ref="32">[32]</a></sup>, <sup class="cite-ref" id="cite-57"><a href="#ref-57" data-ref="57">[57]</a></sup>, <sup class="cite-ref" id="cite-58"><a href="#ref-58" data-ref="58">[58]</a></sup>, <sup class="cite-ref" id="cite-59"><a href="#ref-59" data-ref="59">[59]</a></sup>, <sup class="cite-ref" id="cite-60"><a href="#ref-60" data-ref="60">[60]</a></sup>.</p>
+<div class="section-rule"><span class="section-rule-tag">Organizations and funding</span><div class="section-rule-line"></div></div>
+<p>The Senate analysis listed ten cosponsors: Alphabet Workers Union–CWA, Ambedkar Association of North America, Asian Pacific American Labor Alliance, Equality Labs, Hindus for Caste Equity, Jakara Movement, Sikh American Legal Defense and Education Fund, Sikh Coalition, South Asian Network and TechEquity Collaborative. It recorded more than 80 supporting organizations and 40 opposing organizations. <sup class="cite-ref"><a href="#ref-4" data-ref="4">[4]</a></sup> Equality Labs reported more than 700 advocacy meetings; this is its own account. <sup class="cite-ref" id="cite-63"><a href="#ref-63" data-ref="63">[63]</a></sup></p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Funder</th>
+<th>Recipient / purpose</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ford Foundation</td>
+<td>Fractured Atlas for Equality Labs digital security, 2019–21</td>
+<td>$250,000 <sup class="cite-ref" id="cite-64"><a href="#ref-64" data-ref="64">[64]</a></sup></td>
+</tr>
+<tr>
+<td>Ford Foundation</td>
+<td>Fractured Atlas for Equality Labs digital security and rapid response, 2021–23</td>
+<td>$350,000 <sup class="cite-ref" id="cite-65"><a href="#ref-65" data-ref="65">[65]</a></sup></td>
+</tr>
+<tr>
+<td>Nathan Cummings Foundation</td>
+<td>General support</td>
+<td>Not published <sup class="cite-ref" id="cite-66"><a href="#ref-66" data-ref="66">[66]</a></sup></td>
+</tr>
+<tr>
+<td>San Francisco Foundation</td>
+<td>Digital security capacity</td>
+<td>Not published <sup class="cite-ref" id="cite-67"><a href="#ref-67" data-ref="67">[67]</a></sup></td>
+</tr>
+<tr>
+<td>Luminate</td>
+<td>General funding</td>
+<td>Not published <sup class="cite-ref"><a href="#ref-68" data-ref="68">[68]</a></sup>, <sup class="cite-ref" id="cite-69"><a href="#ref-69" data-ref="69">[69]</a></sup></td>
+</tr>
+<tr>
+<td>Libra Foundation</td>
+<td>Listed grantee</td>
+<td>Not published <sup class="cite-ref" id="cite-70"><a href="#ref-70" data-ref="70">[70]</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>OSF funding is not established by the supplied primary records. HfHR Action filing data and HAF and CoHNA organization-level financial filings appear in <sup class="cite-ref" id="cite-71"><a href="#ref-71" data-ref="71">[71]</a></sup>, <sup class="cite-ref" id="cite-72"><a href="#ref-72" data-ref="72">[72]</a></sup>, <sup class="cite-ref" id="cite-73"><a href="#ref-73" data-ref="73">[73]</a></sup>. These are not evidence of spending on a particular bill.</p>
+<div class="section-rule"><span class="section-rule-tag">Legislative tracker</span><div class="section-rule-line"></div></div>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Jurisdiction</th>
+<th>Measure</th>
+<th>Status in supplied December 2026 research</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>California</td>
+<td>SB 403</td>
+<td>Vetoed; veto sustained <sup class="cite-ref"><a href="#ref-1" data-ref="1">[1]</a></sup>, <sup class="cite-ref"><a href="#ref-18" data-ref="18">[18]</a></sup>, <sup class="cite-ref"><a href="#ref-32" data-ref="32">[32]</a></sup></td>
+</tr>
+<tr>
+<td>Seattle</td>
+<td>Ordinance 126767</td>
+<td>Enacted, effective March 25, 2023 <sup class="cite-ref"><a href="#ref-2" data-ref="2">[2]</a></sup>, <sup class="cite-ref" id="cite-19"><a href="#ref-19" data-ref="19">[19]</a></sup></td>
+</tr>
+<tr>
+<td>Fresno</td>
+<td>B-27</td>
+<td>Adopted September 28, 2023 <sup class="cite-ref"><a href="#ref-3" data-ref="3">[3]</a></sup></td>
+</tr>
+<tr>
+<td>New York</td>
+<td>S6531 / A6920</td>
+<td>No committee advance after January 7, 2026 <sup class="cite-ref"><a href="#ref-34" data-ref="34">[34]</a></sup>, <sup class="cite-ref"><a href="#ref-35" data-ref="35">[35]</a></sup>, <sup class="cite-ref"><a href="#ref-89" data-ref="89">[89]</a></sup></td>
+</tr>
+<tr>
+<td>Federal and other jurisdictions</td>
+<td>Other measures</td>
+<td>No additional measure located in supplied limited search; not a comprehensive census</td>
+</tr>
+</tbody>
+</table></div>
+<div class="section-rule"><span class="section-rule-tag">University policies</span><div class="section-rule-line"></div></div>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Institution</th>
+<th>Most recently documented language or action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brandeis</td>
+<td>2019 interpretation, current formal text not checked <sup class="cite-ref"><a href="#ref-16" data-ref="16">[16]</a></sup>, <sup class="cite-ref"><a href="#ref-78" data-ref="78">[78]</a></sup></td>
+</tr>
+<tr>
+<td>Colby</td>
+<td>2024–25 handbook names caste <sup class="cite-ref"><a href="#ref-27" data-ref="27">[27]</a></sup>, <sup class="cite-ref" id="cite-79"><a href="#ref-79" data-ref="79">[79]</a></sup></td>
+</tr>
+<tr>
+<td>UC Davis</td>
+<td>2021 national origin including caste or perceived caste <sup class="cite-ref"><a href="#ref-24" data-ref="24">[24]</a></sup></td>
+</tr>
+<tr>
+<td>UC system</td>
+<td>FAQ interprets ancestry to include caste; effective date unconfirmed <sup class="cite-ref" id="cite-80"><a href="#ref-80" data-ref="80">[80]</a></sup></td>
+</tr>
+<tr>
+<td>Harvard</td>
+<td>2021 union agreement and 2023 university policy name caste; successor agreement unconfirmed <sup class="cite-ref"><a href="#ref-28" data-ref="28">[28]</a></sup>, <sup class="cite-ref" id="cite-40"><a href="#ref-40" data-ref="40">[40]</a></sup>, <sup class="cite-ref" id="cite-41"><a href="#ref-41" data-ref="41">[41]</a></sup>, <sup class="cite-ref" id="cite-81"><a href="#ref-81" data-ref="81">[81]</a></sup>, <sup class="cite-ref" id="cite-82"><a href="#ref-82" data-ref="82">[82]</a></sup></td>
+</tr>
+<tr>
+<td>CSU</td>
+<td>Race or ethnicity includes caste or shared ancestry <sup class="cite-ref"><a href="#ref-29" data-ref="29">[29]</a></sup>, <sup class="cite-ref" id="cite-83"><a href="#ref-83" data-ref="83">[83]</a></sup></td>
+</tr>
+<tr>
+<td>Brown</td>
+<td>Removed explicit category in 2025, retained coverage; equity page discrepancy <sup class="cite-ref"><a href="#ref-11" data-ref="11">[11]</a></sup>, <sup class="cite-ref"><a href="#ref-12" data-ref="12">[12]</a></sup>, <sup class="cite-ref" id="cite-84"><a href="#ref-84" data-ref="84">[84]</a></sup>, <sup class="cite-ref" id="cite-85"><a href="#ref-85" data-ref="85">[85]</a></sup>, <sup class="cite-ref" id="cite-86"><a href="#ref-86" data-ref="86">[86]</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<div class="section-rule"><span class="section-rule-tag">Measuring effects and unresolved questions</span><div class="section-rule-line"></div></div>
+<p>Complaint counts alone cannot distinguish rising discrimination from improved reporting. Compare complaint outcomes, resolution time, remedies, retaliation, respondent characteristics (with privacy safeguards), and repeated surveys across comparable institutions. Complaint data was not located in the supplied review. Existing legal coverage outside California, current Cisco status, and the effect of naming caste remain unresolved. <sup class="cite-ref"><a href="#ref-1" data-ref="1">[1]</a></sup>, <sup class="cite-ref"><a href="#ref-4" data-ref="4">[4]</a></sup>, <sup class="cite-ref" id="cite-44"><a href="#ref-44" data-ref="44">[44]</a></sup>, <sup class="cite-ref" id="cite-90"><a href="#ref-90" data-ref="90">[90]</a></sup>, <sup class="cite-ref" id="cite-91"><a href="#ref-91" data-ref="91">[91]</a></sup>, <sup class="cite-ref" id="cite-92"><a href="#ref-92" data-ref="92">[92]</a></sup>.</p>
+</article>
+
+<article id="sources" class="tab-content">
+<p class="article-parent-title">Caste Discrimination Law in the United States: SB 403 and After</p>
+<h2>Sources &amp; Evidence</h2>
+<p class="subtitle"><em>Primary records, data and reporting, grouped by evidentiary type.</em></p>
+<div class="article-meta">
+<span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+<span>December 2026</span>&nbsp;&middot;&nbsp;
+<span>Sources &amp; Evidence</span>
+</div>
+<p>References 1–93 retain the supplied v5 numbering; 94–100 are supplemental manuscript links. Links and source-access status have not been independently rechecked for this edition. The collection includes primary records, reporting, advocacy statements and aggregators; inclusion does not imply equal evidentiary weight.</p>
+<p>Entries are grouped by evidentiary type: primary records, data and research, then reporting and commentary. The grouping is an editorial classification of each link, not a finding about its reliability.</p>
+<div class="section-rule"><span class="section-rule-tag">Primary Sources</span><div class="section-rule-line"></div></div>
+<div class="src-item" id="ref-1"><span class="src-num">[1]</span><span class="src-body"><a href="https://gov.ca.gov/wp-content/uploads/2023/10/SB-403-Veto-1.pdf" rel="noopener" target="_blank">gov.ca.gov/wp-content/uploads/2023/10/SB-403-Veto-1.pdf</a><a href="#" class="src-back" data-back="1" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-2"><span class="src-num">[2]</span><span class="src-body"><a href="https://clerk.seattle.gov/search/ordinances/126767" rel="noopener" target="_blank">clerk.seattle.gov/search/ordinances/126767</a><a href="#" class="src-back" data-back="2" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-3"><span class="src-num">[3]</span><span class="src-body"><a href="https://agendas.fresno.gov/en/legislation/id-23-1395-16827" rel="noopener" target="_blank">agendas.fresno.gov/en/legislation/id-23-1395-16827</a><a href="#" class="src-back" data-back="3" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-4"><span class="src-num">[4]</span><span class="src-body"><a href="https://sjud.senate.ca.gov/sites/sjud.senate.ca.gov/files/sb_403.pdf" rel="noopener" target="_blank">sjud.senate.ca.gov/sites/sjud.senate.ca.gov/files/sb_403.pdf</a><a href="#" class="src-back" data-back="4" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-6"><span class="src-num">[6]</span><span class="src-body"><a href="https://www.hinduamerican.org/wp-content/uploads/2025/07/2025-07-21-66-HAF-v.-Kish-Order-re-Mot-to-Dismiss-Granted.pdf" rel="noopener" target="_blank">www.hinduamerican.org/wp-content/uploads/2025/07/2025-07-21-66-HAF-v.-Kish-Order-re-Mot-to-Dismiss-Granted.pdf</a><a href="#" class="src-back" data-back="6" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-9"><span class="src-num">[9]</span><span class="src-body"><a href="https://cdn.ca9.uscourts.gov/datastore/memoranda/2025/01/21/24-1488.pdf" rel="noopener" target="_blank">cdn.ca9.uscourts.gov/datastore/memoranda/2025/01/21/24-1488.pdf</a><a href="#" class="src-back" data-back="9" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-10"><span class="src-num">[10]</span><span class="src-body"><a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2025/03/12/23-4363.pdf" rel="noopener" target="_blank">cdn.ca9.uscourts.gov/datastore/opinions/2025/03/12/23-4363.pdf</a><a href="#" class="src-back" data-back="10" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-11"><span class="src-num">[11]</span><span class="src-body"><a href="https://www.brown.edu/news/2022-12-01/caste" rel="noopener" target="_blank">www.brown.edu/news/2022-12-01/caste</a><a href="#" class="src-back" data-back="11" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-12"><span class="src-num">[12]</span><span class="src-body"><a href="https://campus-life.brown.edu/announcements/campus-climate-and-corporation-policy-updates" rel="noopener" target="_blank">campus-life.brown.edu/announcements/campus-climate-and-corporation-policy-updates</a><a href="#" class="src-back" data-back="12" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-16"><span class="src-num">[16]</span><span class="src-body"><a href="https://www.brandeis.edu/human-resources/policies/discrimination/caste-statement.html" rel="noopener" target="_blank">www.brandeis.edu/human-resources/policies/discrimination/caste-statement.html</a><a href="#" class="src-back" data-back="16" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-17"><span class="src-num">[17]</span><span class="src-body"><a href="https://calcivilrights.ca.gov/?p=512445" rel="noopener" target="_blank">calcivilrights.ca.gov/?p=512445</a><a href="#" class="src-back" data-back="17" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-24"><span class="src-num">[24]</span><span class="src-body"><a href="https://diversity.sf.ucdavis.edu/sites/g/files/dgvnsk731/files/inline-files/harassment.pdf" rel="noopener" target="_blank">diversity.sf.ucdavis.edu/sites/g/files/dgvnsk731/files/inline-files/harassment.pdf</a><a href="#" class="src-back" data-back="24" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-25"><span class="src-num">[25]</span><span class="src-body"><a href="https://assets.publishing.service.gov.uk/media/5b5203f2ed915d0b72e1d319/Caste_in_Great_Britain_and_equality_law-consultation_response.pdf" rel="noopener" target="_blank">assets.publishing.service.gov.uk/media/5b5203f2ed915d0b72e1d319/Caste_in_Great_Britain_and_equality_law-consultation_response.pdf</a></span></div>
+<div class="src-item" id="ref-27"><span class="src-num">[27]</span><span class="src-body"><a href="https://news.colby.edu/story/caste-added-to-colbys-nondiscrimination-policy/" rel="noopener" target="_blank">news.colby.edu/story/caste-added-to-colbys-nondiscrimination-policy/</a><a href="#" class="src-back" data-back="27" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-29"><span class="src-num">[29]</span><span class="src-body"><a href="https://www.calstate.edu/csu-system/administration/systemwide-human-resources/civil-rights/titleix/Documents/Superceded-Policy-Nondiscrimination-Policy-Dated-01-01-2023-forwebpage.pdf" rel="noopener" target="_blank">www.calstate.edu/csu-system/administration/systemwide-human-resources/civil-rights/titleix/Documents/Superceded-Policy-Nondiscrimination-Policy-Dated-01-01-2023-forwebpage.pdf</a><a href="#" class="src-back" data-back="29" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-34"><span class="src-num">[34]</span><span class="src-body"><a href="https://www.nysenate.gov/legislation/bills/2025/S6531" rel="noopener" target="_blank">www.nysenate.gov/legislation/bills/2025/S6531</a><a href="#" class="src-back" data-back="34" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-35"><span class="src-num">[35]</span><span class="src-body"><a href="https://nyassembly.gov/leg/?default_fld=&amp;leg_video=&amp;bn=A06920&amp;term=2025&amp;Summary=Y&amp;Actions=Y&amp;Text=Y&amp;Memo=Y" rel="noopener" target="_blank">nyassembly.gov/leg/?default_fld=&amp;leg_video=&amp;bn=A06920&amp;term=2025&amp;Summary=Y&amp;Actions=Y&amp;Text=Y&amp;Memo=Y</a><a href="#" class="src-back" data-back="35" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-40"><span class="src-num">[40]</span><span class="src-body"><a href="https://csndr.harvard.edu/university-NDAB-policies" rel="noopener" target="_blank">csndr.harvard.edu/university-NDAB-policies</a><a href="#" class="src-back" data-back="40" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-41"><span class="src-num">[41]</span><span class="src-body"><a href="https://csndr.harvard.edu/frequently-asked-questions" rel="noopener" target="_blank">csndr.harvard.edu/frequently-asked-questions</a><a href="#" class="src-back" data-back="41" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-57"><span class="src-num">[57]</span><span class="src-body"><a href="https://sd10.senate.ca.gov/node/236" rel="noopener" target="_blank">sd10.senate.ca.gov/node/236</a><a href="#" class="src-back" data-back="57" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-64"><span class="src-num">[64]</span><span class="src-body"><a href="https://fordfoundation.org/work/our-grants/awarded-grants/grants-database/fractured-atlas-productions-134206" rel="noopener" target="_blank">fordfoundation.org/work/our-grants/awarded-grants/grants-database/fractured-atlas-productions-134206</a><a href="#" class="src-back" data-back="64" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-65"><span class="src-num">[65]</span><span class="src-body"><a href="https://fordfoundation.org/work/our-grants/awarded-grants/grants-database/fractured-atlas-productions-140036" rel="noopener" target="_blank">fordfoundation.org/work/our-grants/awarded-grants/grants-database/fractured-atlas-productions-140036</a><a href="#" class="src-back" data-back="65" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-75"><span class="src-num">[75]</span><span class="src-body"><a href="https://www.supremecourt.gov/DocketPDF/25/25-67/" rel="noopener" target="_blank">www.supremecourt.gov/DocketPDF/25/25-67/</a><a href="#" class="src-back" data-back="75" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-78"><span class="src-num">[78]</span><span class="src-body"><a href="https://www.brandeis.edu/president/letters/2019-12-17-adding-caste-to-our-nondiscrimination-harassment-policy.html" rel="noopener" target="_blank">www.brandeis.edu/president/letters/2019-12-17-adding-caste-to-our-nondiscrimination-harassment-policy.html</a><a href="#" class="src-back" data-back="78" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-79"><span class="src-num">[79]</span><span class="src-body"><a href="https://life.colby.edu/wp-content/uploads/2025/08/Archived-AY-24-25-Handbook-.pdf" rel="noopener" target="_blank">life.colby.edu/wp-content/uploads/2025/08/Archived-AY-24-25-Handbook-.pdf</a><a href="#" class="src-back" data-back="79" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-80"><span class="src-num">[80]</span><span class="src-body"><a href="https://www.ucop.edu/anti-discrimination/faq/index.html" rel="noopener" target="_blank">www.ucop.edu/anti-discrimination/faq/index.html</a><a href="#" class="src-back" data-back="80" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-81"><span class="src-num">[81]</span><span class="src-body"><a href="https://studentunionization.harvard.edu/files/hgsu/files/final_word_document_of_cba_unsigned.pdf" rel="noopener" target="_blank">studentunionization.harvard.edu/files/hgsu/files/final_word_document_of_cba_unsigned.pdf</a><a href="#" class="src-back" data-back="81" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-82"><span class="src-num">[82]</span><span class="src-body"><a href="https://academicunionization.harvard.edu/resource/proposed-collective-bargaining-agreement-51426" rel="noopener" target="_blank">academicunionization.harvard.edu/resource/proposed-collective-bargaining-agreement-51426</a><a href="#" class="src-back" data-back="82" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-83"><span class="src-num">[83]</span><span class="src-body"><a href="https://www.calstate.edu/csu-system/administration/systemwide-human-resources/civil-rights/Pages/csu-nondiscrimination-policy.aspx" rel="noopener" target="_blank">www.calstate.edu/csu-system/administration/systemwide-human-resources/civil-rights/Pages/csu-nondiscrimination-policy.aspx</a><a href="#" class="src-back" data-back="83" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-84"><span class="src-num">[84]</span><span class="src-body"><a href="https://policy.brown.edu/policy/nondiscrimination" rel="noopener" target="_blank">policy.brown.edu/policy/nondiscrimination</a><a href="#" class="src-back" data-back="84" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-85"><span class="src-num">[85]</span><span class="src-body"><a href="https://policy.brown.edu/policy/discrimination-and-harassment" rel="noopener" target="_blank">policy.brown.edu/policy/discrimination-and-harassment</a><a href="#" class="src-back" data-back="85" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-86"><span class="src-num">[86]</span><span class="src-body"><a href="https://campus-life.brown.edu/equity-compliance-reporting" rel="noopener" target="_blank">campus-life.brown.edu/equity-compliance-reporting</a><a href="#" class="src-back" data-back="86" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-92"><span class="src-num">[92]</span><span class="src-body"><a href="https://s3.documentcloud.org/documents/23168888/kumar-sinha-csu-complaint-final-10_17_211390810451-c.pdf" rel="noopener" target="_blank">s3.documentcloud.org/documents/23168888/kumar-sinha-csu-complaint-final-10_17_211390810451-c.pdf</a><a href="#" class="src-back" data-back="92" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="section-rule"><span class="section-rule-tag">Data &amp; Research</span><div class="section-rule-line"></div></div>
+<div class="src-item" id="ref-7"><span class="src-num">[7]</span><span class="src-body"><a href="https://clerk.seattle.gov/~cfpics/cf_322573f.pdf" rel="noopener" target="_blank">clerk.seattle.gov/~cfpics/cf_322573f.pdf</a><a href="#" class="src-back" data-back="7" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-8"><span class="src-num">[8]</span><span class="src-body"><a href="https://carnegieendowment.org/research/2025/06/indian-americans-social-survey-data" rel="noopener" target="_blank">carnegieendowment.org/research/2025/06/indian-americans-social-survey-data</a><a href="#" class="src-back" data-back="8" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-13"><span class="src-num">[13]</span><span class="src-body"><a href="https://www.hrw.org/reports/1999/india/India994-15.htm" rel="noopener" target="_blank">www.hrw.org/reports/1999/india/India994-15.htm</a></span></div>
+<div class="src-item" id="ref-14"><span class="src-num">[14]</span><span class="src-body"><a href="https://www.britannica.com/topic/caste-social-differentiation" rel="noopener" target="_blank">www.britannica.com/topic/caste-social-differentiation</a><a href="#" class="src-back" data-back="14" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-15"><span class="src-num">[15]</span><span class="src-body"><a href="https://pluralismarchive.hsites.harvard.edu/event/caste-united-states" rel="noopener" target="_blank">pluralismarchive.hsites.harvard.edu/event/caste-united-states</a><a href="#" class="src-back" data-back="15" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-18"><span class="src-num">[18]</span><span class="src-body"><a href="https://open.pluralpolicy.com/ca/bills/20232024/SB403" rel="noopener" target="_blank">open.pluralpolicy.com/ca/bills/20232024/SB403</a><a href="#" class="src-back" data-back="18" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-32"><span class="src-num">[32]</span><span class="src-body"><a href="https://legiscan.com/CA/text/SB403/2023" rel="noopener" target="_blank">legiscan.com/CA/text/SB403/2023</a><a href="#" class="src-back" data-back="32" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-55"><span class="src-num">[55]</span><span class="src-body"><a href="https://assets.carnegieendowment.org/static/files/2024%20IAAS_Survey3-1.pdf" rel="noopener" target="_blank">assets.carnegieendowment.org/static/files/2024%20IAAS_Survey3-1.pdf</a><a href="#" class="src-back" data-back="55" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-66"><span class="src-num">[66]</span><span class="src-body"><a href="https://nathancummings.org/?p=2203" rel="noopener" target="_blank">nathancummings.org/?p=2203</a><a href="#" class="src-back" data-back="66" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-67"><span class="src-num">[67]</span><span class="src-body"><a href="https://sff.org/grantee-highlight-equality-labs-is-strengthening-digital-defenses-for-activists/" rel="noopener" target="_blank">sff.org/grantee-highlight-equality-labs-is-strengthening-digital-defenses-for-activists/</a><a href="#" class="src-back" data-back="67" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-68"><span class="src-num">[68]</span><span class="src-body"><a href="https://luminategroup.com/investee/equality-labs" rel="noopener" target="_blank">luminategroup.com/investee/equality-labs</a><a href="#" class="src-back" data-back="68" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-69"><span class="src-num">[69]</span><span class="src-body"><a href="https://luminategroup.com/portfolio/es?page=27" rel="noopener" target="_blank">luminategroup.com/portfolio/es?page=27</a><a href="#" class="src-back" data-back="69" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-70"><span class="src-num">[70]</span><span class="src-body"><a href="https://thelibrafoundation.org/grantee-partners/equality-labs" rel="noopener" target="_blank">thelibrafoundation.org/grantee-partners/equality-labs</a><a href="#" class="src-back" data-back="70" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-71"><span class="src-num">[71]</span><span class="src-body"><a href="https://projects.propublica.org/nonprofits/organizations/334867148" rel="noopener" target="_blank">projects.propublica.org/nonprofits/organizations/334867148</a><a href="#" class="src-back" data-back="71" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-72"><span class="src-num">[72]</span><span class="src-body"><a href="https://projects.propublica.org/nonprofits/organizations/680551525" rel="noopener" target="_blank">projects.propublica.org/nonprofits/organizations/680551525</a><a href="#" class="src-back" data-back="72" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-73"><span class="src-num">[73]</span><span class="src-body"><a href="https://projects.propublica.org/nonprofits/organizations/850842385" rel="noopener" target="_blank">projects.propublica.org/nonprofits/organizations/850842385</a><a href="#" class="src-back" data-back="73" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-89"><span class="src-num">[89]</span><span class="src-body"><a href="https://billtrack50.com/billdetail/1870905" rel="noopener" target="_blank">billtrack50.com/billdetail/1870905</a><a href="#" class="src-back" data-back="89" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-91"><span class="src-num">[91]</span><span class="src-body"><a href="https://hrlr.law.columbia.edu/files/2026/03/Ram_Casteism-and-the-Hindu-Far-Right_Final-Upload.pdf" rel="noopener" target="_blank">hrlr.law.columbia.edu/files/2026/03/Ram_Casteism-and-the-Hindu-Far-Right_Final-Upload.pdf</a><a href="#" class="src-back" data-back="91" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-98"><span class="src-num">[98]</span><span class="src-body"><a href="https://calmatters.digitaldemocracy.org/bills/ca_202320240sb403" rel="noopener" target="_blank">calmatters.digitaldemocracy.org/bills/ca_202320240sb403</a><a href="#" class="src-back" data-back="98" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="section-rule"><span class="section-rule-tag">Reporting &amp; Commentary</span><div class="section-rule-line"></div></div>
+<div class="src-item" id="ref-5"><span class="src-num">[5]</span><span class="src-body"><a href="https://fortune.com/2023/04/11/cisco-caste-discrimination-case-dismissed/" rel="noopener" target="_blank">fortune.com/2023/04/11/cisco-caste-discrimination-case-dismissed/</a><a href="#" class="src-back" data-back="5" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-19"><span class="src-num">[19]</span><span class="src-body"><a href="https://natlawreview.com/article/seattle-enacts-first-its-kind-law-protecting-individuals-against-discrimination" rel="noopener" target="_blank">natlawreview.com/article/seattle-enacts-first-its-kind-law-protecting-individuals-against-discrimination</a><a href="#" class="src-back" data-back="19" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-20"><span class="src-num">[20]</span><span class="src-body"><a href="https://news.bloombergtax.com/daily-tax-report-international/seattles-new-caste-bias-ban-renews-calls-for-federal-guidance" rel="noopener" target="_blank">news.bloombergtax.com/daily-tax-report-international/seattles-new-caste-bias-ban-renews-calls-for-federal-guidance</a></span></div>
+<div class="src-item" id="ref-21"><span class="src-num">[21]</span><span class="src-body"><a href="https://calmatters.org/politics/2023/06/caste-discrimination-california/" rel="noopener" target="_blank">calmatters.org/politics/2023/06/caste-discrimination-california/</a></span></div>
+<div class="src-item" id="ref-22"><span class="src-num">[22]</span><span class="src-body"><a href="https://calmatters.org/politics/2023/07/caste-discrimination-california-2/" rel="noopener" target="_blank">calmatters.org/politics/2023/07/caste-discrimination-california-2/</a></span></div>
+<div class="src-item" id="ref-23"><span class="src-num">[23]</span><span class="src-body"><a href="https://www.dwt.com/blogs/employment-labor-and-benefits/2023/02/seattle-caste-discrimination-ordinance-employment" rel="noopener" target="_blank">www.dwt.com/blogs/employment-labor-and-benefits/2023/02/seattle-caste-discrimination-ordinance-employment</a><a href="#" class="src-back" data-back="23" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-26"><span class="src-num">[26]</span><span class="src-body"><a href="https://www.cipp.org.uk/resources/news/the-equality-act-2010-caste-discrimination.html" rel="noopener" target="_blank">www.cipp.org.uk/resources/news/the-equality-act-2010-caste-discrimination.html</a></span></div>
+<div class="src-item" id="ref-28"><span class="src-num">[28]</span><span class="src-body"><a href="https://www.nbcnews.com/news/asian-america/harvard-adds-caste-bias-protections-graduate-student-workers-rcna7279" rel="noopener" target="_blank">www.nbcnews.com/news/asian-america/harvard-adds-caste-bias-protections-graduate-student-workers-rcna7279</a><a href="#" class="src-back" data-back="28" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-30"><span class="src-num">[30]</span><span class="src-body"><a href="https://equalitylabs.org/media/2021/10/equality-labs-commends-uc-davis-move-towards-caste-protections/" rel="noopener" target="_blank">equalitylabs.org/media/2021/10/equality-labs-commends-uc-davis-move-towards-caste-protections/</a></span></div>
+<div class="src-item" id="ref-31"><span class="src-num">[31]</span><span class="src-body"><a href="https://www.equalitylabs.org/media/2021/12/equality-labs-congratulates-harvard-graduate-student-union-in-historic-win-for-workers-rights-and-caste-equity/" rel="noopener" target="_blank">www.equalitylabs.org/media/2021/12/equality-labs-congratulates-harvard-graduate-student-union-in-historic-win-for-workers-rights-and-caste-equity/</a></span></div>
+<div class="src-item" id="ref-33"><span class="src-num">[33]</span><span class="src-body"><a href="https://gvwire.com/2023/08/11/fresno-passes-caste-protections-a-california-first/" rel="noopener" target="_blank">gvwire.com/2023/08/11/fresno-passes-caste-protections-a-california-first/</a></span></div>
+<div class="src-item" id="ref-36"><span class="src-num">[36]</span><span class="src-body"><a href="https://cohna.org/media/CoHNA_Memorandum_to_NY_Lawmakers_on_S6531_and_A6920_June_2_2026.pdf" rel="noopener" target="_blank">cohna.org/media/CoHNA_Memorandum_to_NY_Lawmakers_on_S6531_and_A6920_June_2_2026.pdf</a></span></div>
+<div class="src-item" id="ref-37"><span class="src-num">[37]</span><span class="src-body"><a href="https://youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25" rel="noopener" target="_blank">youtu.be/ueBrPOGBtck?si=vJJNUuOzl6EAc8Tb&amp;t=25</a><a href="#" class="src-back" data-back="37" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-38"><span class="src-num">[38]</span><span class="src-body"><a href="https://www.newindiaabroad.com/news/documentary-revisits-caste-controversy-in-california-tech-sector" rel="noopener" target="_blank">www.newindiaabroad.com/news/documentary-revisits-caste-controversy-in-california-tech-sector</a></span></div>
+<div class="src-item" id="ref-39"><span class="src-num">[39]</span><span class="src-body"><a href="https://www.law360.com/employment-authority/amp/articles/2397572" rel="noopener" target="_blank">www.law360.com/employment-authority/amp/articles/2397572</a><a href="#" class="src-back" data-back="39" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-42"><span class="src-num">[42]</span><span class="src-body"><a href="https://unicourt.com/case/ca-scl-california-department-of-fair-employment-and-housing-vs-cisco-systems-inc-et-al-1160969" rel="noopener" target="_blank">unicourt.com/case/ca-scl-california-department-of-fair-employment-and-housing-vs-cisco-systems-inc-et-al-1160969</a><a href="#" class="src-back" data-back="42" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-43"><span class="src-num">[43]</span><span class="src-body"><a href="https://www.cbsnews.com/sanfrancisco/news/cisco-still-faces-caste-bias-suit-dalit-engineers-case-dismissed/" rel="noopener" target="_blank">www.cbsnews.com/sanfrancisco/news/cisco-still-faces-caste-bias-suit-dalit-engineers-case-dismissed/</a><a href="#" class="src-back" data-back="43" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-44"><span class="src-num">[44]</span><span class="src-body"><a href="https://news.bloomberglaw.com/employment/rare-caste-bias-case-advances-raising-calls-for-federal-action" rel="noopener" target="_blank">news.bloomberglaw.com/employment/rare-caste-bias-case-advances-raising-calls-for-federal-action</a><a href="#" class="src-back" data-back="44" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-45"><span class="src-num">[45]</span><span class="src-body"><a href="https://www.dailyjournal.com/article/377402-hindu-group-pauses-religious-bias-claim-against-stateu" rel="noopener" target="_blank">www.dailyjournal.com/article/377402-hindu-group-pauses-religious-bias-claim-against-stateu</a></span></div>
+<div class="src-item" id="ref-46"><span class="src-num">[46]</span><span class="src-body"><a href="https://www.hinduamerican.org/press/caste-discrimination-case-cisco-engineers-dismissed/" rel="noopener" target="_blank">www.hinduamerican.org/press/caste-discrimination-case-cisco-engineers-dismissed/</a></span></div>
+<div class="src-item" id="ref-47"><span class="src-num">[47]</span><span class="src-body"><a href="https://asamnews.com/2025/07/30/hindu-american-foundation-lawsuit-against-california-civil-rights-department-dismissed/" rel="noopener" target="_blank">asamnews.com/2025/07/30/hindu-american-foundation-lawsuit-against-california-civil-rights-department-dismissed/</a></span></div>
+<div class="src-item" id="ref-48"><span class="src-num">[48]</span><span class="src-body"><a href="https://akscusa.org/press-releases/major-victory-caste-discrimination-case-against-cisco-in-discovery/" rel="noopener" target="_blank">akscusa.org/press-releases/major-victory-caste-discrimination-case-against-cisco-in-discovery/</a></span></div>
+<div class="src-item" id="ref-49"><span class="src-num">[49]</span><span class="src-body"><a href="https://courtdocket.org/cisco-caste-lawsuit-rulings-court-path-and-civil-rights-stakes/" rel="noopener" target="_blank">courtdocket.org/cisco-caste-lawsuit-rulings-court-path-and-civil-rights-stakes/</a><a href="#" class="src-back" data-back="49" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-50"><span class="src-num">[50]</span><span class="src-body"><a href="https://trellis.law/doc/74131623/memorandum-points-and-authorities-iso-ex-parte" rel="noopener" target="_blank">trellis.law/doc/74131623/memorandum-points-and-authorities-iso-ex-parte</a><a href="#" class="src-back" data-back="50" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-51"><span class="src-num">[51]</span><span class="src-body"><a href="https://thewire.in/article/caste/a-us-federal-courts-verdict-affirms-the-states-intervention-in-combating-caste-discrimination" rel="noopener" target="_blank">thewire.in/article/caste/a-us-federal-courts-verdict-affirms-the-states-intervention-in-combating-caste-discrimination</a></span></div>
+<div class="src-item" id="ref-52"><span class="src-num">[52]</span><span class="src-body"><a href="https://www.hinduamerican.org/california-civil-rights-department-case-dismissed" rel="noopener" target="_blank">www.hinduamerican.org/california-civil-rights-department-case-dismissed</a></span></div>
+<div class="src-item" id="ref-53"><span class="src-num">[53]</span><span class="src-body"><a href="https://www.uniindia.com/prnewswire/castegate-the-untold-story-the-award-winning-documentary-on-the-cisco-caste-controversy-and-californ/249002" rel="noopener" target="_blank">www.uniindia.com/prnewswire/castegate-the-untold-story-the-award-winning-documentary-on-the-cisco-caste-controversy-and-californ/249002</a></span></div>
+<div class="src-item" id="ref-54"><span class="src-num">[54]</span><span class="src-body"><a href="https://shows.acast.com/thats-so-hindu/episodes/697aab33fbdedf6404428760" rel="noopener" target="_blank">shows.acast.com/thats-so-hindu/episodes/697aab33fbdedf6404428760</a></span></div>
+<div class="src-item" id="ref-56"><span class="src-num">[56]</span><span class="src-body"><a href="https://npr.org/sections/codeswitch/2018/04/25/605030018/when-caste-discrimination-comes-to-the-united-states" rel="noopener" target="_blank">npr.org/sections/codeswitch/2018/04/25/605030018/when-caste-discrimination-comes-to-the-united-states</a><a href="#" class="src-back" data-back="56" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-58"><span class="src-num">[58]</span><span class="src-body"><a href="https://www.ebglaw.com/workforce-bulletin/california-passes-the-first-u-s-state-wide-ban-on-caste-discrimination" rel="noopener" target="_blank">www.ebglaw.com/workforce-bulletin/california-passes-the-first-u-s-state-wide-ban-on-caste-discrimination</a><a href="#" class="src-back" data-back="58" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-59"><span class="src-num">[59]</span><span class="src-body"><a href="https://www.littler.com/node/610236" rel="noopener" target="_blank">www.littler.com/node/610236</a><a href="#" class="src-back" data-back="59" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-60"><span class="src-num">[60]</span><span class="src-body"><a href="https://www.nbcnews.com/news/asian-america/californias-caste-bill-moves-forward-one-change-rcna92927" rel="noopener" target="_blank">www.nbcnews.com/news/asian-america/californias-caste-bill-moves-forward-one-change-rcna92927</a><a href="#" class="src-back" data-back="60" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-61"><span class="src-num">[61]</span><span class="src-body"><a href="https://www.hinduamerican.org/wp-content/uploads/2023/06/June-SB-403A-Opposition-Letter.pdf" rel="noopener" target="_blank">www.hinduamerican.org/wp-content/uploads/2023/06/June-SB-403A-Opposition-Letter.pdf</a></span></div>
+<div class="src-item" id="ref-62"><span class="src-num">[62]</span><span class="src-body"><a href="https://americankahani.com/lead-stories/hindu-american-groups-applaud-revision-of-racist-anti-indian-language-in-california-caste-bill/" rel="noopener" target="_blank">americankahani.com/lead-stories/hindu-american-groups-applaud-revision-of-racist-anti-indian-language-in-california-caste-bill/</a><a href="#" class="src-back" data-back="62" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-63"><span class="src-num">[63]</span><span class="src-body"><a href="https://equalitylabs.org/?p=1269" rel="noopener" target="_blank">equalitylabs.org/?p=1269</a><a href="#" class="src-back" data-back="63" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-74"><span class="src-num">[74]</span><span class="src-body"><a href="https://www.morganlewis.com/pubs/2023/03/seattle-becomes-first-us-jurisdiction-to-add-caste-as-a-protected-class" rel="noopener" target="_blank">www.morganlewis.com/pubs/2023/03/seattle-becomes-first-us-jurisdiction-to-add-caste-as-a-protected-class</a></span></div>
+<div class="src-item" id="ref-76"><span class="src-num">[76]</span><span class="src-body"><a href="https://www.nbcnews.com/news/asian-america/fresno-becomes-second-us-city-ban-caste-discrimination-rcna117940" rel="noopener" target="_blank">www.nbcnews.com/news/asian-america/fresno-becomes-second-us-city-ban-caste-discrimination-rcna117940</a></span></div>
+<div class="src-item" id="ref-77"><span class="src-num">[77]</span><span class="src-body"><a href="https://www.hinduamerican.org/csu-caste-discrimination-appeal-dismissed-procedural-grounds" rel="noopener" target="_blank">www.hinduamerican.org/csu-caste-discrimination-appeal-dismissed-procedural-grounds</a></span></div>
+<div class="src-item" id="ref-87"><span class="src-num">[87]</span><span class="src-body"><a href="https://www.wgbh.org/news/education/2022/03/14/hidden-discrimination-california-university-joins-national-trend-to-protect-against-caste-bias-on-campus" rel="noopener" target="_blank">www.wgbh.org/news/education/2022/03/14/hidden-discrimination-california-university-joins-national-trend-to-protect-against-caste-bias-on-campus</a></span></div>
+<div class="src-item" id="ref-88"><span class="src-num">[88]</span><span class="src-body"><a href="https://nripulse.com/new-york-caste-discrimination-bills-stall-as-session-ends-drawing-praise-from-hindu-advocacy-group/" rel="noopener" target="_blank">nripulse.com/new-york-caste-discrimination-bills-stall-as-session-ends-drawing-praise-from-hindu-advocacy-group/</a><a href="#" class="src-back" data-back="88" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-90"><span class="src-num">[90]</span><span class="src-body"><a href="https://www.findlaw.com/?p=204924" rel="noopener" target="_blank">www.findlaw.com/?p=204924</a><a href="#" class="src-back" data-back="90" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-93"><span class="src-num">[93]</span><span class="src-body"><a href="https://kqed.org/news/11955060/california-caste-discrimination-bill-full-assembly-vote" rel="noopener" target="_blank">kqed.org/news/11955060/california-caste-discrimination-bill-full-assembly-vote</a></span></div>
+<div class="src-item" id="ref-94"><span class="src-num">[94]</span><span class="src-body"><a href="https://www.nbcnews.com/news/asian-america/calif-scraps-caste-bias-case-cisco-engineers-company-still-sued-rcna79434" rel="noopener" target="_blank">www.nbcnews.com/news/asian-america/calif-scraps-caste-bias-case-cisco-engineers-company-still-sued-rcna79434</a><a href="#" class="src-back" data-back="94" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-95"><span class="src-num">[95]</span><span class="src-body"><a href="https://www.equalitylabs.org/work/caste-equity/" rel="noopener" target="_blank">www.equalitylabs.org/work/caste-equity/</a><a href="#" class="src-back" data-back="95" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-96"><span class="src-num">[96]</span><span class="src-body"><a href="https://www.equalitylabs.org/campaigns/sb-403/" rel="noopener" target="_blank">www.equalitylabs.org/campaigns/sb-403/</a><a href="#" class="src-back" data-back="96" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-97"><span class="src-num">[97]</span><span class="src-body"><a href="https://www.hinduamerican.org/wp-content/uploads/2023/03/SB-403-Discrimination-on-the-basis-of-caste..pdf" rel="noopener" target="_blank">www.hinduamerican.org/wp-content/uploads/2023/03/SB-403-Discrimination-on-the-basis-of-caste..pdf</a><a href="#" class="src-back" data-back="97" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-99"><span class="src-num">[99]</span><span class="src-body"><a href="https://www.hinduamerican.org/policy-center/caste/" rel="noopener" target="_blank">www.hinduamerican.org/policy-center/caste/</a><a href="#" class="src-back" data-back="99" title="Back to where this is cited">&#8617;</a></span></div>
+<div class="src-item" id="ref-100"><span class="src-num">[100]</span><span class="src-body"><a href="https://www.equalitylabs.org/media/2023/10/coalition-reaches-day-29-of-hunger-strike-as-fresno-becomes-first-california-city-to-add-caste-as-protected-category/" rel="noopener" target="_blank">www.equalitylabs.org/media/2023/10/coalition-reaches-day-29-of-hunger-strike-as-fresno-becomes-first-california-city-to-add-caste-as-protected-category/</a></span></div>
+<div class="section-rule"><span class="section-rule-tag">Updates and corrections</span><div class="section-rule-line"></div></div>
+<p>Research baseline: December 9, 2026. No updates or corrections recorded for this edition. Subsequent developments may change the status of legislation, litigation and institutional policies.</p>
+<div class="cite-this-page">
+<div class="cite-label">Cite This Article</div>
+<p class="cite-text" id="citation-text">Sinha, Anand. "Caste Discrimination Law in the United States: SB 403 and After." <em>The Signal</em>. anandsinhausa.com/signal/caste-discrimination.html. December 2026.</p>
+<button class="cite-copy-btn" onclick="copyCitation()">Copy Citation</button>
+<span class="cite-confirm" id="cite-confirm" style="display:none">&#10003; Copied</span>
+</div>
+</article>
+
+</main>
+
+<footer>
+    <p class="footer-copy">&copy; 2026 The Signal by Anand Sinha &nbsp;&middot;&nbsp;
+        <a href="https://anandsinhausa.com">anandsinhausa.com</a></p>
+    <p class="footer-tags">
+        <span class="topic-tag">civic-life</span>
+        <span class="topic-tag">us-policy</span>
+        <span class="topic-tag">hindu-americans</span>
+    </p>
+</footer>
+
+<!-- ENGAGEMENT BAR v2 — Feedback · Rate · Share · WhatsApp · All Issues | Subscribe -->
+<div class="eng-bar">
+    <div class="eng-bar-left">
+        <button class="eng-chip" onclick="openModal('feedbackModal')">&#10022; Feedback</button>
+        <button class="eng-chip" onclick="openModal('rateModal')">&#9733; Rate</button>
+        <button class="eng-chip" onclick="handleShare()">&#8599; Share</button>
+        <!-- WhatsApp chip — href set by JS from hardcoded constants -->
+        <a href="#" class="eng-chip" id="whatsapp-share" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="https://anandsinhausa.com/signal/" class="eng-chip">&#9776; All Issues</a>
+    </div>
+    <button class="eng-subscribe" onclick="openModal('subscribeModal')">Subscribe</button>
+</div>
+
+<div id="shareToast">Link copied to clipboard</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="subscribeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('subscribeModal')">&times;</button>
+        <div class="modal-title">Subscribe to The Signal</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="sub-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email *</label><input type="email" id="sub-email" placeholder="your@email.com"></div>
+        <button class="modal-submit" onclick="submitSubscribe()">Subscribe</button>
+        <div class="modal-status" id="sub-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="feedbackModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('feedbackModal')">&times;</button>
+        <div class="modal-title">Send Feedback</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="feedback-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email (optional)</label><input type="email" id="feedback-email" placeholder="your@email.com"></div>
+        <div class="modal-field"><label>Your feedback *</label><textarea id="feedback-message" placeholder="What did you think?"></textarea></div>
+        <button class="modal-submit" onclick="submitFeedback()">Send Feedback</button>
+        <div class="modal-status" id="feedback-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="rateModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('rateModal')">&times;</button>
+        <div class="modal-title">Rate This Article</div>
+        <div class="star-row">
+            <button class="star-btn" onclick="setStars(1)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(2)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(3)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(4)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(5)">&#9733;</button>
+        </div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="rate-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Comment (optional)</label><textarea id="rate-comment" placeholder="Any thoughts?"></textarea></div>
+        <button class="modal-submit" id="rate-submit" onclick="submitRating()" disabled>Submit Rating</button>
+        <div class="modal-status" id="rate-status"></div>
+    </div>
+</div>
+
+<script>
+    /* ══ CONSTANTS — hardcoded string literals, never runtime-derived ══ */
+    const ENGAGEMENT_API_URL = 'https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+    const EDITIONS_API_URL   = ENGAGEMENT_API_URL;
+    /* V6 RULE: CURRENT_FILENAME must always be a hardcoded string literal.
+       NEVER derive it from the page URL at runtime. */
+    const CURRENT_FILENAME   = 'caste-discrimination.html';   // hardcoded — change per article
+    const ARTICLE_NAME       = 'Caste Discrimination Law in the United States: SB 403 and After — Edition 31'; // hardcoded — change per article
+    const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
+    const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
+
+    /* WhatsApp URL — constructed from hardcoded constants, never inline */
+    document.getElementById('whatsapp-share').href =
+        'https://wa.me/?text=' + encodeURIComponent(ARTICLE_NAME + ' ' + ARTICLE_URL);
+
+    /* ══ TAB SWITCHING ══ */
+    function switchToTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const tab     = document.querySelector('[data-tab="' + tabId + '"]');
+        const content = document.getElementById(tabId);
+        if (tab)     tab.classList.add('active');
+        if (content) content.classList.add('active');
+        if (tabId === 'overview') {
+            document.body.classList.add('overview-active');
+        } else {
+            document.body.classList.remove('overview-active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() { switchToTab(this.getAttribute('data-tab')); });
+    });
+
+    /* Set overview-active on initial load */
+    document.body.classList.add('overview-active');
+
+    /* ══ HASH ROUTING ══ */
+    (function() {
+        const valid = ['overview','quickread','case','workhome','policy','research','sources']; // update to match actual tab IDs
+        const hash  = window.location.hash.replace('#','');
+        if (valid.includes(hash)) switchToTab(hash);
+    })();
+
+    /* ══ EDITION NUMBER SYNC ══ */
+    async function syncEditionNumber() {
+        const edEl = document.getElementById('edition-number');
+        if (!edEl) return;
+        try {
+            const res  = await fetch(EDITIONS_API_URL + '?action=editions');
+            if (!res.ok) return;
+            const data = await res.json();
+            const eds  = data.editions || data;
+            const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
+            if (cur) edEl.textContent = cur.Edition;
+        } catch(e) {}
+    }
+    document.addEventListener('DOMContentLoaded', syncEditionNumber);
+
+    /* ══ CITE THIS PAGE ══ */
+    function copyCitation() {
+        const text = document.getElementById('citation-text').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const confirm = document.getElementById('cite-confirm');
+            confirm.style.display = 'inline';
+            setTimeout(() => { confirm.style.display = 'none'; }, 2000);
+        }).catch(() => {});
+    }
+
+    /* ══ SHARE ══ */
+    async function handleShare() {
+        const shareData = { title: ARTICLE_NAME, url: ARTICLE_URL };
+        if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+            try { await navigator.share(shareData); return; } catch(e) {}
+        }
+        try {
+            await navigator.clipboard.writeText(ARTICLE_URL);
+            const t = document.getElementById('shareToast');
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2200);
+        } catch(e) {}
+    }
+
+    /* ══ MODALS ══ */
+    function openModal(id)  { document.getElementById(id).style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+
+    /* ══ SUBSCRIBE ══ */
+    async function submitSubscribe() {
+        const email  = document.getElementById('sub-email').value.trim();
+        const name   = document.getElementById('sub-name').value.trim();
+        const status = document.getElementById('sub-status');
+        if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Subscribed. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ FEEDBACK ══ */
+    async function submitFeedback() {
+        const message = document.getElementById('feedback-message').value.trim();
+        const name    = document.getElementById('feedback-name').value.trim();
+        const email   = document.getElementById('feedback-email').value.trim();
+        const status  = document.getElementById('feedback-status');
+        if (!message) { status.textContent = 'Please enter your feedback.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'feedback', article: ARTICLE_NAME, name, email, message }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Feedback received. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ RATING ══ */
+    let selectedStars = 0;
+    function setStars(n) {
+        selectedStars = n;
+        document.querySelectorAll('.star-btn').forEach((s,i) => { s.classList.toggle('active', i < n); });
+        document.getElementById('rate-submit').disabled = false;
+    }
+    async function submitRating() {
+        const comment = document.getElementById('rate-comment').value.trim();
+        const name    = document.getElementById('rate-name').value.trim();
+        const status  = document.getElementById('rate-status');
+        if (!selectedStars) { status.textContent = 'Please select a rating.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'rate', article: ARTICLE_NAME, stars: selectedStars, comment, name }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Rating submitted. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+
+    /* ══ CITATION NAVIGATION — jumps across tabs to a source entry and back ══ */
+    function goToId(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var tabEl = el.closest('.tab-content');
+        if (tabEl && !tabEl.classList.contains('active')) switchToTab(tabEl.id);
+        setTimeout(function() {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('flash');
+            setTimeout(function() { el.classList.remove('flash'); }, 1800);
+        }, 80);
+    }
+    document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[data-ref]');
+        if (a) { e.preventDefault(); goToId('ref-' + a.getAttribute('data-ref')); return; }
+        var b = e.target.closest('a[data-back]');
+        if (b) { e.preventDefault(); goToId('cite-' + b.getAttribute('data-back')); }
+    });
+
+    /* ══ ACCORDION (for sources) ══ */
+    function toggleAcc(trigger) {
+        var body = trigger.nextElementSibling;
+        body.classList.toggle('open');
+        trigger.classList.toggle('open');
+    }
+</script>
+</body>
+</html>
