@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<!-- india-delimitation.html — The Signal, Edition 29 — built from signal-article-shell-v6.html
+     Deliberate deviations from Starter Kit v6 (approved by the author):
+     (1) "The math" closed accordion boxes (<details class="math-box">)
+     (2) (poll removed in Part III)
+     (3) Find-your-state box
+     (4) A4H disclosure in author note and About the Author (political piece)
+     (5) Continue the Argument omitted (to be added when the series is complete) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching — The Signal</title>
+
+    <meta name="signal-section" content="america-civic">
+    <meta name="signal-tags" content="india,elections,delimitation,demographics,federalism">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://anandsinhausa.com/signal/india-delimitation.html">
+    <meta property="og:title" content="The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching">
+    <meta property="og:description" content="What India’s delimitation is, why Parliament voted to give every state 50 percent more seats, why southern states are watching, and how it differs from America’s census and district maps.">
+    <meta property="og:image" content="https://anandsinhausa.com/signal/assets/india-delimitation-og.jpg">
+    <meta name="description" content="What India’s delimitation is, why Parliament voted to give every state 50 percent more seats, why southern states are watching, and how it differs from America’s census and district maps.">
+    <link rel="canonical" href="https://anandsinhausa.com/signal/india-delimitation.html">
+
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC85E1GR1M"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KC85E1GR1M');</script>
+
+    <style>
+        /* ══ RESET ══ */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{overflow-x:clip;width:100%}
+        body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;
+             color:#222;background:#faf8f4;overflow-x:clip;width:100%;padding-bottom:68px}
+
+        /* ══ HEADER ══ */
+        header{background:#1a1a1a;padding:16px 0 0;position:sticky;top:0;
+               z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center}
+        .signal-masthead a{text-decoration:none}
+        .main-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+                    font-weight:700;letter-spacing:4px;text-transform:uppercase;
+                    color:#ffffff;margin:0;transition:color 0.2s}
+        .signal-masthead a:hover .main-title{color:#D4AF37}
+        .header-article-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);
+                               letter-spacing:0.3px;padding:7px 20px 0;
+                               max-width:1200px;margin:0 auto;
+                               white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+        /* ══ TAB BAR ══ */
+        .tab-container{background:transparent;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+        .tab-container::-webkit-scrollbar{display:none}
+        .overview-active .tab-container{display:none}
+        .overview-active header{padding-bottom:16px}
+        .tabs{display:flex;gap:0;padding:0 14px;flex-wrap:nowrap;
+              max-width:1200px;margin:0 auto;
+              border-bottom:1px solid rgba(255,255,255,0.1)}
+        .tab{padding:10px 20px 9px;color:rgba(255,255,255,0.4);
+             font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+             font-size:10px;font-weight:700;letter-spacing:1px;
+             text-transform:uppercase;white-space:nowrap;cursor:pointer;
+             border-bottom:2px solid transparent;margin-bottom:-1px;
+             transition:color 0.15s,border-color 0.15s;
+             -webkit-tap-highlight-color:transparent}
+        .tab:hover{color:rgba(255,255,255,0.82)}
+        .tab.active{color:#D4AF37;border-bottom-color:#D4AF37}
+
+        /* ══ ARTICLE CONTAINER ══ */
+        .container{max-width:680px;margin:0 auto;padding:40px 20px 60px;background:#ffffff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+
+        /* ══ TYPOGRAPHY ══ */
+        .article-category{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                          color:#999;margin-bottom:20px}
+        .article-parent-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:13px;font-weight:500;color:#999;margin:0 0 6px}
+        h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+           font-weight:700;line-height:1.3;margin:0 0 20px;color:#000}
+        .subtitle{font-size:20px;font-style:italic;color:#555;margin-bottom:30px}
+        .article-meta{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#999;margin-bottom:35px;
+                      padding-bottom:25px;border-bottom:1px solid #e5e5e5;
+                      letter-spacing:0.3px}
+        .article-meta .author{color:#666;font-weight:600}
+        p{font-family:Georgia,serif;font-size:18px;line-height:1.7;
+          color:#222;margin-bottom:14px;text-align:left}
+        hr{border:none;border-top:1px solid #e5e5e5;margin:40px 0}
+
+        /* ══ SECTION RULES ══ */
+        .section-rule{display:flex;align-items:center;margin:40px 0 20px}
+        .section-rule-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:20px;font-weight:700;color:#000;
+                          white-space:nowrap;flex-shrink:0}
+        .section-rule-line{flex:1;height:1px;background:#e5e5e5;margin-left:16px}
+        @media(max-width:600px){.section-rule-tag{white-space:normal;
+            max-width:calc(100vw - 48px);line-height:1.25;overflow-wrap:anywhere}}
+
+        /* ══ CALLOUT BOXES ══ */
+        .callout-box{background:#f8f6f0;border-left:3px solid #D4AF37;
+                     padding:20px 25px;margin:30px 0}
+        .callout-box p{margin:0;font-size:18px;font-weight:700;color:#1a1a1a}
+        .callout-box.note p{font-weight:400;font-size:17px;color:#333}
+
+        /* ══ OVERVIEW — READER CHOICE CARDS ══ */
+        .read-choice-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:700;letter-spacing:1.5px;
+                           text-transform:uppercase;color:#999;
+                           margin:30px 0 14px;text-align:center}
+        .read-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+        .read-choice{padding:18px 14px 20px;border:1px solid #e0ddd8;background:#fff;
+                     cursor:pointer;border-radius:3px;display:flex;flex-direction:column;
+                     transition:border-color 0.15s;-webkit-tap-highlight-color:transparent}
+        .read-choice:hover{border-color:#D4AF37}
+        .read-choice-primary{border-color:#D4AF37;background:#fffdf7}
+        .read-choice-time{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:700;letter-spacing:1px;
+                          text-transform:uppercase;color:#D4AF37;margin-bottom:6px}
+        .read-choice-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:16px;font-weight:700;color:#000;
+                          margin-bottom:6px;line-height:1.2}
+        .read-choice-desc{font-family:Georgia,serif;font-size:12px;color:#888;
+                          line-height:1.45;flex:1}
+        .read-choice-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:20px;color:#D4AF37;margin-top:14px}
+
+        /* ══ OVERVIEW VISUALS (quick-understanding block) ══ */
+        .ov-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;font-weight:800;
+                  letter-spacing:2px;text-transform:uppercase;color:#b8860b;margin:30px 0 12px}
+        .ov-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+        .ov-step{background:#f8f6f0;border-top:3px solid #D4AF37;padding:14px 10px 12px;text-align:center}
+        .ov-num{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;font-weight:800;color:#000;line-height:1.05}
+        .ov-cap{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#555;line-height:1.35;margin-top:6px}
+        .ov-rank{background:#fffdf7}
+        .ov-formula{font-family:Georgia,serif;font-size:15px;line-height:1.65;color:#333;margin:14px 0 6px}
+        .ov-moves{display:block}
+        .ov-explain{font-family:Georgia,serif;font-size:16px;line-height:1.65;color:#222;margin:0 0 14px}
+        .ov-table th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#888;text-align:left;padding:6px 8px;border-bottom:1px solid #e0ddd8}
+        .ov-table th:nth-child(2),.ov-table th:nth-child(3){text-align:right}
+        .ov-sh{color:#444;white-space:nowrap;font-size:11px}
+        .ov-table{min-width:0}
+        .ov-col{background:#fff;border:1px solid #e0ddd8;margin-bottom:14px}
+        .ov-colhead{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:800;
+                    letter-spacing:1.2px;text-transform:uppercase;padding:9px 10px;color:#000}
+        .ov-gain .ov-colhead{background:#eef5ea;border-bottom:2px solid #4a8a3a}
+        .ov-loss .ov-colhead{background:#f8ece8;border-bottom:2px solid #b5402a}
+        .ov-table{border-collapse:collapse;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#222}
+        .ov-table td{padding:7px 6px;border-bottom:1px solid #eee7da}
+        .ov-table tr:last-child td{border-bottom:none}
+        .ov-seat{font-weight:800;text-align:right;white-space:nowrap}
+        .ov-gain .ov-seat{color:#2f6f22}
+        .ov-loss .ov-seat{color:#b5402a}
+        .ov-ppl{text-align:right;color:#666;font-size:12px;white-space:nowrap}
+        .ov-note{font-family:Georgia,serif;font-size:14px;line-height:1.6;color:#666;margin:12px 0 4px}
+        .ov-finder{background:#f8f6f0;border-left:3px solid #D4AF37;padding:16px 18px;margin-bottom:10px}
+        .ov-finder-label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;
+                         letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px}
+        .ov-finder select{width:100%;padding:11px 12px;border:1px solid #ccc;background:#fff;font-family:Georgia,serif;font-size:16px;color:#222}
+        .ov-result{font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#222;margin-top:12px}
+        .ov-result strong{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+        .ov-all td:nth-child(2),.ov-all td:nth-child(3),.ov-all td:nth-child(4){white-space:nowrap}
+        .ov-all td:nth-child(3){text-align:right}.ov-all th:nth-child(3){text-align:right}
+        .ov-all td,.ov-all th{padding:6px 5px;font-size:12px}
+        .ov-all tr.ov-up td:nth-child(2){color:#2f6f22;font-weight:800}
+        .ov-all tr.ov-down td:nth-child(2){color:#b5402a;font-weight:800}
+        .math-table.ov-all{min-width:0;width:100%}
+        .ov-box .math-body{padding:0 8px 14px}
+        .ov-all td,.ov-all th{padding:6px 3px;font-size:11.5px}
+        @media(max-width:420px){.ov-num{font-size:26px}.ov-cap{font-size:11px}.ov-table{font-size:12px}.ov-table td{padding:6px 5px}}
+
+        /* ══ HERO IMAGE (default OFF) ══ */
+        .article-hero-img{width:100%;height:auto;display:block;margin:0 0 32px;border-radius:2px}
+        .article-hero-caption{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;color:#999;text-align:center;
+                               margin:-24px 0 32px;font-style:italic}
+
+        /* ══ INLINE RELATED SIGNAL ══ */
+        .related-signal-inline{border-left:3px solid #D4AF37;padding:10px 16px;
+                                margin:24px 0;background:#faf8f4}
+        .rsi-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:8px;font-weight:800;letter-spacing:2px;
+                   text-transform:uppercase;color:#b8860b;display:block;margin-bottom:4px}
+        .rsi-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:600;color:#1a1a1a;text-decoration:none}
+        .rsi-link:hover{color:#b8860b}
+        .rsi-desc{font-weight:400;color:#666}
+
+        /* ══ WHAT TO REMEMBER ══ */
+        .what-to-remember{background:#f8f6f0;border-left:3px solid #D4AF37;
+                          padding:24px 28px;margin:36px 0}
+        .wtr-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:9px;font-weight:800;letter-spacing:2.5px;
+                   text-transform:uppercase;color:#b8860b;margin-bottom:16px}
+        .wtr-list{list-style:none;padding:0;margin:0}
+        .wtr-list li{font-family:Georgia,serif;font-size:16px;color:#333;
+                     line-height:1.65;padding:8px 0;border-bottom:1px solid #e8e4dc;
+                     padding-left:20px;position:relative}
+        .wtr-list li:last-child{border-bottom:none}
+        .wtr-list li::before{content:"—";color:#D4AF37;position:absolute;left:0;font-weight:700}
+
+        /* ══ NEXT-TAB NAV ══ */
+        .next-tab-nav{margin:40px 0 30px;text-align:center;
+                      border-top:1px solid #e5e5e5;padding-top:36px}
+        .next-tab-teaser{font-style:italic;color:#555;font-size:18px;
+                         line-height:1.7;margin-bottom:24px}
+        .next-tab-prompt{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:15px;margin-bottom:20px;color:#444}
+        .next-tab-btn{display:block;width:100%;max-width:420px;margin:0 auto;
+                      padding:16px 30px;background:#D4AF37;color:#000;
+                      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:16px;font-weight:700;border:none;border-radius:4px;
+                      cursor:pointer;transition:opacity 0.2s}
+        .next-tab-btn:hover{opacity:0.85}
+
+        /* ══ THE MATH — closed accordion (deviation from kit v6) ══ */
+        .math-box{background:#faf8f4;border-left:3px solid #D4AF37;margin:24px 0}
+        .math-box summary{cursor:pointer;list-style:none;padding:14px 20px;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;font-weight:800;letter-spacing:2px;
+                          text-transform:uppercase;color:#b8860b;
+                          display:flex;justify-content:space-between;align-items:center;
+                          -webkit-tap-highlight-color:transparent}
+        .math-box summary::-webkit-details-marker{display:none}
+        .math-box summary::after{content:"+";font-size:18px;font-weight:700;color:#D4AF37}
+        .math-box[open] summary::after{content:"\2212"}
+        .math-sub{font-weight:600;letter-spacing:0.5px;text-transform:none;color:#555;
+                  font-size:12px;margin-left:10px;flex:1}
+        .math-body{padding:0 20px 14px}
+        .math-body p{font-size:15px;line-height:1.65;color:#333;margin-bottom:12px}
+        .math-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;
+                  color:#888;font-style:italic;letter-spacing:0.2px}
+        .math-close{display:block;margin:6px 0 0 auto;padding:8px 16px;background:#fff;border:1px solid #D4AF37;
+                    color:#b8860b;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;
+                    font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+                    -webkit-tap-highlight-color:transparent}
+        .math-close:hover{background:#D4AF37;color:#000}
+        .math-scroll{overflow-x:auto;margin:6px 0 14px}
+        .math-table{border-collapse:collapse;width:100%;min-width:480px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#333}
+        .math-table th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+                       color:#888;padding:6px 8px;border-bottom:1px solid #d9d3c4}
+        .math-table td{padding:7px 8px;border-bottom:1px solid #ece7da}
+        .math-table tr:last-child td{border-bottom:none}
+
+        /* ══ FIND YOUR STATE ══ */
+        .state-box{background:#f8f6f0;border:1px solid #e0ddd8;padding:22px 24px;margin:28px 0}
+        .state-box-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:9px;font-weight:800;letter-spacing:2.5px;
+                         text-transform:uppercase;color:#b8860b;margin-bottom:12px}
+        .state-table{border-collapse:collapse;width:100%;
+                     font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#333}
+        .state-table td{padding:9px 6px;border-bottom:1px solid #e8e4dc;vertical-align:top;line-height:1.5}
+        .state-table tr:last-child td{border-bottom:none}
+        .state-table td:first-child{font-weight:700;color:#000;white-space:nowrap;padding-right:14px}
+
+        /* ══ POLL ══ */
+        .poll-box{background:#f8f6f0;border-left:4px solid #D4AF37;padding:28px 26px;margin:36px 0}
+        .poll-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2.5px;
+                    text-transform:uppercase;color:#b8860b;margin-bottom:10px}
+        .poll-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:20px;font-weight:700;color:#000;margin-bottom:8px}
+        .poll-box p.poll-sub{font-size:15px;color:#666;margin-bottom:18px}
+        .poll-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:8px;
+                  background:#fff;border:1px solid #e0ddd8;border-radius:3px;cursor:pointer;
+                  -webkit-tap-highlight-color:transparent}
+        .poll-opt:hover{border-color:#D4AF37}
+        .poll-opt input{margin-top:5px;accent-color:#D4AF37;flex-shrink:0}
+        .poll-opt-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:15px;font-weight:700;color:#000;display:block;line-height:1.3}
+        .poll-opt-desc{font-family:Georgia,serif;font-size:14px;color:#666;display:block;line-height:1.5;margin-top:2px}
+        .poll-field{margin:14px 0 0}
+        .poll-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+                          color:#666;margin-bottom:6px}
+        .poll-field input,.poll-field textarea{width:100%;padding:10px 12px;border:1px solid #ccc;
+                                               font-family:Georgia,serif;font-size:16px;color:#222;background:#fff}
+        .poll-field textarea{height:70px;resize:vertical}
+        .poll-submit{width:100%;padding:13px;background:#D4AF37;color:#000;border:none;margin-top:16px;
+                     font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:800;
+                     letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s}
+        .poll-submit:hover{opacity:0.85}
+        .poll-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;margin-top:10px;min-height:20px}
+
+        /* ══ ENGAGEMENT BOX ══ */
+        .engagement-box{background:#f8f6f0;border-left:4px solid #D4AF37;
+                        padding:30px;margin:40px 0;text-align:center}
+        .engagement-box h3{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           margin:0 0 8px;color:#000}
+        .engagement-box p{margin-bottom:20px;color:#666}
+        .engagement-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .engagement-btn{display:inline-block;padding:12px 26px;font-weight:bold;
+                        font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                        font-size:14px;border-radius:4px;border:none;cursor:pointer}
+        .engagement-btn.primary{background:#D4AF37;color:#000}
+        .engagement-btn.secondary{background:#2b3e50;color:#fff}
+        .engagement-btn.tertiary{background:#fff;color:#2b3e50;border:1px solid #2b3e50}
+        .engagement-btn:hover{opacity:0.9}
+
+        /* ══ CITE THIS PAGE ══ */
+        .cite-this-page{background:#f8f6f0;border:1px solid #e0ddd8;
+                        padding:20px 24px;margin:32px 0}
+        .cite-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2px;
+                    text-transform:uppercase;color:#999;margin-bottom:10px}
+        .cite-text{font-family:Georgia,serif;font-size:14px;color:#333;
+                   line-height:1.6;margin-bottom:14px}
+        .cite-copy-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:11px;font-weight:700;letter-spacing:0.8px;
+                       text-transform:uppercase;color:#2b3e50;
+                       border:1px solid #2b3e50;background:#fff;
+                       padding:7px 16px;cursor:pointer;transition:all 0.15s}
+        .cite-copy-btn:hover{background:#2b3e50;color:#fff}
+        .cite-confirm{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#2a7a2a;margin-left:10px;font-weight:600}
+        .src-note{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#777;
+                  line-height:1.6;margin-bottom:14px}
+        .src-entry{font-size:15px;line-height:1.65;color:#333;margin-bottom:12px}
+        .src-entry a{color:#2b3e50;word-break:break-all}
+
+        /* ══ AUTHOR NOTE ══ */
+        .author-note{background:#f5ede0;border:2px solid #D4AF37;
+                     padding:34px 30px;margin:32px 0 0}
+        .author-note-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:800;letter-spacing:2.5px;
+                           text-transform:uppercase;color:#b8860b;margin-bottom:18px}
+        .author-note-text{font-family:Georgia,serif;font-size:16px;
+                          line-height:1.75;color:#333;margin-bottom:14px}
+        .author-note-text a{color:#2b3e50}
+        .author-note-quote{font-family:Georgia,serif;font-size:17px;font-style:italic;
+                           line-height:1.6;color:#1a1a1a;margin:6px 0 14px}
+        .author-note-sig{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;color:#666;margin-top:20px;margin-bottom:24px}
+        .author-note-btn{display:inline-block;padding:13px 34px;background:#2b3e50;
+                         color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;font-weight:800;letter-spacing:0.5px;border:none;
+                         border-radius:4px;cursor:pointer;text-transform:uppercase;
+                         transition:opacity 0.2s;text-decoration:none}
+        .author-note-btn:hover{opacity:0.85}
+
+        /* ══ ABOUT AUTHOR ══ */
+        .about-author{border:2px solid #ddd5c4;padding:28px;margin:32px 0}
+        .about-author-rule{display:flex;align-items:center;margin-bottom:18px}
+        .about-author-tag{background:#2b3e50;color:#D4AF37;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:800;letter-spacing:2.5px;
+                          text-transform:uppercase;padding:7px 14px}
+        .about-author-line{flex:1;height:1px;background:#ddd5c4;margin-left:12px}
+        .about-author-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:18px;font-weight:800;color:#000;margin-bottom:5px}
+        .about-author-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                            font-size:11px;font-weight:600;letter-spacing:1.5px;
+                            text-transform:uppercase;color:#D4AF37;margin-bottom:16px}
+        .about-author-bio{font-family:Georgia,serif;font-size:15px;
+                          line-height:1.75;color:#444;margin-bottom:12px}
+        .about-author-bio strong{color:#000}
+        .about-author-bio a{color:#2b3e50}
+        .about-author-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        .about-author-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#2b3e50;text-decoration:none;
+                           border:1px solid #2b3e50;padding:7px 14px;transition:all 0.2s}
+        .about-author-link:hover{background:#2b3e50;color:#D4AF37}
+
+        /* ══ ENGAGEMENT BAR v2 ══ */
+        .eng-bar{position:fixed;bottom:0;left:0;right:0;background:#fdf8ee;
+                 border-top:1px solid #e8dfc4;display:flex;align-items:center;
+                 justify-content:space-between;padding:10px 16px;gap:8px;
+                 z-index:500;box-shadow:0 -1px 6px rgba(0,0,0,0.06)}
+        .eng-bar-left{display:flex;align-items:center;gap:7px;flex:1;
+                      overflow-x:auto;scrollbar-width:none}
+        .eng-bar-left::-webkit-scrollbar{display:none}
+        .eng-chip{display:flex;align-items:center;gap:5px;padding:7px 13px;
+                  border-radius:20px;border:1px solid rgba(212,175,55,0.3);
+                  background:#fff;cursor:pointer;transition:background 0.15s;
+                  white-space:nowrap;flex-shrink:0;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:500;color:#333;text-decoration:none}
+        .eng-chip:hover{background:#faf6ed}
+        .eng-subscribe{display:flex;align-items:center;padding:8px 18px;
+                       border-radius:20px;background:#D4AF37;border:none;
+                       cursor:pointer;transition:background 0.15s;white-space:nowrap;
+                       flex-shrink:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:13px;font-weight:700;color:#1a1a1a}
+        .eng-subscribe:hover{background:#c9a227}
+        @media(max-width:380px){.eng-chip{padding:7px 9px;font-size:11px}
+            .eng-subscribe{padding:8px 12px}}
+
+        /* ══ FOOTER ══ */
+        footer{background:#faf8f4;padding:28px 20px 24px;
+               max-width:680px;margin:0 auto}
+        .footer-copy{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:13px;color:#888;margin-bottom:8px}
+        .footer-copy a{color:#888;text-decoration:none}
+        .footer-tags{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:11px;color:#bbb;letter-spacing:0.3px}
+        .topic-tag{display:inline-block;margin-right:8px;cursor:default}
+
+        /* ══ SHARE TOAST ══ */
+        #shareToast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+                    background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:13px;font-weight:500;z-index:600;opacity:0;
+                    transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+
+        /* ══ MODALS ══ */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);
+                       z-index:999;align-items:center;justify-content:center;padding:20px}
+        .modal-box{background:#fff;max-width:480px;width:100%;padding:36px;position:relative}
+        .modal-close{position:absolute;top:16px;right:16px;background:none;
+                     border:none;font-size:20px;cursor:pointer;color:#999}
+        .modal-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:16px;font-weight:800;letter-spacing:1px;
+                     text-transform:uppercase;color:#000;margin-bottom:20px}
+        .modal-field{margin-bottom:16px}
+        .modal-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#666;margin-bottom:6px}
+        .modal-field input,.modal-field textarea{width:100%;padding:10px 12px;
+                                                  border:1px solid #ccc;
+                                                  font-family:Georgia,serif;
+                                                  font-size:16px;color:#222}
+        .modal-field textarea{height:100px;resize:vertical}
+        .modal-submit{width:100%;padding:13px;background:#D4AF37;color:#000;
+                      border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:14px;font-weight:800;letter-spacing:0.5px;
+                      text-transform:uppercase;cursor:pointer;margin-top:8px;
+                      transition:opacity 0.2s}
+        .modal-submit:hover{opacity:0.85}
+        .modal-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:13px;margin-top:10px;min-height:20px}
+        .star-row{display:flex;gap:8px;margin-bottom:16px}
+        .star-btn{font-size:28px;background:none;border:none;cursor:pointer;
+                  color:#e0d8cc;transition:color 0.15s;line-height:1}
+        .star-btn.active{color:#D4AF37}
+
+        /* ══ RESPONSIVE ══ */
+        @media(max-width:768px){body{font-size:16px}h2{font-size:26px}
+            .main-title{font-size:22px}.tab{font-size:9px;padding:10px 14px}}
+        @media(max-width:400px){.tab{font-size:8px;padding:8px 10px}}
+            span.soon{font-size:11px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8a6d00;font-style:normal;white-space:nowrap}
+        small.soon{font-size:11px;color:#888;font-style:normal;letter-spacing:.3px;white-space:nowrap}
+        a.part-link{color:#8a6d00;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+
+        /* ══ BACK TO PART BAR — shown only when the reader arrived from another Part ══ */
+        .back-bar{position:fixed;left:0;right:0;bottom:58px;z-index:450;background:#1a1a1a;
+                  display:none;align-items:center;padding:0 16px;box-shadow:0 -1px 6px rgba(0,0,0,0.18)}
+        .back-bar.show{display:flex}
+        .back-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:none;border:none;
+                  color:#D4AF37;cursor:pointer;text-align:left;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;
+                  letter-spacing:0.3px;-webkit-tap-highlight-color:transparent}
+        .back-btn span{color:#fff;font-weight:500}
+        body.has-back{padding-bottom:116px}
+    
+        /* series box */
+        .series-box{background:#f7f5f0;border-left:4px solid #D4AF37;padding:18px 20px 8px;margin:22px 0}
+        .series-box h4{font-family:Georgia,serif;font-size:19px;margin:0 0 12px;color:#000}
+        .series-box p{font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#333;margin:0 0 12px}
+        .series-box p b{color:#000}
+        .series-box small.soon{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;color:#888;letter-spacing:.5px;text-transform:uppercase;font-style:normal}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="signal-masthead">
+            <a href="https://anandsinhausa.com/signal/" style="text-decoration:none;">
+                <h1 class="main-title">THE SIGNAL</h1>
+            </a>
+        </div>
+    </div>
+    <div class="header-article-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</div>
+    <div class="tab-container">
+        <nav class="tabs">
+            <div class="tab active" data-tab="overview">Overview</div>
+            <div class="tab" data-tab="quickread">Quick Read</div>
+            <div class="tab" data-tab="segue">Two Systems</div>
+            <div class="tab" data-tab="delim">How It Works</div>
+            <div class="tab" data-tab="freeze">The Freeze</div>
+            <div class="tab" data-tab="bill">The 2026 Amendment</div>
+            <div class="tab" data-tab="gerry">Gerrymandering?</div>
+            <div class="tab" data-tab="sources">Sources &amp; Evidence</div>
+        </nav>
+    </div>
+</header>
+
+<main class="container"
+      data-section="america-civic"
+      data-tags="india,elections,delimitation,demographics,federalism">
+
+    <!-- ══ OVERVIEW ══ -->
+    <article id="overview" class="tab-content active">
+        <div class="article-category">India &amp; Civic Life</div>
+        <h2>The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</h2>
+        <p class="subtitle"><em>What It Is, and How It Differs From America’s Census and District Maps</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Edition <span id="edition-number">29</span></span>&nbsp;&middot;&nbsp;
+            <span>25 min read</span>
+        </div>
+
+        <div class="callout-box note">
+            <p><strong>IN 60 SECONDS</strong><br><br>
+            Every ten years the United States recounts its people and moves House seats among the states by formula. India stopped doing that in 1976. Since then each state&rsquo;s share of the 543 seats in the Lok Sabha has been tied to its population in 1971, when India had about 548 million people. It now has about 1.4 billion, and the states have grown at very different speeds, so a Lok Sabha member from Bihar represents far more people than one from Kerala.</p>
+            <p>On December 1 and 3, Parliament passed an amendment that would keep that freeze until 2051 and add 50 percent more seats to every state, taking the Lok Sabha from 543 to 824. Because every state gets the same percentage, the shares do not move: Tamil Nadu goes from 39 seats to 59 and Uttar Pradesh from 80 to 120. Supporters say that means no state loses anything. Critics say it locks in a gap between citizens&rsquo; votes that the freeze has widened for fifty years. Fourteen of India&rsquo;s 28 state legislatures must ratify the amendment before it becomes law.</p>
+            <p>The lines inside each state would be redrawn by a Delimitation Commission using the 2011 census, and one-third of seats in the Lok Sabha and every state assembly would be reserved for women. It is the same two-step system that <a class="part-link" href="uscongress-count.html">Part I</a> (The Count) and Part II (The Map) described in the United States, a count and then a map, with a very different answer to who decides.</p>
+            <p>Chapter 5 asks the question the vote leaves open. Once the seats are counted, a Delimitation Commission would redraw the lines inside every state, and the same two conditions that make gerrymandering possible in the United States are present in India. It sets out who draws, what limits them, what checks exist, and what the 2022 Jammu and Kashmir and 2023 Assam cases show.</p>
+            <div class="series-box"><h4>🗳️ The Count and the Map</h4><p><b>Part I:</b> <a class="part-link" href="uscongress-count.html"><i>The Count: How 435 Seats in Congress Are Divided by State</i></a> — In Part I we saw how America counts: 435 seats divided among the states after each census.</p><p><b>Part II:</b> <i>The Map: Who Draws Your District</i> — In Part II we saw how America maps: who draws the district lines inside each state, and where the process lets gerrymandering in. <small class="soon">coming soon</small></p><p><b>Part III:</b> <i>India’s Delimitation: The Math Behind the Biggest Parliament Change in 50 Years</i> — Now the comparison. How India’s delimitation works, why Parliament voted for 50 percent more seats, and how it differs from America’s census and district maps. <i>(This article)</i></p></div>
+        </div>
+
+        <p class="ov-note"><strong>Status as of December 10, 2026.</strong> The Lok Sabha passed the amendment on December 1 (363 to 166) and the Rajya Sabha on December 3 (177 to 65). Between eight and ten state legislatures had ratified by December 9, with more sessions scheduled; 14 of 28 are required, and then the President&rsquo;s assent. This edition is updated as the count changes.</p>
+
+        <hr>
+
+        <div class="ov-label">India&rsquo;s House in three numbers</div>
+        <div class="ov-steps">
+            <div class="ov-step"><div class="ov-num">543</div><div class="ov-cap">Lok Sabha seats today (legal maximum 550)</div></div>
+            <div class="ov-step ov-minus"><div class="ov-num">824</div><div class="ov-cap">seats if the amendment takes effect (new maximum 850)</div></div>
+            <div class="ov-step ov-rank"><div class="ov-num">14</div><div class="ov-cap">of 28 state legislatures must ratify first</div></div>
+        </div>
+
+        <div class="ov-label">Four numbers that get mixed up</div>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="ov-table">
+                <thead><tr><th>Number</th><th>What it is</th></tr></thead>
+                <tbody>
+                    <tr><td class="ov-seat">543</td><td>The elected Lok Sabha seats that exist today.</td></tr>
+                    <tr><td class="ov-seat">550</td><td>The legal ceiling today (530 from states, 20 from union territories), so seven more seats were possible without any amendment.</td></tr>
+                    <tr><td class="ov-seat">824</td><td>The seats the amendment would create: 543 plus 50 percent, with each state&rsquo;s odd result rounded up.</td></tr>
+                    <tr><td class="ov-seat">850</td><td>The new ceiling the amendment would set (815 from states, 35 from union territories). It leaves 26 seats of room above 824.</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        <p class="ov-formula">A ceiling says how large the House may be. The seat count says how large it is. The amendment raises both, and the seat count is the number that matters to a voter.</p>
+
+        <div class="ov-label">What a seat is worth in people</div>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="ov-table">
+                <thead><tr><th>State</th><th>Seats now</th><th>People per seat</th><th>Seats under bill</th><th>People per seat</th></tr></thead>
+                <tbody>
+                    <tr><td>Uttar Pradesh</td><td class="ov-seat">80</td><td class="ov-ppl">2.50M</td><td class="ov-seat">120</td><td class="ov-ppl">1.67M</td></tr>
+                    <tr><td>Bihar</td><td class="ov-seat">40</td><td class="ov-ppl">2.60M</td><td class="ov-seat">60</td><td class="ov-ppl">1.73M</td></tr>
+                    <tr><td>Tamil Nadu</td><td class="ov-seat">39</td><td class="ov-ppl">1.85M</td><td class="ov-seat">59</td><td class="ov-ppl">1.22M</td></tr>
+                    <tr><td>Kerala</td><td class="ov-seat">20</td><td class="ov-ppl">1.67M</td><td class="ov-seat">30</td><td class="ov-ppl">1.11M</td></tr>
+                    <tr><td>India</td><td class="ov-seat">543</td><td class="ov-ppl">2.23M</td><td class="ov-seat">824</td><td class="ov-ppl">1.47M</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        <p class="ov-note">People per seat is the state&rsquo;s 2011 census population divided by its seats (Signal calculation). More seats lowers every state&rsquo;s number, and the ratio between states stays the same: a Bihar member represents 56 percent more people than a Kerala member before the amendment and after it.</p>
+
+        <div class="ov-label">Why the south and the north see it differently</div>
+        <p class="ov-explain">If seats followed current population, states that grew faster would gain share and states that grew slower would lose it, the same share-of-the-nation rule that decides House seats in <a class="part-link" href="uscongress-count.html">Part I</a> (The Count). PRS Legislative Research estimates that on projected 2027 population Uttar Pradesh&rsquo;s share would rise from 14.7 percent to 16.6 percent and Tamil Nadu&rsquo;s would fall from 7.2 percent to 5.2 percent. The amendment holds every state&rsquo;s share where it is, which protects the states that would have lost and leaves the states that would have gained with less per vote than they would have under a population rule.</p>
+
+        <div class="ov-label">Find your state</div>
+        <div class="ov-finder">
+            <label for="stateLookup" class="ov-finder-label">Choose a state or territory</label>
+            <select id="stateLookup" onchange="lookupState(this.value)"><option value="">Choose your state&hellip;</option><optgroup label="States"><option value="Andhra Pradesh">Andhra Pradesh</option><option value="Arunachal Pradesh">Arunachal Pradesh</option><option value="Assam">Assam</option><option value="Bihar">Bihar</option><option value="Chhattisgarh">Chhattisgarh</option><option value="Goa">Goa</option><option value="Gujarat">Gujarat</option><option value="Haryana">Haryana</option><option value="Himachal Pradesh">Himachal Pradesh</option><option value="Jharkhand">Jharkhand</option><option value="Karnataka">Karnataka</option><option value="Kerala">Kerala</option><option value="Madhya Pradesh">Madhya Pradesh</option><option value="Maharashtra">Maharashtra</option><option value="Manipur">Manipur</option><option value="Meghalaya">Meghalaya</option><option value="Mizoram">Mizoram</option><option value="Nagaland">Nagaland</option><option value="Odisha">Odisha</option><option value="Punjab">Punjab</option><option value="Rajasthan">Rajasthan</option><option value="Sikkim">Sikkim</option><option value="Tamil Nadu">Tamil Nadu</option><option value="Telangana">Telangana</option><option value="Tripura">Tripura</option><option value="Uttar Pradesh">Uttar Pradesh</option><option value="Uttarakhand">Uttarakhand</option><option value="West Bengal">West Bengal</option></optgroup><optgroup label="Union territories"><option value="Andaman &amp; Nicobar Islands">Andaman &amp; Nicobar Islands</option><option value="Chandigarh">Chandigarh</option><option value="Dadra &amp; Nagar Haveli and Daman &amp; Diu">Dadra &amp; Nagar Haveli and Daman &amp; Diu</option><option value="Jammu &amp; Kashmir">Jammu &amp; Kashmir</option><option value="Ladakh">Ladakh</option><option value="Lakshadweep">Lakshadweep</option><option value="NCT of Delhi">NCT of Delhi</option><option value="Puducherry">Puducherry</option></optgroup></select>
+            <div class="ov-result" id="stateResult" role="status" aria-live="polite">Pick a state to see its seats today, under the bill, and on a population-based split.</div>
+        </div>
+
+        <details class="math-box ov-box" data-box="ov-table">
+            <summary>The data<span class="math-sub">All 28 states and 8 union territories</span></summary>
+            <div class="math-body">
+                <div class="math-scroll">
+                <table class="math-table ov-all">
+                    <thead><tr><th>State</th><th>Seats now &rarr; bill</th><th>Share now</th><th>Share by 2027 pop.</th></tr></thead>
+                    <tbody>
+<tr><td>Andhra Pradesh</td><td>25 &rarr; 38</td><td>4.6%</td><td>3.6%</td></tr>
+<tr><td>Arunachal Pradesh</td><td>2 &rarr; 3</td><td>0.37%</td><td>0.36%</td></tr>
+<tr><td>Assam</td><td>14 &rarr; 21</td><td>2.6%</td><td>2.5%</td></tr>
+<tr><td>Bihar</td><td>40 &rarr; 60</td><td>7.4%</td><td>9.0%</td></tr>
+<tr><td>Chhattisgarh</td><td>11 &rarr; 17</td><td>2.0%</td><td>2.2%</td></tr>
+<tr><td>Goa</td><td>2 &rarr; 3</td><td>0.37%</td><td>0.36%</td></tr>
+<tr><td>Gujarat</td><td>26 &rarr; 39</td><td>4.8%</td><td>5.1%</td></tr>
+<tr><td>Haryana</td><td>10 &rarr; 15</td><td>1.8%</td><td>2.2%</td></tr>
+<tr><td>Himachal Pradesh</td><td>4 &rarr; 6</td><td>0.74%</td><td>0.54%</td></tr>
+<tr><td>Jharkhand</td><td>14 &rarr; 21</td><td>2.6%</td><td>2.9%</td></tr>
+<tr><td>Karnataka</td><td>28 &rarr; 42</td><td>5.2%</td><td>4.7%</td></tr>
+<tr><td>Kerala</td><td>20 &rarr; 30</td><td>3.7%</td><td>2.5%</td></tr>
+<tr><td>Madhya Pradesh</td><td>29 &rarr; 44</td><td>5.3%</td><td>6.2%</td></tr>
+<tr><td>Maharashtra</td><td>48 &rarr; 72</td><td>8.8%</td><td>8.9%</td></tr>
+<tr><td>Manipur</td><td>2 &rarr; 3</td><td>0.37%</td><td>0.36%</td></tr>
+<tr><td>Meghalaya</td><td>2 &rarr; 3</td><td>0.37%</td><td>0.36%</td></tr>
+<tr><td>Mizoram</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>Nagaland</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>Odisha</td><td>21 &rarr; 32</td><td>3.9%</td><td>3.2%</td></tr>
+<tr><td>Punjab</td><td>13 &rarr; 20</td><td>2.4%</td><td>2.2%</td></tr>
+<tr><td>Rajasthan</td><td>25 &rarr; 38</td><td>4.6%</td><td>5.8%</td></tr>
+<tr><td>Sikkim</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>Tamil Nadu</td><td>39 &rarr; 59</td><td>7.2%</td><td>5.2%</td></tr>
+<tr><td>Telangana</td><td>17 &rarr; 26</td><td>3.1%</td><td>2.7%</td></tr>
+<tr><td>Tripura</td><td>2 &rarr; 3</td><td>0.37%</td><td>0.36%</td></tr>
+<tr><td>Uttar Pradesh</td><td>80 &rarr; 120</td><td>14.7%</td><td>16.6%</td></tr>
+<tr><td>Uttarakhand</td><td>5 &rarr; 8</td><td>0.92%</td><td>0.90%</td></tr>
+<tr><td>West Bengal</td><td>42 &rarr; 63</td><td>7.7%</td><td>6.9%</td></tr>
+<tr><td>Andaman &amp; Nicobar Islands</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>Chandigarh</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>Dadra &amp; Nagar Haveli and Daman &amp; Diu</td><td>2 &rarr; 3</td><td>0.37%</td><td>0.36%</td></tr>
+<tr><td>Jammu &amp; Kashmir</td><td>5 &rarr; 8</td><td>0.92%</td><td>0.90%</td></tr>
+<tr><td>Ladakh</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>Lakshadweep</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+<tr><td>NCT of Delhi</td><td>7 &rarr; 11</td><td>1.3%</td><td>1.6%</td></tr>
+<tr><td>Puducherry</td><td>1 &rarr; 2</td><td>0.18%</td><td>0.18%</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>Seats now are the Lok Sabha seats each state or union territory holds, fixed to the 1971 census. Seats under the bill are the totals if the 2026 amendment takes effect (50 percent more, rounded up). Share now is seats divided by 543. Share by 2027 population is PRS Legislative Research’s estimate of the share each would hold if seats followed projected 2027 population; the five states with the most to gain or lose are Uttar Pradesh, Bihar, Rajasthan, Tamil Nadu and Kerala.</p>
+                <p class="math-tag">PRS Legislative Research, Table 1 of its summary of the Constitution (132nd Amendment) Bill, 2026; shares now are Signal calculations. Projection column is a third-party projection.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+
+        <div class="read-choice-label">How would you like to read this?</div>
+        <div class="read-choices">
+            <div class="read-choice read-choice-primary" onclick="switchToTab('quickread')">
+                <div class="read-choice-time">5 min</div>
+                <div class="read-choice-name">Quick Read</div>
+                <div class="read-choice-desc">Conclusions first. What you need to know.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+            <div class="read-choice" onclick="switchToTab('segue')">
+                <div class="read-choice-time">25 min</div>
+                <div class="read-choice-name">Full Analysis</div>
+                <div class="read-choice-desc">Five chapters, from the 1971 freeze to this month&rsquo;s vote in Parliament and the question of who draws the lines.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ══ QUICK READ ══ -->
+    <article id="quickread" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>India’s Seat Freeze Would Run to 2051 While the House Grows by Half</h2>
+        <p class="subtitle"><em>A 1971 snapshot still sets each state’s share, and the 2026 amendment would keep it there.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>5 min read &nbsp;&middot;&nbsp; Quick Read</span>
+        </div>
+        <p><em>The answer.</em> India’s Lok Sabha has 543 elected seats, and the number each state holds has not changed since the 1971 census. The Constitution requires seats to follow population “as far as practicable,” but amendments in 1976 and 2001 froze the allocation to avoid penalizing states that slowed their population growth. The freeze was due to lift after the first census taken after 2026. The amendment Parliament passed on December 1 and 3 would instead extend it to 2051 and add 50 percent more seats for every state.</p>
+        <p><em>1.</em> A fixed share is a policy choice with a measurable cost. Using 2011 census populations, a Lok Sabha member from Uttar Pradesh represents about 2.50 million people and one from Kerala about 1.67 million, a gap of about 56 percent. Raising every state’s seats by 50 percent leaves that ratio exactly where it is, because each state’s count is multiplied by the same number.</p>
+        <details class="math-box" data-box="qr-per-seat">
+            <summary>The math<span class="math-sub">People per seat in one line</span></summary>
+            <div class="math-body">
+                <p>People per seat = a state’s 2011 census population ÷ its Lok Sabha seats. Uttar Pradesh: 199.8 million ÷ 80 = 2.50 million. Kerala: 33.4 million ÷ 20 = 1.67 million. Bihar: 104.1 million ÷ 40 = 2.60 million, which is 56 percent above Kerala. After a uniform 50 percent increase the ratio is unchanged.</p>
+                <p class="math-tag">Signal calculation from Census of India 2011 state populations.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+        <p><em>2.</em> The amendment accepts unequal representation per citizen until 2051. Seats stay tied to 1971 shares so that no state’s share falls, which supporters see as protecting a balance among regions and critics see as a departure from one person, one vote. Both statements describe the same fact, and the article sets out the trade-off without choosing between them.</p>
+        <p><em>3.</em> The same share logic from <a class="part-link" href="uscongress-count.html">Part I</a> (The Count) explains who is worried. In the United States a state loses seats by growing more slowly than the nation. In India that rule has been switched off since 1971, which is why the states that grew slower, mostly in the south, would lose share the day it is switched back on, and why the states that grew faster, mostly in the north, would gain.</p>
+        <p><em>4.</em> Who draws the lines is a separate question from how many seats exist. India uses a Delimitation Commission chaired by a current or former Supreme Court judge, together with the Chief Election Commissioner and the State Election Commissioner, with legislators as non-voting associates. The United States has no single answer, as Part II (The Map) showed.</p>
+        <p><em>5.</em> The decision is not final. The amendment needs ratification by at least 14 of 28 state legislatures, then the President’s assent, then a Commission, then maps. Women’s reservation would begin only after the first delimitation that follows.</p>
+        <p><em>What to remember.</em> India’s seats have followed a 1971 snapshot for fifty years. The 2026 amendment would make that snapshot permanent until 2051 while enlarging the House. Whether that is fair depends on whether one weighs equal votes across states or protection for states that met national population goals, and informed people hold both views.</p>
+        <p>The seat count is only half the story. The Delimitation Commission that follows would redraw every constituency, and a map can be tilted whenever each seat has one winner and someone chooses the lines. Both conditions hold in India and the United States. The Bill sets a Supreme Court judge as chair, public objections and a court bar after the final order, and no percentage limit on differences in constituency population.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">The Quick Read gives you the result. The full analysis starts where <a class="part-link" href="uscongress-count.html">Part I</a> (The Count) and Part II (The Map) ended, with a count and a map, and shows why India answered the first question by freezing it.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Two Systems</strong> above.</p>
+            <button class="next-tab-btn" onclick="switchToTab('segue')">Read: The Full Analysis &rarr;</button>
+        </div>
+    </article>
+
+    <article id="segue" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>Two Systems, One Question</h2>
+        <p class="subtitle"><em>The United States kept the formula and argued about the lines. India kept the lines under a commission and froze the formula.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 1 of 5 &nbsp;&middot;&nbsp; Two Systems, One Question</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">A count, then a map</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><a class="part-link" href="uscongress-count.html">Part I</a> (The Count) of this series ended with a formula. After every census, the United States takes 435 House seats, gives one to each state, and hands out the remaining 385 in an order set by each state’s population, so that a state keeps its seats only if it keeps pace with the nation. Part II (The Map) turned to what happens next, which is that someone has to draw the district lines inside each state, and the answer to who holds the pen differs from state to state. India faces the same two questions, a count and a map, and has answered the first one in a way the United States never has.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">India’s answer is to stop counting</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>India’s answer is to stop counting. The Lok Sabha, the lower house of Parliament, has 543 elected seats. Article 81 of the Constitution says seats are to be allotted to states so that the ratio of population to seats is, as far as practicable, the same for all states, and Article 82 says the allocation and the boundaries are to be readjusted after every census. Between 1952 and 1973 that is what happened, and in 1976 Parliament suspended it. For fifty years the number of seats each state holds has followed the 1971 census, while the boundaries inside states were last redrawn using the 2001 census.</p>
+        <div class="callout-box">
+            <p>India has not changed how many seats each state gets since 1971.</p>
+        </div>
+        <p>A reader who grew up in Lucknow, Chennai or Ahmedabad knows the practical effect even if the mechanics were never taught: a Lok Sabha constituency in one state can hold twice the voters of one in another. For readers who have followed the American version in <a class="part-link" href="uscongress-count.html">Part I</a> (The Count) and Part II (The Map), the useful comparison is that the United States has kept the formula and argued about the lines, while India has kept the lines under an independent commission and frozen the formula. In both countries a seat is only as meaningful as the count behind it and the map around it.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The state of play</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>This chapter and the three that follow stay with the facts as of this week, because the facts are still moving. On December 1 and December 3, Parliament passed a Constitution amendment that would change the freeze, and as this edition goes out it is being voted on by state legislatures. The next chapter explains how delimitation works and why it was frozen, the third shows what the freeze means in numbers, and the fourth sets out what the 2026 amendment does and what each side argues.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">how delimitation works, and why India stopped doing it.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>How It Works</strong> above.</p>
+            <button class="next-tab-btn" onclick="switchToTab('delim')">Read: How Delimitation Works &rarr;</button>
+        </div>
+    </article>
+
+    <article id="delim" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>How Delimitation Works</h2>
+        <p class="subtitle"><em>Delimitation is the Indian word for what Americans call reapportionment and redistricting, done together by one commission.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 2 of 5 &nbsp;&middot;&nbsp; How Delimitation Works</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">One word, two jobs</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Delimitation is the Indian term for what Americans call reapportionment and redistricting together. The word covers two jobs: deciding how many Lok Sabha seats each state gets, and drawing the constituencies inside each state. Article 82 gives Parliament the power to set the authority and the manner after each census, and Article 170 applies the same rule to the state legislative assemblies, the Vidhan Sabhas. Reserved seats for Scheduled Castes and Scheduled Tribes, set by Articles 330 and 332, are fixed within the process in proportion to those groups’ population in each state.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The Commission</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The authority is a Delimitation Commission, created by an Act of Parliament and chaired by a retired or sitting Supreme Court judge. Four Commissions have worked so far, in 1952, 1963, 1973 and 2002. The first set the Lok Sabha at 494 seats on the 1951 census, the second raised it to 522 on the 1961 census, and the third raised it to 543 on the 1971 census. Each Commission published draft proposals, took objections, held public sittings and issued a final order. Article 329 bars courts from questioning a delimitation law or the allotment of seats made under it, which means the Commission’s final order carries a finality that no American map has.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The freeze</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The freeze came in two steps. The 42nd Amendment in 1976 froze each state’s seat count at its 1971 level until the first census after 2000, and its stated purpose, as it is commonly explained, was that states then running family planning programs should not lose political weight for succeeding at a national goal. The 84th Amendment in 2001 extended the freeze to the first census after 2026, and the Commission of 2002 redrew the boundaries inside each state using the 2001 census without changing any state’s total. The Constitution therefore already contained a date, the first census after 2026, at which the seat allocation would be reopened.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Why 2026</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>That date is why 2026 became the year of the argument. India’s next census has a reference date of March 1, 2027, so the allocation could in principle have been recalculated from fresh numbers. Southern leaders, whose states have fertility rates below replacement and populations that have grown slower than the national average, argued in 2025 and 2026 that recalculating would penalize states that achieved the national goal. Leaders from the north, whose states have grown faster, argued that representation should follow people. The Constitution as written would have required reallocation; the question was whether Parliament would change the Constitution first.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">what the freeze costs in numbers, and who gains if it lifts.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>The Freeze</strong> above.</p>
+            <button class="next-tab-btn" onclick="switchToTab('freeze')">Read: The Arithmetic of a Freeze &rarr;</button>
+        </div>
+    </article>
+
+    <article id="freeze" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>The Arithmetic of a Freeze</h2>
+        <p class="subtitle"><em>A fixed share is a policy choice with a measurable cost, and the cost is easiest to see in people per seat.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 3 of 5 &nbsp;&middot;&nbsp; The Arithmetic of a Freeze</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">The rule that is switched off</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><a class="part-link" href="uscongress-count.html">Part I</a> (The Count) introduced one idea that does most of the work here: a state’s seats follow its share of the nation’s population, so a state can add people and still lose seats if the nation grows faster. India’s freeze keeps that rule switched off. Each state’s share of Lok Sabha seats still reflects its share of the 1971 population, and the gap between that share and today’s population share has widened every year since.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">People per seat</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The cleanest way to see the gap is people per seat. Using population figures from the 2011 census, the latest completed count, India’s 1.21 billion residents divided by 543 seats is about 2.23 million people per member. Uttar Pradesh, with about 199.8 million people and 80 seats, has about 2.50 million per member. Bihar, with about 104.1 million and 40 seats, has about 2.60 million. Tamil Nadu, with about 72.1 million and 39 seats, has about 1.85 million, and Kerala, with about 33.4 million and 20 seats, has about 1.67 million. A Bihar member therefore represents about 56 percent more people than a Kerala member. (Signal calculation from 2011 census populations.) PRS Legislative Research summarizes the same effect by saying that Tamil Nadu is about 32 percent over the national average in representation per person and Bihar about 22 percent under.</p>
+        <details class="math-box" data-box="t3-per-seat">
+            <summary>The math<span class="math-sub">People per seat, step by step</span></summary>
+            <div class="math-body">
+                <p>People per seat = a state’s 2011 census population ÷ its Lok Sabha seats. For Uttar Pradesh, 199,812,341 ÷ 80 = 2,497,654, or about 2.50 million. For Kerala, 33,406,061 ÷ 20 = 1,670,303, or about 1.67 million.</p>
+                <p>The gap is the ratio of the two: Bihar’s 104,099,452 ÷ 40 = 2,602,486 against Kerala’s 1,670,303 gives 1.56, which is 56 percent more people per member.</p>
+                <p>Under the amendment every state’s seats are multiplied by 1.5 and rounded up. Bihar goes to 60 seats (1.73 million per member) and Kerala to 30 (1.11 million per member), and 1.73 ÷ 1.11 is still 1.56. A uniform increase shrinks every state’s number and leaves every ratio between states where it was.</p>
+                <div class="math-scroll"><table class="math-table"><thead><tr><th>State</th><th>2011 population</th><th>Seats now</th><th>Per seat</th><th>Seats under bill</th><th>Per seat</th></tr></thead><tbody><tr><td>Uttar Pradesh</td><td>199,812,341</td><td>80</td><td>2.50M</td><td>120</td><td>1.67M</td></tr><tr><td>Bihar</td><td>104,099,452</td><td>40</td><td>2.60M</td><td>60</td><td>1.73M</td></tr><tr><td>Tamil Nadu</td><td>72,147,030</td><td>39</td><td>1.85M</td><td>59</td><td>1.22M</td></tr><tr><td>Kerala</td><td>33,406,061</td><td>20</td><td>1.67M</td><td>30</td><td>1.11M</td></tr><tr><td>India</td><td>1,210,854,977</td><td>543</td><td>2.23M</td><td>824</td><td>1.47M</td></tr></tbody></table></div>
+                <p class="math-tag">Signal calculation from Census of India 2011 state populations and the seat counts in PRS Legislative Research’s table.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+        <div class="callout-box">
+            <p>A Bihar member of the Lok Sabha represents about 56 percent more people than a Kerala member.</p>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">If the freeze lifted</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Now suppose the freeze lifted and the same seats were redistributed by population. PRS Legislative Research built that comparison using population projections for 2027. In its table, Uttar Pradesh’s share of the Lok Sabha would rise from 14.7 percent to 16.6 percent and Bihar’s from 7.4 percent to 9.0 percent, while Tamil Nadu’s would fall from 7.2 percent to 5.2 percent and Kerala’s from 3.7 percent to 2.5 percent. Andhra Pradesh and Telangana would also lose share and Rajasthan and Madhya Pradesh would gain, and the larger the gap between a state’s growth and the nation’s, the larger the swing. This is the same Texas and Michigan logic as <a class="part-link" href="uscongress-count.html">Part I</a> (The Count), applied to a country in which the gap between the fastest and slowest states is much larger than it is in the United States. (Third-party projection: PRS Legislative Research, using National Commission on Population estimates for 2027.) Other analysts, including the Carnegie Endowment’s South Asia Program and an independent tracker, have run the same exercise on 2011 census numbers and find the same direction with somewhat different totals, which is why the article gives PRS’s figures and labels them as one set among several.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The unit being protected</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>One more fact belongs here before the politics. The number of people per seat is also a statement about each member’s workload and each voter’s weight. Fewer people per seat means more attention per voter for the member and, in a close vote in Parliament, more influence per voter for that state. Neither side of the debate disputes that arithmetic. They differ on which unit should be protected, the vote of an individual citizen or the standing of a state that did what national policy asked.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">what the 2026 amendment does, and the case each side makes.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>The 2026 Amendment</strong> above.</p>
+            <button class="next-tab-btn" onclick="switchToTab('bill')">Read: The 2026 Amendment &rarr;</button>
+        </div>
+    </article>
+
+    <article id="bill" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>The 2026 Amendment</h2>
+        <p class="subtitle"><em>What the amendment does, how the votes moved between April and December, and what it trades off.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 4 of 5 &nbsp;&middot;&nbsp; The 2026 Amendment</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">Why the 2023 women’s reservation law has not taken effect</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>To understand why the 2026 amendment is tied to women’s reservation, start with the 2023 law. In September 2023 Parliament passed the Constitution (106th Amendment) Act, known as the Nari Shakti Vandan Adhiniyam, which reserves one-third of seats in the Lok Sabha and in every state assembly for women, with the reserved seats rotating from one election to the next. Support across parties was close to unanimous. The Act did not take effect when it passed. It says reservation begins only after the first census taken once the Act is in force, and after the delimitation that follows that census.</p>
+        <p>Home Minister Amit Shah explained the link in the Lok Sabha on September 20, 2023. He said the Delimitation Commission alone decides which seats are reserved, that it works from census data, and that the government choosing the seats itself would invite the charge of political motive. He also said census and delimitation would begin after the 2024 general election, so reservation could not arrive before 2029. Critics at the time asked why a new census and delimitation were needed at all, and the Act has been waiting on that sequence since.</p>
+        <p>By 2026 the sequence had become the obstacle. A fresh census and a delimitation that follows it could not be completed in time for the 2029 election, and every state’s seats were still frozen at the 1971 numbers. Shah told the Lok Sabha that the Act can be implemented only when the frozen seat count is taken up, because the freeze was written into the Constitution in 1976 and delimitation cannot resume until it is lifted. The 2026 amendment is the government’s answer: it lifts the freeze, lets delimitation proceed on the latest published census, and begins women’s reservation after the first delimitation that follows.</p>
+        <p>The government makes a second, arithmetic argument for the larger House. Applying one-third reservation to the existing 543 seats would turn roughly 181 seats now held by male members into women-only seats, and analysts say no sitting member would accept that willingly. With 815 seats for the states, 272 can be reserved for women while the number of seats left open stays at about 543. Law Minister Arjun Ram Meghwal said in Parliament that no male member or state would lose anything. The government also says delimitation itself takes about two years, which is why the 2023 law could not apply in 2024.</p>
+        <p>The opposition disputes the necessity. The INDIA bloc argued that one-third reservation could be applied within the existing 543 seats and that the 2023 Act could have been implemented without a larger House or a new map. Shah replied that opponents of delimitation are opposing women’s reservation and a larger number of reserved SC and ST seats, which the opposition rejects. Critics, including the author Radha Kumar, ask why women’s seats should be additional seats at all, and other commentators say nothing in the Constitution requires reservation to wait for a larger House. Both positions are on the record, and the difference is whether women’s seats must wait for a new map, or whether the map is being used to carry the seats.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">April: the first attempt fails</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The government first tried in April. On April 17, 2026, Parliament held a special sitting to vote on the Constitution (131st Amendment) Bill, which would have raised the Lok Sabha ceiling from 550 to 850 seats, delinked women’s reservation from the next delimitation, and allowed seats to be redrawn using the 2011 census. A Constitution amendment needs a two-thirds majority of members present and voting, and it fell short, 298 in favor and 230 against, 54 votes below the 352 needed. It was the first constitutional amendment of the current government to fail, and the two companion bills were withdrawn.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">November: the second attempt</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The second attempt came in November. On November 27 the Union Cabinet approved a different package, and on November 30 three bills were introduced in the Lok Sabha: the Constitution (132nd Amendment) Bill, the Delimitation (Second) Bill, and a Union Territories Laws (Amendment) Bill. The Lok Sabha passed the amendment on December 1 and the Rajya Sabha on December 3. Reported vote counts are 363 to 166 in the Lok Sabha and 177 to 65 in the Rajya Sabha. Unlike April’s version, the new one writes the 50 percent increase into the Constitution and extends the freeze on state shares.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What the amendment does</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>What it does, as PRS Legislative Research summarizes it, is five things. It raises the maximum Lok Sabha size from 550 to 850 members, of which 815 may come from states and 35 from union territories, and the maximum size of state assemblies from 500 to 650. It raises the seats of every state and union territory in both the Lok Sabha and its own assembly by 50 percent at the first delimitation after the amendment takes effect. It keeps each state’s share of Lok Sabha seats at its 1971 level until 2051. It redraws constituencies using the latest census published when the amendment takes effect, which is the 2011 census if it takes effect now, though the government could wait for the 2027 count. And it reserves one-third of seats in the Lok Sabha and every state and union territory assembly for women, with reservation beginning after that first delimitation and running for 15 years.</p>
+        <p>The seat numbers need one clarification, because four figures circulate and readers often mix them up. Five hundred forty-three is the number of seats today, and 550 is the ceiling the Constitution sets now, with up to 530 from states and 20 from union territories. Eight hundred fifty is the new ceiling the amendment would set, not the new size. Fifty percent more than 543 is about 814.5, and PRS shows that rounding each state’s result up to the next whole seat produces a total of 824. Under that arithmetic Uttar Pradesh goes from 80 to 120 seats, Maharashtra from 48 to 72, West Bengal from 42 to 63, Bihar from 40 to 60, Tamil Nadu from 39 to 59, Karnataka from 28 to 42, Andhra Pradesh from 25 to 38, Kerala from 20 to 30, and Telangana from 17 to 26. The sum of the five southern states rises from 129 to 195 seats, and their share of the House stays about where it was.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Who draws the map</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The Delimitation (Second) Bill sets out who draws the map. The central government constitutes a Commission chaired by a current or former Supreme Court judge, with the Chief Election Commissioner or a nominee and the State Election Commissioner of the state concerned as members, and five legislators of the state’s assembly and five of its Lok Sabha members as non-voting associate members, nominated by the presiding officers. Constituencies are to be geographically compact, each assembly constituency is to fall wholly within one Lok Sabha constituency, and the Commission publishes a draft for each state, takes proposals, holds public sittings and issues a final report. It also allots the women’s seats by rotation. The central government fixes the Commission’s term.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">How the votes moved between April and December</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>A constitutional amendment needs a majority of the whole House and also two-thirds of the members present and voting, and abstentions do not count as voting. In April, 298 members voted yes and 230 voted no, so two-thirds of the 528 voting was 352, and the government was 54 short. In December, 363 voted yes, 166 voted no and one abstained, so two-thirds of the 529 voting was 353, and the government cleared it by 10. That is 65 more yes votes and 64 fewer no votes than in April. (Signal calculation from the reported totals.)</p>
+        <details class="math-box" data-box="t4-two-thirds">
+            <summary>The math<span class="math-sub">The two-thirds threshold, vote by vote</span></summary>
+            <div class="math-body">
+                <p>The test is two-thirds of members present and voting, and an abstention does not count as voting. April 17, Lok Sabha: 298 yes + 230 no = 528 voting. Two-thirds of 528 is 352. The government had 298, which is 54 short.</p>
+                <p>December 1, Lok Sabha: 363 yes + 166 no = 529 voting (one member abstained). Two-thirds of 529 is 352.67, so 353 were needed. The government had 363, which is 10 more than required.</p>
+                <p>December 3, Rajya Sabha: 177 yes + 65 no = 242 voting. Two-thirds of 242 is 161.3, so 162 were needed, and 177 is 15 more than required.</p>
+                <p>Between April and December the yes vote rose by 65 (363 − 298) and the no vote fell by 64 (230 − 166). The amendment also needs a majority of the House’s total membership, which it met in both votes.</p>
+                <p class="math-tag">Signal calculation from the reported vote totals. Reports of the party-wise split differ in small ways; the totals are consistent across outlets.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+        <p>The ruling side could not do it alone. The BJP won 240 seats in 2024 and had 239 voting in December after a member’s death, and the BJP and its allies together are reported to have cast about 302 yes votes, roughly 51 short of what was needed. The gap was met by parties outside the NDA. Newslaundry’s party-wise estimate attributes about 54 yes votes to non-NDA parties that had announced support: the DMK with 22, a breakaway group from the Trinamool Congress with about 20, the NCP (Sharadchandra Pawar) with 8 and the YSR Congress with 4. Those 54 added to the 302 make 356, which leaves about seven yes votes that no party has claimed.</p>
+        <p>The southern states mattered, but they were not the whole gap. The DMK from Tamil Nadu and the YSR Congress from Andhra Pradesh are southern parties, and the TDP, also from Andhra Pradesh and already in the NDA, cast 16 yes votes. The Trinamool breakaway group is from West Bengal and the NCP (SP) from Maharashtra. In the Rajya Sabha the BJD, BRS and YSR Congress also supported the government, and the vote there was 177 to 65, against a two-thirds threshold of about 162.</p>
+        <p>What changed was the bill. The April amendment did not write a uniform 50 percent increase into the text, although the Home Minister had said each state would get one and offered to put it in writing, and it removed the 1976 freeze on each state’s share of seats, which would have allowed seats to move toward faster-growing states. The November amendment writes the 50 percent increase in and extends the freeze to 2051. The DMK, which opposed the April bill, said it backed the new one after its Tamil Nadu demands were met, and Stalin has said it secured 59 seats for the state and a 25-year safeguard for its 7.18 percent share. Opposition leaders said some members were under pressure over how they voted, and several opposition parties kept voting no, and the article reports those claims as claims.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The trade-off written into the amendment</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The amendment makes one trade explicit. Article 81 says seats should follow population as far as practicable, which is the principle of equal weight for every citizen’s vote. By extending the freeze to 2051, the amendment keeps each state’s share of the Lok Sabha tied to its 1971 population, and PRS Legislative Research notes that this departs from proportional representation and leaves representation per person varying widely across states. In its figures, Tamil Nadu is about 32 percent over the national average and Bihar about 22 percent under, and a uniform 50 percent increase leaves those gaps where they are.</p>
+        <p>What the amendment buys with that departure is stability between regions. If seats were reallocated on current population, southern states such as Tamil Nadu, Kerala and Andhra Pradesh would lose share and several northern states would gain, which southern leaders describe as a penalty for success in population control, and which many observers see as a risk to national cohesion. Holding shares fixed avoids that outcome, and the supporters’ case is that a federation can reasonably put the balance among its regions ahead of strict equality among individual votes for a defined period.</p>
+        <p>The article states the trade plainly and does not rule on it. Equal weight per citizen and fairness to states that met national goals are both defensible values, and the amendment chooses the second for twenty-five years while saying that the first remains the constitutional rule. A reader can reasonably weigh them differently, and Chapter 3’s per-seat numbers show exactly what is being traded.</p>
+        <div class="callout-box">
+            <p>Equal weight per citizen and fairness to states that met national goals are both defensible values, and the amendment chooses the second for twenty-five years.</p>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">What the government and supporters argue</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The case for the amendment, as its backers frame it, has four parts. No state loses a single seat and no state’s share falls, so the south is not penalized for success in population control. A larger House means each member represents fewer people, which they describe as better representation across the board. Women’s reservation can finally take effect on a fixed timeline, and delimitation on the 2011 census can begin now instead of waiting for the 2027 count to be tabulated. And the freeze until 2051 gives states a predictable arrangement and time to see how the demographic picture settles.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What opponents and critics argue</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The case against, as its critics frame it, also has four parts. A fixed share means a vote in Bihar or Uttar Pradesh carries roughly a third less weight in the Lok Sabha than a vote in Kerala or Tamil Nadu, and that gap is written into the Constitution through 2051, which they argue departs from the principle that representation should follow population. Opposition parties have called the delimitation move gerrymandering. Several analysts note that the larger Lok Sabha now exceeds the Rajya Sabha’s weight in joint sittings and in electing the President and Vice-President, which PRS flags. And PRS points out technical issues, including that the bill leaves the choice of the 2011 or 2027 census to the government and that its rule requiring a state’s assembly seats to be a whole multiple of its Lok Sabha seats can fail under a 50 percent increase, as in Rajasthan, where 300 assembly seats are not a multiple of 38.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What southern and northern voices say</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Southern leaders had argued that a fresh population-based allocation would penalize states that met national family-planning goals, and the amendment answers that concern in share, though not in size. PRS’s projection gives Uttar Pradesh 137 seats on current population against the bill’s 120, and northern parties are not a single voice on the question. Both positions rest on a value, equal weight per citizen on one side and fairness to states that met national goals on the other, and the amendment chooses the second for now.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Where it stands</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Where the process stands is the part most likely to change before you read this. Because the amendment affects the representation of states in Parliament, Article 368 requires ratification by at least half of the state legislatures, 14 of 28, before it goes to the President. As of December 9, reports counted between eight and ten states as having ratified, including Andhra Pradesh, Assam, Bihar, Madhya Pradesh, Manipur, Maharashtra, Mizoram and Chhattisgarh, with more scheduled to vote on December 10 and 11.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The US comparison</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The comparison is instructive on both sides, and the article shows it in a short table. In the United States the formula runs every ten years and the House is fixed at 435 by statute, so representation per person stays within a narrow band across states, and fairness fights are about the lines, which Part II (The Map) explained. In India the lines are drawn by a single Commission and shielded from courts, so fairness fights are about the formula, which is frozen. The United States answers who counts with a rule applied by a statistical agency, and India with a political decision made by Parliament and the states. Neither is automatically more legitimate, and a reader from India who has spent time in the United States is well placed to judge the tradeoffs.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What to watch next</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>What to watch next. Three things will decide how this plays out: whether 14 state legislatures ratify, which looks likely on current reports but is not complete; whether the government uses the 2011 census or waits for the 2027 count; and what the Commission does with constituency boundaries once it begins. Readers with family in Tamil Nadu, Uttar Pradesh, Kerala or Bihar can follow their state legislature’s vote directly, since each ratification is recorded in the state’s assembly proceedings.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">The next step is where the lines run. The same two conditions that make gerrymandering possible in the United States are present in India.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Gerrymandering?</strong> above.</p>
+            <button class="next-tab-btn" onclick="switchToTab('gerry')">Read: Could It Be Gerrymandered? &rarr;</button>
+        </div>
+    </article>
+
+    <article id="gerry" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>Could India’s Delimitation Be Gerrymandered?</h2>
+        <p class="subtitle"><em>The same two conditions that make it possible in the United States are present in India. What matters is who draws the lines, what limits them, and who can check.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 5 of 5 &nbsp;&middot;&nbsp; Could It Be Gerrymandered?</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">Two conditions are enough</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Everything so far has been about how many seats each state gets. The second step has not happened yet: a Delimitation Commission would redraw the boundary of every constituency inside every state, using the 2011 census. That step is where the word gerrymandering enters the Indian debate, and the idea behind it is simpler than the name.</p>
+        <p>A map can be tilted toward one party if two things are true. Each constituency elects one winner, and the candidate with the most votes wins even by a single vote. And someone chooses the boundaries knowing where each party’s voters live. Both are true in the United States. Both are true in India, where Lok Sabha and assembly constituencies are single-member seats and the Delimitation (Second) Bill keeps them that way.</p>
+        <p>A small illustration shows how little it takes. Imagine 25 voters in five constituencies of five, with 15 supporting Party A and 10 supporting Party B. Draw the lines one way and A wins three seats and B two, matching their votes. Spread B’s voters thinly so that A has three of the five voters in every constituency, and A wins all five. Pack A’s voters into two constituencies it wins 5–0 and leave B ahead 3–2 in the other three, and the party with fewer votes wins most of the seats. The voters did not change. Only the lines did. (Illustration, not data; Part II (The Map) shows the same example for the United States.)</p>
+        <p>None of this requires bad intent in any particular case. It requires only that the lines can move and that someone chooses where. The useful question is not whether it will happen. It is who chooses, what rules limit the choice, and who can check it.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">How the Bill would draw constituencies</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The Delimitation (Second) Bill, which passed the Lok Sabha on December 1 and the Rajya Sabha on December 3, answers those questions as follows, according to its text and PRS Legislative Research’s summary. The central government would constitute a three-member Commission and appoint its chairperson, who is a current or former Supreme Court judge. The other two members are the Chief Election Commissioner or an Election Commissioner the CEC nominates, and the State Election Commissioner of the state concerned. This is the same composition the 2002 Act gave the Commission that last redrew India’s constituencies, headed by retired Supreme Court judge Kuldip Singh.</p>
+        <p>Each state also gets ten associate members, five Lok Sabha members and five members of the state assembly, nominated by the Speakers. They cannot vote or sign the Commission’s decisions, and if they disagree the Commission must publish their dissenting proposals alongside its own. Clause 9(1) sets the rules for the lines: the latest published census, which means 2011; constituencies that are geographically compact “as far as practicable”; regard for physical features and existing administrative boundaries; and every assembly constituency inside one Lok Sabha constituency. The Commission also decides which seats are reserved for Scheduled Castes, Scheduled Tribes and women.</p>
+        <p>The public takes part through a published draft. The Commission publishes its proposals in the Gazette of India and the state gazettes, considers objections and suggestions, and holds public sittings in each state before publishing final orders. Under clause 11(2), once an order appears in the Gazette it has the force of law and cannot be questioned in any court.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Where the rules leave room</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Reading that list as a mapmaker rather than a lawyer shows where choices exist. These are places where a line could move in either party’s favor. They are not allegations that any has been used. (Signal analysis.)</p>
+        <p>The first is which seats are reserved. Scheduled Caste and Scheduled Tribe seats must go where those populations are comparatively larger, but within that rule the Commission picks among eligible places, and the reservation decides who may contest the seat. The Bill lets the Commission allot women’s seats by rotation “as the Commission may deem fit.” The second is the phrase “compact as far as practicable,” which allows a wide range of shapes. Rivers, hills, tribal areas and district lines are legitimate reasons for irregular boundaries, and they are equally available as reasons for boundaries that happen to help one side. The third is which units to split. Dividing a district, block or city among several constituencies is allowed when the criteria call for it, and splitting is the main tool of cracking.</p>
+        <p>The fourth is population balance. In the United States, congressional districts within a state must be nearly identical in population. The text of the Bill sets no percentage limit on how far one constituency may differ from another; its only population references concern where reserved seats are placed. The fifth is the census itself. The Bill uses 2011 data, which is fifteen years old, so population growth since then does not count.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The checks that exist, and the ones that do not</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Several safeguards exist. The chairperson is a Supreme Court judge. The Election Commission and the state election commissioners are constitutional authorities. Drafts are public, objections must be considered, and associate members’ dissents are published. Defenders of the design also point out that the Commission has the powers of a civil court to call for records.</p>
+        <p>Critics say others are missing. The central government appoints the chairperson, sets the Commission’s term and can extend it, and the Bill does not require consultation with the Chief Justice of India, state governments or the Opposition. DMK MP Kanimozhi raised the appointment question in the April debate, according to Outlook, and the DMK has since asked for Opposition consultation on at least one appointment, more associate members and equal representation for parties. The Bill keeps three members and ten associate members. It also does not require the Commission to give written reasons for each objection, and its orders follow the view of the majority of its members.</p>
+        <p>The court bar is the largest difference from the United States. Article 329(a) of the Constitution says the validity of a law on delimitation or the allotment of seats cannot be questioned in any court, and clause 11(2) gives published orders the same protection. The Supreme Court set the rule in Meghraj Kothari (1966) to prevent election delays, and the same ruling made the objection stage the moment that counts: objections can be raised before the Commission publishes its final order, not after.</p>
+        <p>The bar is not total. In Kishorchandra Rathod v. Union of India (July 2024), a two-judge bench said that Article 329 limits judicial scrutiny but does not bar courts from checking every action in a delimitation, and that relief may be available where an order is manifestly arbitrary. The petitioner received no relief because a fresh delimitation had taken place since 2006. Commentators at the Supreme Court Observer note that the 2024 reading did not address a three-judge ruling on Sikkim (2023) that treated a published notification as beyond review, so how far the opening goes is not settled.</p>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="ov-table">
+                <thead><tr><th>Question</th><th>United States</th><th>India (2026 Bill)</th></tr></thead>
+                <tbody><tr><td>Who draws the lines</td><td>The legislature in 33 states, citizen or politician commissions in most of the rest, see Part II (The Map)</td><td>A three-member Delimitation Commission: a Supreme Court judge chosen by the central government, an Election Commissioner, and the state’s State Election Commissioner</td></tr><tr><td>Rule on equal population</td><td>Congressional districts within a state must be as nearly equal as practicable</td><td>Based on the latest census; the Bill’s text sets no percentage limit on differences between constituencies</td></tr><tr><td>Who checks it</td><td>Federal courts on population and, narrowly, race; state courts on state law; voters by referendum where allowed</td><td>Public objections before the final order; after publication, courts are barred except for a narrow opening</td></tr><tr><td>Public input</td><td>Varies by state</td><td>Draft published in the Gazette, objections considered, public sittings; no written reply to each objection required</td></tr><tr><td>Partisan tilt</td><td>Not reviewable in federal court since 2019</td><td>No express rule against it</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">Two recent cases already in the debate</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Both come from the last two delimitation exercises. Both are contested, and both are being raised in Parliament now by opposition members and answered by the government.</p>
+        <p>In Jammu and Kashmir, a Commission headed by retired Supreme Court judge Ranjana Prakash Desai, constituted in March 2020, issued its final order in May 2022. It raised the Union Territory’s assembly seats from 83 to 90. Six of the new seats went to the Jammu region and one to Kashmir, which moved from 46 to 47. Critics, including politicians from the Valley, said this favored the region with the smaller population and called it gerrymandering. The BJP said, according to The Leaflet, that the Commission worked in a transparent, unbiased manner. In February 2023 the Supreme Court dismissed a challenge, holding that the Commission was legally constituted under the Delimitation Act as amended by the J&amp;K Reorganisation Act, and said its ruling was not a verdict on the Article 370 questions pending before it.</p>
+        <p>In Assam, the Election Commission itself redrew the constituencies in 2023, under a different provision of the law than the one used for a Commission headed by a judge. The totals did not change, at 126 assembly and 14 Lok Sabha seats. The Commission said it received 1,222 representations and addressed 45 percent of the suggestions and objections in its final order. Nine opposition parties challenged the method in the Supreme Court, which declined to stop the exercise in July 2023 and agreed to examine the law behind it. I found no final ruling.</p>
+        <p>Critics, including Congress MP Gaurav Gogoi in the Lok Sabha debate this month, said villages were split across constituencies and that Muslim-majority seats were reduced. The counts differ by source: the AIUDF said Muslim-majority assembly seats fell from 29 to 22, a Scroll analysis put the number of constituencies with significant Muslim populations at around 30 before and 23 after, and Al Jazeera cited opposition leaders and experts as saying the number fell from about 35 to about 20. A senior Assam minister said the seats where Muslim candidates do well had been reduced to 22.</p>
+        <p>Chief Minister Himanta Biswa Sarma rejected the gerrymandering label. He said about 31 percent of Assam’s area falls under autonomous councils whose boundaries constituencies must follow, that rivers and char islands make some irregular shapes unavoidable, that density runs from 38 people per square kilometre in Dima Hasao to 1,096 in Kamrup Metropolitan so a single population quota cannot apply equally, and that Scheduled Tribe seats rose from 16 to 19 and Scheduled Caste seats from 8 to 9.</p>
+        <p>What the two cases show is not who is right. They show that the same changes, boundary shifts that favor one region or community, are described by one side as gerrymandering and by the other as geography, representation and compliance with the criteria. The same dispute plays out in the United States.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">How a voter can judge a map</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Both countries leave the final call to the people drawing the lines, so the practical safeguard is information. A reader can test a proposed map with four questions, and none needs expertise. Who drew it, and who appointed them? Are the draft and the data public, with reasons for each change? Do population figures per constituency stay close, and is any large gap explained? Were the objections answered in writing? In the United States, free public tools let anyone score a map for compactness and partisan fairness, as Part II (The Map) shows. In India, the draft in the Gazette is the stage at which a citizen’s objection counts.</p>
+        <div class="callout-box">
+            <p>The seat freeze decides how many seats each state gets. The Commission will decide where the lines run. Both are choices made by people, both can be explained in a few sentences, and both are worth watching before the decisions are made.</p>
+        </div>
+        <div class="engagement-box">
+            <h3>What Did You Think?</h3>
+            <p>The Signal covers civic and analytical questions with sourced evidence and no partisan direction.</p>
+            <div class="engagement-buttons">
+                <button class="engagement-btn primary" onclick="openModal('subscribeModal')">Subscribe</button>
+                <button class="engagement-btn secondary" onclick="openModal('feedbackModal')">Send Feedback</button>
+                <button class="engagement-btn tertiary" onclick="openModal('rateModal')">Rate This Article</button>
+            </div>
+        </div>
+
+        <div class="author-note">
+            <div class="author-note-label">A Note from the Author</div>
+            <p class="author-note-text">I wrote this series because the arithmetic of representation is rarely explained, and it decides how much weight a community carries. Part III turns to India because many of this publication’s readers grew up under the system it describes, and because a debate that is being settled in Parliament this month deserves a plain account of what each side is weighing.</p>
+            <p class="author-note-text">Readers should know that I also serve as CIO and Chair of Social Media for <a href="https://www.americans4hindus.org/" target="_blank" rel="noopener">Americans4Hindus (A4H)</a>, a national PAC and Super PAC registered in 39 states, serving Indic Americans. The analysis here stands on its own evidence, and it does not represent the position of A4H or any organization on Indian legislation.</p>
+            <p class="author-note-quote">&ldquo;Be at the table &mdash; or be on the menu.&rdquo;</p>
+            <div class="author-note-sig">&mdash; Anand Sinha &nbsp;&middot;&nbsp; anandsinhausa.com/signal</div>
+            <div>
+                <a href="https://anandsinhausa.com/signal/" class="author-note-btn">Explore Other Articles &rarr;</a>
+            </div>
+        </div>
+
+        <div class="about-author">
+            <div class="about-author-rule">
+                <div class="about-author-tag">About the Author</div>
+                <div class="about-author-line"></div>
+            </div>
+            <div class="about-author-name">Anand Sinha</div>
+            <div class="about-author-title">Writer &middot; Independent Analyst &middot; Founder, The Signal</div>
+            <p class="about-author-bio">Anand Sinha is an independent writer and analyst based in Metro Detroit. He publishes <strong>The Signal</strong>, exploring geopolitics, economics, technology, elections, and civilizational history for readers who want to go beyond the headlines &mdash; examining the evidence, questioning conventional narratives, and connecting ideas across disciplines.</p>
+            <p class="about-author-bio">His work draws on a career spanning technology, business, and leadership, along with a continuing interest in public policy, history, and the forces shaping America, India, and the wider world.</p>
+            <p class="about-author-bio">He also serves as CIO and Chair of Social Media for <a href="https://www.americans4hindus.org/" target="_blank" rel="noopener">Americans4Hindus (A4H)</a>, a national PAC and Super PAC registered in 39 states, serving Indic Americans. The Signal's analysis is independent of A4H.</p>
+            <div class="about-author-links">
+                <a href="https://anandsinhausa.com/signal/" class="about-author-link">The Signal Archive</a>
+                <a href="#" class="about-author-link" onclick="openModal('feedbackModal'); return false;">Write to the Author</a>
+            </div>
+        </div>
+    </article>
+    <!-- ══ SOURCES & EVIDENCE (Tier 1 tab) ══ -->
+    <article id="sources" class="tab-content">
+        <p class="article-parent-title">The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching</p>
+        <h2>Sources &amp; Evidence</h2>
+        <p class="subtitle"><em>Primary sources, data, and reporting — in order of evidentiary weight.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Sources &amp; Evidence</span>
+        </div>
+        <p class="src-note">Every figure in this article is labeled in the text as official data, a third-party projection, or a Signal calculation. Signal calculations are the author’s, computed from Census of India 2011 state populations and the seat tables in PRS Legislative Research’s bill summary. The ratification count and vote totals are reported by several outlets and may change; the status box on the Overview tab carries the date.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Primary Sources</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Constitution of India, Articles 81, 82, 170, 329, 330, 332 and 368 (composition of the Lok Sabha, readjustment after each census, state assemblies, bar on court challenges to delimitation laws, reserved seats, and amendment procedure). Text available from India Code.</p>
+        <p class="src-entry">Constitution (42nd Amendment) Act, 1976, and Constitution (84th Amendment) Act, 2001 (the freeze on each state’s seat share and its extension).</p>
+        <p class="src-entry">PRS Legislative Research, summary of the Constitution (132nd Amendment) Bill, 2026, including Table 1 of state-by-state seats. <a href="https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026" target="_blank" rel="noopener">prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026</a></p>
+        <p class="src-entry">PRS Legislative Research, summary of the Delimitation (Second) Bill, 2026 (Commission composition and process, census basis, status dates). <a href="https://prsindia.org/billtrack/the-delimitation-second-bill-2026" target="_blank" rel="noopener">prsindia.org/billtrack/the-delimitation-second-bill-2026</a></p>
+        <p class="src-entry">Census of India 2011, state and union territory populations (total 1,210,854,977; Uttar Pradesh 199,812,341; Bihar 104,099,452; Tamil Nadu 72,147,030; Kerala 33,406,061).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Data &amp; Research</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Carnegie Endowment for International Peace, South Asia Program, <em>Delimitation After Defeat</em>, May 2026 (seat reallocations on 2011 and projected 2026 population). <a href="https://assets.carnegieendowment.org/files/Vaishnav%20et%20al_Delimitation.pdf" target="_blank" rel="noopener">assets.carnegieendowment.org/files/Vaishnav%20et%20al_Delimitation.pdf</a></p>
+        <p class="src-entry">ISAS (National University of Singapore), Brief 1230, <em>Delimitation of Constituencies in India: Southern States Up in Arms</em>, April 2025. <a href="https://www.isas.nus.edu.sg/wp-content/uploads/2025/04/ISAS-Brief-1230.pdf" target="_blank" rel="noopener">www.isas.nus.edu.sg/wp-content/uploads/2025/04/ISAS-Brief-1230.pdf</a></p>
+        <p class="src-entry">PRS Legislative Research projections of seats by 2027 population (third-party projection, using National Commission on Population estimates), as published in its Table 1.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Reporting &amp; Commentary</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Newslaundry, <em>How delimitation bill 2.0 passed</em>, December 1, 2026 (party-wise estimate of the Lok Sabha vote). <a href="https://www.newslaundry.com/2026/12/01/how-delimitation-bill-20-passed-the-inner-voice-the-halted-plane-and-a-depleted-opposition" target="_blank" rel="noopener">www.newslaundry.com/2026/12/01/how-delimitation-bill-20-passed-the-inner-voice-the-halted-plane-and-a-depleted-opposition</a></p>
+        <p class="src-entry">Outlook, <em>BJP’s Delimitation Push: How The Bill Was Defeated In April, How November Brought It Back</em>, and <em>Delimitation Bill In Lok Sabha: Who Voted For, Who Voted Against?</em> <a href="https://www.outlookindia.com/national/bjps-delimitation-push-how-the-bill-was-defeated-in-april-how-november-brought-it-back" target="_blank" rel="noopener">www.outlookindia.com/national/bjps-delimitation-push-how-the-bill-was-defeated-in-april-how-november-brought-it-back</a></p>
+        <p class="src-entry">Newslaundry, <em>Constitution amendment defeated in Lok Sabha, fails to get two-thirds majority</em>, April 17, 2026. <a href="https://www.newslaundry.com/2026/04/17/constitution-amendment-defeated-in-lok-sabha-fails-to-get-two-thirds-majority" target="_blank" rel="noopener">www.newslaundry.com/2026/04/17/constitution-amendment-defeated-in-lok-sabha-fails-to-get-two-thirds-majority</a></p>
+        <p class="src-entry">NewsDrum (PTI), <em>Delimitation clears Parliament, Modi govt gets 15 more votes than required in Rajya Sabha</em>, December 2026. <a href="https://www.newsdrum.in/national/delimitation-clears-parliament-modi-govt-gets-15-more-votes-than-required-in-rajya-sabha-12862880" target="_blank" rel="noopener">www.newsdrum.in/national/delimitation-clears-parliament-modi-govt-gets-15-more-votes-than-required-in-rajya-sabha-12862880</a></p>
+        <p class="src-entry">The Wire, reporting on the 131st and 132nd Amendment Bills, April and November 2026. <a href="https://m.thewire.in/article/politics/new-delimitation-linked-lok-sabha-expansion-bill-50-pc-increase-freeze-proportions" target="_blank" rel="noopener">m.thewire.in/article/politics/new-delimitation-linked-lok-sabha-expansion-bill-50-pc-increase-freeze-proportions</a></p>
+        <p class="src-entry">Al Jazeera, <em>India to increase Lok Sabha seats by 50 percent: What will be its implications?</em>, November 29, 2026. <a href="https://www.aljazeera.com/news/2026/11/29/india-to-increase-lok-sabha-seats-by-50-percent-what-are-the-implications" target="_blank" rel="noopener">www.aljazeera.com/news/2026/11/29/india-to-increase-lok-sabha-seats-by-50-percent-what-are-the-implications</a></p>
+        <p class="src-entry">Deccan Herald, explainer on the delimitation exercise and the concerns of southern states (history of the Commissions and the freeze).</p>
+        <p class="src-entry">The Week, <em>From defeat to decisive victory: How the Modi government won delimitation battle</em>, December 1, 2026. <a href="https://www.theweek.in/news/india/2026/12/01/from-defeat-to-decisive-victory-how-the-modi-government-won-delimitation-battle.html" target="_blank" rel="noopener">www.theweek.in/news/india/2026/12/01/from-defeat-to-decisive-victory-how-the-modi-government-won-delimitation-battle.html</a></p>
+        <p class="src-entry">IANS and ETV Bharat, reports on state-legislature ratification sessions, December 7–9, 2026 (the ratification count differs between outlets and changes daily).</p>
+        <p class="src-entry">Business Standard, <em>Pass women’s reservation Bill, shortcomings can be rectified: Amit Shah</em>, September 20, 2023. <a href="https://www.business-standard.com/india-news/pass-women-s-reservation-bill-shortcomings-can-be-rectified-amit-shah-123092001040_1.html" target="_blank" rel="noopener">www.business-standard.com/india-news/pass-women-s-reservation-bill-shortcomings-can-be-rectified-amit-shah-123092001040_1.html</a></p>
+        <p class="src-entry">IBNS (via North East Herald), <em>If we reserve Wayanad or Hyderabad, you will say it’s political</em>, September 20, 2023. <a href="https://www.neherald.com/national/if-we-reserve-wayanad-or-hyderabad-you-will-say-its-political-amit-shah-on-delimitation-need-for-womens-quota-bill" target="_blank" rel="noopener">www.neherald.com/national/if-we-reserve-wayanad-or-hyderabad-you-will-say-its-political-amit-shah-on-delimitation-need-for-womens-quota-bill</a></p>
+        <p class="src-entry">The Statesman, report on Amit Shah’s reply in the Lok Sabha on the women’s reservation and delimitation bills, April 2026. <a href="https://www.thestatesman.com/india/women-reservation-bill-home-minister-amit-shah-lok-sabha-1503582823.html" target="_blank" rel="noopener">www.thestatesman.com/india/women-reservation-bill-home-minister-amit-shah-lok-sabha-1503582823.html</a></p>
+        <p class="src-entry">ThePrint (PTI), <em>Opposition against women’s reservation, increase in SC, ST seats: Amit Shah in LS</em>, April 17, 2026. <a href="https://theprint.in/india/opposition-against-womens-reservation-increase-in-sc-st-seats-amit-shah-in-ls/2907732/" target="_blank" rel="noopener">theprint.in/india/opposition-against-womens-reservation-increase-in-sc-st-seats-amit-shah-in-ls/2907732/</a></p>
+        <p class="src-entry">Open Magazine, <em>Women’s Reservation: An Own Goal</em>, April 2026 (the INDIA bloc’s position). <a href="https://openthemagazine.com/politics/womens-reservation-an-own-goal" target="_blank" rel="noopener">openthemagazine.com/politics/womens-reservation-an-own-goal</a></p>
+        <p class="src-entry">The Open Press, report on the DMK’s position and Stalin’s statement on Tamil Nadu’s 59 seats, December 9, 2026 (the party’s own claim).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Chapter 5: Delimitation Commission, courts and recent cases</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">PRS Legislative Research, Delimitation (Second) Bill, 2026: bill text and summary (clauses 3, 5, 7, 8, 9 and 11). <a href="https://prsindia.org/files/bills_acts/bills_parliament/2026/Text_Delimitation_(Second)_Bill_2026.pdf" target="_blank" rel="noopener">prsindia.org/files/bills_acts/bills_parliament/2026/Text_Delimitation_(Second)_Bill_2026.pdf</a></p>
+        <p class="src-entry">Delimitation Act, 2002 (Section 3, composition of the Commission; Section 10(2), finality), and Press Information Bureau, <em>Delimitation Commission Constituted</em>, July 12, 2002 (Justice Kuldip Singh as chairman).</p>
+        <p class="src-entry">Supreme Court Observer, <em>Judicial review of delimitation: the law and the limits</em> (Meghraj Kothari, 1966; Sikkim, 2023; Kishorchandra Rathod, 2024; clause 11(2)). <a href="https://www.scobserver.in/journal/judicial-review-of-delimitation-the-law-and-the-limits/" target="_blank" rel="noopener">www.scobserver.in/journal/judicial-review-of-delimitation-the-law-and-the-limits/</a></p>
+        <p class="src-entry">Supreme Court of India, <em>Kishorchandra Chhanganlal Rathod v. Union of India</em>, judgment of July 23, 2024, and <em>Haji Abdul Gani Khan v. Union of India</em>, W.P.(C) 237 of 2022, judgment of February 13, 2023. <a href="https://api.sci.gov.in/supremecourt/2022/9598/9598_2022_16_1501_41932_Judgement_13-Feb-2023.pdf" target="_blank" rel="noopener">api.sci.gov.in/supremecourt/2022/9598/9598_2022_16_1501_41932_Judgement_13-Feb-2023.pdf</a></p>
+        <p class="src-entry">Supreme Court of India, order of July 24, 2023 in <em>Hirendranath Gohain v. Union of India</em> (Assam delimitation, Section 8A of the Representation of the People Act, 1950). <a href="https://future.indiankanoon.org/doc/89581616/" target="_blank" rel="noopener">future.indiankanoon.org/doc/89581616/</a></p>
+        <p class="src-entry">Outlook, <em>The Power Behind The Map: Who Controls India’s Delimitation Commission?</em>, and <em>Delimitation Commission: Who Gets To Decide India’s New Lok Sabha Seats?</em>, December 2026 (the DMK’s demands). <a href="https://www.outlookindia.com/national/delimitation-commission-independence-appointment-powers-centre-delimitation-bill-2026" target="_blank" rel="noopener">www.outlookindia.com/national/delimitation-commission-independence-appointment-powers-centre-delimitation-bill-2026</a></p>
+        <p class="src-entry">The Wire, <em>Election Commission releases final Assam delimitation order</em>, August 11, 2023, and Press Information Bureau releases on the Assam hearings and final order (1,222 representations; 45 percent addressed). <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1947865" target="_blank" rel="noopener">pib.gov.in/PressReleasePage.aspx?PRID=1947865</a></p>
+        <p class="src-entry">Scroll.in, on the Assam delimitation and Muslim representation; Al Jazeera, <em>‘Gerrymandering’ in India’s Assam cuts Muslim representation before vote</em>, April 1, 2026; ThePrint, Gaurav Gogoi in the Lok Sabha, December 2026 (the critics’ account; counts differ by source).</p>
+        <p class="src-entry">Deccan Chronicle, <em>Assam Delimitation: Himanta hits back at Gogoi, rejects gerrymandering claims</em>, December 2026 (the Chief Minister’s response). <a href="https://www.deccanchronicle.com/nation/assam-delimitation-himanta-hits-back-at-gogoi-rejects-gerrymandering-claims-2010417" target="_blank" rel="noopener">www.deccanchronicle.com/nation/assam-delimitation-himanta-hits-back-at-gogoi-rejects-gerrymandering-claims-2010417</a></p>
+        <p class="src-entry">The Leaflet and The Quint, on the 2022 Jammu and Kashmir delimitation and the February 2023 Supreme Court ruling; Tribune India and The Wire for seat numbers (83 to 90; Kashmir 46 to 47).</p>
+
+        <div class="cite-this-page">
+            <div class="cite-label">Cite This Article</div>
+            <p class="cite-text" id="citation-text">Sinha, Anand. "The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching." <em>The Signal</em>. anandsinhausa.com/signal/india-delimitation.html. December 2026.</p>
+            <button class="cite-copy-btn" onclick="copyCitation()">Copy Citation</button>
+            <span class="cite-confirm" id="cite-confirm" style="display:none">&#10003; Copied</span>
+        </div>
+    </article>
+
+</main>
+
+<footer>
+    <p class="footer-copy">&copy; 2026 The Signal by Anand Sinha &nbsp;&middot;&nbsp;
+        <a href="https://anandsinhausa.com">anandsinhausa.com</a></p>
+    <p class="footer-tags">
+        <span class="topic-tag">India</span>
+        <span class="topic-tag">Elections</span>
+        <span class="topic-tag">Delimitation</span>
+        <span class="topic-tag">Demographics</span>
+        <span class="topic-tag">Federalism</span>
+    </p>
+</footer>
+
+<div class="back-bar" id="backBar"><button type="button" class="back-btn" onclick="goBackToPart()"><b>&larr;</b> <span id="backLabel">Back</span></button></div>
+
+<!-- ENGAGEMENT BAR v2 — Feedback · Rate · Share · WhatsApp · All Issues | Subscribe -->
+<div class="eng-bar">
+    <div class="eng-bar-left">
+        <button class="eng-chip" onclick="openModal('feedbackModal')">&#10022; Feedback</button>
+        <button class="eng-chip" onclick="openModal('rateModal')">&#9733; Rate</button>
+        <button class="eng-chip" onclick="handleShare()">&#8599; Share</button>
+        <a href="#" class="eng-chip" id="whatsapp-share" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="https://anandsinhausa.com/signal/" class="eng-chip">&#9776; All Issues</a>
+    </div>
+    <button class="eng-subscribe" onclick="openModal('subscribeModal')">Subscribe</button>
+</div>
+
+<div id="shareToast">Link copied to clipboard</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="subscribeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('subscribeModal')">&times;</button>
+        <div class="modal-title">Subscribe to The Signal</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="sub-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email *</label><input type="email" id="sub-email" placeholder="your@email.com"></div>
+        <button class="modal-submit" onclick="submitSubscribe()">Subscribe</button>
+        <div class="modal-status" id="sub-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="feedbackModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('feedbackModal')">&times;</button>
+        <div class="modal-title">Send Feedback</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="feedback-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email (optional)</label><input type="email" id="feedback-email" placeholder="your@email.com"></div>
+        <div class="modal-field"><label>Your feedback *</label><textarea id="feedback-message" placeholder="What did you think?"></textarea></div>
+        <button class="modal-submit" onclick="submitFeedback()">Send Feedback</button>
+        <div class="modal-status" id="feedback-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="rateModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('rateModal')">&times;</button>
+        <div class="modal-title">Rate This Article</div>
+        <div class="star-row">
+            <button class="star-btn" onclick="setStars(1)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(2)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(3)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(4)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(5)">&#9733;</button>
+        </div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="rate-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Comment (optional)</label><textarea id="rate-comment" placeholder="Any thoughts?"></textarea></div>
+        <button class="modal-submit" id="rate-submit" onclick="submitRating()" disabled>Submit Rating</button>
+        <div class="modal-status" id="rate-status"></div>
+    </div>
+</div>
+
+<script>
+    /* ══ CONSTANTS — hardcoded string literals, never runtime-derived ══ */
+    const ENGAGEMENT_API_URL = 'https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+    const EDITIONS_API_URL   = ENGAGEMENT_API_URL;
+    /* V6 RULE: CURRENT_FILENAME must always be a hardcoded string literal. */
+    const CURRENT_FILENAME   = 'india-delimitation.html';
+    const ARTICLE_NAME       = "The Math Behind India’s Biggest Parliament Change (Delimitation) in 50 Years: And Why the South Is Watching — Edition 29";
+    const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
+    const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
+
+    document.getElementById('whatsapp-share').href =
+        'https://wa.me/?text=' + encodeURIComponent(ARTICLE_NAME + ' ' + ARTICLE_URL);
+
+    /* ══ TAB SWITCHING ══ */
+    function switchToTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const tab     = document.querySelector('[data-tab="' + tabId + '"]');
+        const content = document.getElementById(tabId);
+        if (tab)     tab.classList.add('active');
+        if (content) content.classList.add('active');
+        if (tabId === 'overview') {
+            document.body.classList.add('overview-active');
+        } else {
+            document.body.classList.remove('overview-active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() { switchToTab(this.getAttribute('data-tab')); });
+    });
+
+    document.body.classList.add('overview-active');
+
+    /* ══ HASH ROUTING ══ */
+    (function() {
+        const valid = ['overview','quickread','segue','delim','freeze','bill','gerry','sources'];
+        const hash  = window.location.hash.replace('#','');
+        if (valid.includes(hash)) switchToTab(hash);
+    })();
+
+    /* ══ EDITION NUMBER SYNC ══ */
+    async function syncEditionNumber() {
+        const edEl = document.getElementById('edition-number');
+        if (!edEl) return;
+        try {
+            const res  = await fetch(EDITIONS_API_URL + '?action=editions');
+            if (!res.ok) return;
+            const data = await res.json();
+            const eds  = data.editions || data;
+            const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
+            if (cur) edEl.textContent = cur.Edition;
+        } catch(e) {}
+    }
+    document.addEventListener('DOMContentLoaded', syncEditionNumber);
+
+    /* ══ MATH BOX OPEN EVENT (GA4) ══ */
+    document.querySelectorAll('details.math-box').forEach(d => {
+        d.addEventListener('toggle', () => {
+            if (d.open && typeof gtag === 'function') {
+                gtag('event', 'math_open', { box: d.getAttribute('data-box') || 'unknown' });
+            }
+        });
+    });
+
+    /* ══ FIND YOUR STATE (Census Bureau resident counts and seats) ══ */
+    const STATE_DATA = {"Andhra Pradesh":[25,38,4.61,3.62,30,8],"Arunachal Pradesh":[2,3,0.36,0.36,3,0],"Assam":[14,21,2.55,2.53,21,0],"Bihar":[40,60,7.28,9.04,75,-15],"Chhattisgarh":[11,17,2.06,2.17,18,-1],"Goa":[2,3,0.36,0.36,3,0],"Gujarat":[26,39,4.73,5.06,42,-3],"Haryana":[10,15,1.82,2.17,18,-3],"Himachal Pradesh":[4,6,0.73,0.54,4,2],"Jharkhand":[14,21,2.55,2.89,24,-3],"Karnataka":[28,42,5.1,4.7,39,3],"Kerala":[20,30,3.64,2.53,21,9],"Madhya Pradesh":[29,44,5.34,6.15,51,-7],"Maharashtra":[48,72,8.74,8.86,73,-1],"Manipur":[2,3,0.36,0.36,3,0],"Meghalaya":[2,3,0.36,0.36,3,0],"Mizoram":[1,2,0.24,0.18,1,1],"Nagaland":[1,2,0.24,0.18,1,1],"Odisha":[21,32,3.88,3.25,27,5],"Punjab":[13,20,2.43,2.17,18,2],"Rajasthan":[25,38,4.61,5.79,48,-10],"Sikkim":[1,2,0.24,0.18,1,1],"Tamil Nadu":[39,59,7.16,5.24,43,16],"Telangana":[17,26,3.16,2.71,22,4],"Tripura":[2,3,0.36,0.36,3,0],"Uttar Pradesh":[80,120,14.56,16.64,137,-17],"Uttarakhand":[5,8,0.97,0.9,7,1],"West Bengal":[42,63,7.65,6.87,57,6],"Andaman & Nicobar Islands":[1,2,0.24,0.18,1,1],"Chandigarh":[1,2,0.24,0.18,1,1],"Dadra & Nagar Haveli and Daman & Diu":[2,3,0.36,0.36,3,0],"Jammu & Kashmir":[5,8,0.97,0.9,7,1],"Ladakh":[1,2,0.24,0.18,1,1],"Lakshadweep":[1,2,0.24,0.18,1,1],"NCT of Delhi":[7,11,1.33,1.63,13,-2],"Puducherry":[1,2,0.24,0.18,1,1]};  // [seats now, seats under bill, bill share %, 2027-projection share %, projection seats of 824, bill minus projection]
+    function lookupState(name) {
+        const out = document.getElementById('stateResult');
+        const v = STATE_DATA[name];
+        if (!v) { out.textContent = 'Pick a state to see its seats today, under the bill, and on a population-based split.'; return; }
+        const today = v[0], bill = v[1], proj = v[3], scaled = v[4], diff = v[5];
+        const sh = today / 543 * 100;
+        const pc = x => (x < 1 ? x.toFixed(2) : x.toFixed(1)) + '%';
+        const seats = n => n + (n === 1 ? ' seat' : ' seats');
+        const head = name + ': ' + seats(today) + ' today, ' + seats(bill) + ' if the amendment takes effect.';
+        let why = 'Why: its seats today follow its 1971 population and make up ' + pc(sh) + ' of the Lok Sabha. The amendment keeps that share (' + pc(bill / 824 * 100) + ' after rounding). ';
+        if (Math.abs(proj - sh) < 0.05) {
+            why += 'On PRS Legislative Research\u2019s projection of 2027 population its share would be about the same (' + pc(proj) + '), so a population-based split would change little for this state.';
+        } else if (proj > sh) {
+            why += 'On PRS\u2019s projection of 2027 population its share would rise to ' + pc(proj) + ', about ' + scaled + ' of 824 seats, so the freeze gives it ' + Math.abs(diff) + (Math.abs(diff) === 1 ? ' seat' : ' seats') + ' fewer than a population-based split would.';
+        } else {
+            why += 'On PRS\u2019s projection of 2027 population its share would fall to ' + pc(proj) + ', about ' + scaled + ' of 824 seats, so the freeze gives it ' + Math.abs(diff) + (Math.abs(diff) === 1 ? ' seat' : ' seats') + ' more than a population-based split would.';
+        }
+        if (today === 1 || bill <= 2 && Math.abs(diff) <= 1 && proj <= 0.2) why += ' Small states and territories keep at least one seat under either rule.';
+        out.innerHTML = '<strong>' + head + '</strong><br><br>' + why;
+        if (typeof gtag === 'function') gtag('event', 'state_lookup', { state: name });
+    }
+
+
+    /* ══ BACK TO PART — only for readers who tapped a Part link from another Part ══ */
+    const SERIES_PARTS = {
+        'uscongress-count.html':   { part: 'Part I',   title: 'The Count' },
+        'uscongress-map.html':     { part: 'Part II',  title: 'The Map' },
+        'india-delimitation.html': { part: 'Part III', title: 'India\'s Delimitation' }
+    };
+    (function() {
+        let from = '', t = '';
+        try {
+            const q = new URLSearchParams(window.location.search);
+            from = q.get('from') || ''; t = (q.get('t') || '').replace(/[^a-z0-9]/g, '');
+        } catch(e) {}
+        if (!Object.prototype.hasOwnProperty.call(SERIES_PARTS, from) || from === CURRENT_FILENAME) return;
+        const p = SERIES_PARTS[from];
+        document.getElementById('backLabel').textContent = 'Back to ' + p.part + ' (' + p.title + ')';
+        document.getElementById('backBar').classList.add('show');
+        document.body.classList.add('has-back');
+        window.__backTo = { from: from, t: t };
+    })();
+    function goBackToPart() {
+        const b = window.__backTo; if (!b) return;
+        let ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).pathname : ''; } catch(e) {}
+        if (ref.endsWith('/' + b.from) && window.history.length > 1) { window.history.back(); return; }
+        window.location.href = b.from + (b.t ? '#' + b.t : '');
+    }
+    /* Part links carry where the reader came from, and which tab */
+    document.querySelectorAll('a.part-link').forEach(a => {
+        a.addEventListener('click', function() {
+            const act = document.querySelector('.tab-content.active');
+            const base = this.getAttribute('href').split('?')[0];
+            this.href = base + '?from=' + encodeURIComponent(CURRENT_FILENAME) + '&t=' + (act ? act.id : 'overview');
+        });
+    });
+
+    /* ══ MATH BOX CLOSE — collapses the box and lands the reader just below it, ready to keep reading ══ */
+    function closeMath(btn) {
+        const d = btn.closest('details');
+        if (!d) return;
+        d.open = false;
+        const hdr = document.querySelector('header');
+        const off = (hdr ? hdr.offsetHeight : 0) + 16;
+        const top = d.getBoundingClientRect().top + window.pageYOffset - off;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'auto' });
+    }
+
+    /* ══ CITE THIS PAGE ══ */
+    function copyCitation() {
+        const text = document.getElementById('citation-text').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const confirm = document.getElementById('cite-confirm');
+            confirm.style.display = 'inline';
+            setTimeout(() => { confirm.style.display = 'none'; }, 2000);
+        }).catch(() => {});
+    }
+
+    /* ══ SHARE ══ */
+    async function handleShare() {
+        const shareData = { title: ARTICLE_NAME, url: ARTICLE_URL };
+        if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+            try { await navigator.share(shareData); return; } catch(e) {}
+        }
+        try {
+            await navigator.clipboard.writeText(ARTICLE_URL);
+            const t = document.getElementById('shareToast');
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2200);
+        } catch(e) {}
+    }
+
+    /* ══ MODALS ══ */
+    function openModal(id)  { document.getElementById(id).style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+
+    /* ══ SUBSCRIBE ══ */
+    async function submitSubscribe() {
+        const email  = document.getElementById('sub-email').value.trim();
+        const name   = document.getElementById('sub-name').value.trim();
+        const status = document.getElementById('sub-status');
+        if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Subscribed. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ FEEDBACK ══ */
+    async function submitFeedback() {
+        const message = document.getElementById('feedback-message').value.trim();
+        const name    = document.getElementById('feedback-name').value.trim();
+        const email   = document.getElementById('feedback-email').value.trim();
+        const status  = document.getElementById('feedback-status');
+        if (!message) { status.textContent = 'Please enter your feedback.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'feedback', article: ARTICLE_NAME, name, email, message }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Feedback received. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ RATING ══ */
+    let selectedStars = 0;
+    function setStars(n) {
+        selectedStars = n;
+        document.querySelectorAll('.star-btn').forEach((s,i) => { s.classList.toggle('active', i < n); });
+        document.getElementById('rate-submit').disabled = false;
+    }
+    async function submitRating() {
+        const comment = document.getElementById('rate-comment').value.trim();
+        const name    = document.getElementById('rate-name').value.trim();
+        const status  = document.getElementById('rate-status');
+        if (!selectedStars) { status.textContent = 'Please select a rating.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'rate', article: ARTICLE_NAME, stars: selectedStars, comment, name }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Rating submitted. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+</script>
+</body>
+</html>
