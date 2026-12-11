@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<!-- uscongress-map.html — The Signal, Edition 28 — built from signal-article-shell-v6.html
+     Deliberate deviations from Starter Kit v6 (approved by the author):
+     (1) "The math" closed accordion boxes (<details class="math-box">)
+     (2) (poll removed in Part II)
+     (3) Find-your-state box; (6) interactive two-map sketch of Salt Lake County
+     (4) A4H disclosure in author note and About the Author (political piece)
+     (5) Continue the Argument omitted (to be added when the series is complete) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Map: Who Draws Your District — The Signal</title>
+
+    <meta name="signal-section" content="america-civic">
+    <meta name="signal-tags" content="elections,redistricting,gerrymandering,us-policy,civic-life">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://anandsinhausa.com/signal/uscongress-map.html">
+    <meta property="og:title" content="The Map: Who Draws Your District">
+    <meta property="og:description" content="Counting sets how many seats a state gets. Then someone draws the districts, and who that is depends on your state. Part II of The Count and the Map.">
+    <meta property="og:image" content="https://anandsinhausa.com/signal/assets/uscongress-map-og.jpg">
+    <meta name="description" content="Counting sets how many seats a state gets. Then someone draws the districts, and who that is depends on your state. Part II of The Count and the Map.">
+    <link rel="canonical" href="https://anandsinhausa.com/signal/uscongress-map.html">
+
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC85E1GR1M"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KC85E1GR1M');</script>
+
+    <style>
+        /* ══ RESET ══ */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{overflow-x:clip;width:100%}
+        body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;
+             color:#222;background:#faf8f4;overflow-x:clip;width:100%;padding-bottom:68px}
+
+        /* ══ HEADER ══ */
+        header{background:#1a1a1a;padding:16px 0 0;position:sticky;top:0;
+               z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center}
+        .signal-masthead a{text-decoration:none}
+        .main-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+                    font-weight:700;letter-spacing:4px;text-transform:uppercase;
+                    color:#ffffff;margin:0;transition:color 0.2s}
+        .signal-masthead a:hover .main-title{color:#D4AF37}
+        .header-article-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);
+                               letter-spacing:0.3px;padding:7px 20px 0;
+                               max-width:1200px;margin:0 auto;
+                               white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+        /* ══ TAB BAR ══ */
+        .tab-container{background:transparent;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+        .tab-container::-webkit-scrollbar{display:none}
+        .overview-active .tab-container{display:none}
+        .overview-active header{padding-bottom:16px}
+        .tabs{display:flex;gap:0;padding:0 14px;flex-wrap:nowrap;
+              max-width:1200px;margin:0 auto;
+              border-bottom:1px solid rgba(255,255,255,0.1)}
+        .tab{padding:10px 20px 9px;color:rgba(255,255,255,0.4);
+             font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+             font-size:10px;font-weight:700;letter-spacing:1px;
+             text-transform:uppercase;white-space:nowrap;cursor:pointer;
+             border-bottom:2px solid transparent;margin-bottom:-1px;
+             transition:color 0.15s,border-color 0.15s;
+             -webkit-tap-highlight-color:transparent}
+        .tab:hover{color:rgba(255,255,255,0.82)}
+        .tab.active{color:#D4AF37;border-bottom-color:#D4AF37}
+
+        /* ══ ARTICLE CONTAINER ══ */
+        .container{max-width:680px;margin:0 auto;padding:40px 20px 60px;background:#ffffff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+
+        /* ══ TYPOGRAPHY ══ */
+        .article-category{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                          color:#999;margin-bottom:20px}
+        .article-parent-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:13px;font-weight:500;color:#999;margin:0 0 6px}
+        h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+           font-weight:700;line-height:1.3;margin:0 0 20px;color:#000}
+        .subtitle{font-size:20px;font-style:italic;color:#555;margin-bottom:30px}
+        .article-meta{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#999;margin-bottom:35px;
+                      padding-bottom:25px;border-bottom:1px solid #e5e5e5;
+                      letter-spacing:0.3px}
+        .article-meta .author{color:#666;font-weight:600}
+        p{font-family:Georgia,serif;font-size:18px;line-height:1.7;
+          color:#222;margin-bottom:14px;text-align:left}
+        hr{border:none;border-top:1px solid #e5e5e5;margin:40px 0}
+
+        /* ══ SECTION RULES ══ */
+        .section-rule{display:flex;align-items:center;margin:40px 0 20px}
+        .section-rule-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:20px;font-weight:700;color:#000;
+                          white-space:nowrap;flex-shrink:0}
+        .section-rule-line{flex:1;height:1px;background:#e5e5e5;margin-left:16px}
+        @media(max-width:600px){.section-rule-tag{white-space:normal;
+            max-width:calc(100vw - 48px);line-height:1.25;overflow-wrap:anywhere}}
+
+        /* ══ CALLOUT BOXES ══ */
+        .callout-box{background:#f8f6f0;border-left:3px solid #D4AF37;
+                     padding:20px 25px;margin:30px 0}
+        .callout-box p{margin:0;font-size:18px;font-weight:700;color:#1a1a1a}
+        .callout-box.note p{font-weight:400;font-size:17px;color:#333}
+
+        /* ══ OVERVIEW — READER CHOICE CARDS ══ */
+        .read-choice-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:700;letter-spacing:1.5px;
+                           text-transform:uppercase;color:#999;
+                           margin:30px 0 14px;text-align:center}
+        .read-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+        .read-choice{padding:18px 14px 20px;border:1px solid #e0ddd8;background:#fff;
+                     cursor:pointer;border-radius:3px;display:flex;flex-direction:column;
+                     transition:border-color 0.15s;-webkit-tap-highlight-color:transparent}
+        .read-choice:hover{border-color:#D4AF37}
+        .read-choice-primary{border-color:#D4AF37;background:#fffdf7}
+        .read-choice-time{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:700;letter-spacing:1px;
+                          text-transform:uppercase;color:#D4AF37;margin-bottom:6px}
+        .read-choice-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:16px;font-weight:700;color:#000;
+                          margin-bottom:6px;line-height:1.2}
+        .read-choice-desc{font-family:Georgia,serif;font-size:12px;color:#888;
+                          line-height:1.45;flex:1}
+        .read-choice-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:20px;color:#D4AF37;margin-top:14px}
+
+        /* ══ OVERVIEW VISUALS (quick-understanding block) ══ */
+        .ov-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;font-weight:800;
+                  letter-spacing:2px;text-transform:uppercase;color:#b8860b;margin:30px 0 12px}
+        .ov-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+        .ov-step{background:#f8f6f0;border-top:3px solid #D4AF37;padding:14px 10px 12px;text-align:center}
+        .ov-num{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;font-weight:800;color:#000;line-height:1.05}
+        .ov-cap{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#555;line-height:1.35;margin-top:6px}
+        .ov-rank{background:#fffdf7}
+        .ov-formula{font-family:Georgia,serif;font-size:15px;line-height:1.65;color:#333;margin:14px 0 6px}
+        .ov-moves{display:block}
+        .ov-explain{font-family:Georgia,serif;font-size:16px;line-height:1.65;color:#222;margin:0 0 14px}
+        .ov-table th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#888;text-align:left;padding:6px 8px;border-bottom:1px solid #e0ddd8}
+        .ov-table th:nth-child(2),.ov-table th:nth-child(3){text-align:right}
+        .ov-sh{color:#444;white-space:nowrap;font-size:11px}
+        .ov-table{min-width:0}
+        .ov-col{background:#fff;border:1px solid #e0ddd8;margin-bottom:14px}
+        .ov-colhead{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:800;
+                    letter-spacing:1.2px;text-transform:uppercase;padding:9px 10px;color:#000}
+        .ov-gain .ov-colhead{background:#eef5ea;border-bottom:2px solid #4a8a3a}
+        .ov-loss .ov-colhead{background:#f8ece8;border-bottom:2px solid #b5402a}
+        .ov-table{border-collapse:collapse;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#222}
+        .ov-table td{padding:7px 6px;border-bottom:1px solid #eee7da}
+        .ov-table tr:last-child td{border-bottom:none}
+        .ov-seat{font-weight:800;text-align:right;white-space:nowrap}
+        .ov-gain .ov-seat{color:#2f6f22}
+        .ov-loss .ov-seat{color:#b5402a}
+        .ov-ppl{text-align:right;color:#666;font-size:12px;white-space:nowrap}
+        .ov-note{font-family:Georgia,serif;font-size:14px;line-height:1.6;color:#666;margin:12px 0 4px}
+        .ov-finder{background:#f8f6f0;border-left:3px solid #D4AF37;padding:16px 18px;margin-bottom:10px}
+        .ov-finder-label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;
+                         letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px}
+        .ov-finder select{width:100%;padding:11px 12px;border:1px solid #ccc;background:#fff;font-family:Georgia,serif;font-size:16px;color:#222}
+        .ov-result{font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#222;margin-top:12px}
+        .ov-result strong{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+        .ov-all td:nth-child(2),.ov-all td:nth-child(3),.ov-all td:nth-child(4){white-space:nowrap}
+        .ov-all td:nth-child(3){text-align:right}.ov-all th:nth-child(3){text-align:right}
+        .ov-all td,.ov-all th{padding:6px 5px;font-size:12px}
+        .ov-all tr.ov-up td:nth-child(2){color:#2f6f22;font-weight:800}
+        .ov-all tr.ov-down td:nth-child(2){color:#b5402a;font-weight:800}
+        .math-table.ov-all{min-width:0;width:100%}
+        .ov-box .math-body{padding:0 8px 14px}
+        .ov-all td,.ov-all th{padding:6px 3px;font-size:11.5px}
+        @media(max-width:420px){.ov-num{font-size:26px}.ov-cap{font-size:11px}.ov-table{font-size:12px}.ov-table td{padding:6px 5px}}
+
+        /* ══ HERO IMAGE (default OFF) ══ */
+        .article-hero-img{width:100%;height:auto;display:block;margin:0 0 32px;border-radius:2px}
+        .article-hero-caption{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;color:#999;text-align:center;
+                               margin:-24px 0 32px;font-style:italic}
+
+        /* ══ INLINE RELATED SIGNAL ══ */
+        .related-signal-inline{border-left:3px solid #D4AF37;padding:10px 16px;
+                                margin:24px 0;background:#faf8f4}
+        .rsi-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:8px;font-weight:800;letter-spacing:2px;
+                   text-transform:uppercase;color:#b8860b;display:block;margin-bottom:4px}
+        .rsi-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:600;color:#1a1a1a;text-decoration:none}
+        .rsi-link:hover{color:#b8860b}
+        .rsi-desc{font-weight:400;color:#666}
+
+        /* ══ WHAT TO REMEMBER ══ */
+        .what-to-remember{background:#f8f6f0;border-left:3px solid #D4AF37;
+                          padding:24px 28px;margin:36px 0}
+        .wtr-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:9px;font-weight:800;letter-spacing:2.5px;
+                   text-transform:uppercase;color:#b8860b;margin-bottom:16px}
+        .wtr-list{list-style:none;padding:0;margin:0}
+        .wtr-list li{font-family:Georgia,serif;font-size:16px;color:#333;
+                     line-height:1.65;padding:8px 0;border-bottom:1px solid #e8e4dc;
+                     padding-left:20px;position:relative}
+        .wtr-list li:last-child{border-bottom:none}
+        .wtr-list li::before{content:"—";color:#D4AF37;position:absolute;left:0;font-weight:700}
+
+        /* ══ NEXT-TAB NAV ══ */
+        .next-tab-nav{margin:40px 0 30px;text-align:center;
+                      border-top:1px solid #e5e5e5;padding-top:36px}
+        .next-tab-teaser{font-style:italic;color:#555;font-size:18px;
+                         line-height:1.7;margin-bottom:24px}
+        .next-tab-prompt{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:15px;margin-bottom:20px;color:#444}
+        .next-tab-btn{display:block;width:100%;max-width:420px;margin:0 auto;
+                      padding:16px 30px;background:#D4AF37;color:#000;
+                      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:16px;font-weight:700;border:none;border-radius:4px;
+                      cursor:pointer;transition:opacity 0.2s}
+        .next-tab-btn:hover{opacity:0.85}
+
+        /* ══ THE MATH — closed accordion (deviation from kit v6) ══ */
+        .math-box{background:#faf8f4;border-left:3px solid #D4AF37;margin:24px 0}
+        .math-box summary{cursor:pointer;list-style:none;padding:14px 20px;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;font-weight:800;letter-spacing:2px;
+                          text-transform:uppercase;color:#b8860b;
+                          display:flex;justify-content:space-between;align-items:center;
+                          -webkit-tap-highlight-color:transparent}
+        .math-box summary::-webkit-details-marker{display:none}
+        .math-box summary::after{content:"+";font-size:18px;font-weight:700;color:#D4AF37}
+        .math-box[open] summary::after{content:"\2212"}
+        .math-sub{font-weight:600;letter-spacing:0.5px;text-transform:none;color:#555;
+                  font-size:12px;margin-left:10px;flex:1}
+        .math-body{padding:0 20px 14px}
+        .math-body p{font-size:15px;line-height:1.65;color:#333;margin-bottom:12px}
+        .math-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;
+                  color:#888;font-style:italic;letter-spacing:0.2px}
+        .math-close{display:block;margin:6px 0 0 auto;padding:8px 16px;background:#fff;border:1px solid #D4AF37;
+                    color:#b8860b;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;
+                    font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+                    -webkit-tap-highlight-color:transparent}
+        .math-close:hover{background:#D4AF37;color:#000}
+        .math-scroll{overflow-x:auto;margin:6px 0 14px}
+        .math-table{border-collapse:collapse;width:100%;min-width:480px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#333}
+        .math-table th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+                       color:#888;padding:6px 8px;border-bottom:1px solid #d9d3c4}
+        .math-table td{padding:7px 8px;border-bottom:1px solid #ece7da}
+        .math-table tr:last-child td{border-bottom:none}
+
+        /* ══ FIND YOUR STATE ══ */
+        .state-box{background:#f8f6f0;border:1px solid #e0ddd8;padding:22px 24px;margin:28px 0}
+        .state-box-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:9px;font-weight:800;letter-spacing:2.5px;
+                         text-transform:uppercase;color:#b8860b;margin-bottom:12px}
+        .state-table{border-collapse:collapse;width:100%;
+                     font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#333}
+        .state-table td{padding:9px 6px;border-bottom:1px solid #e8e4dc;vertical-align:top;line-height:1.5}
+        .state-table tr:last-child td{border-bottom:none}
+        .state-table td:first-child{font-weight:700;color:#000;white-space:nowrap;padding-right:14px}
+
+        /* ══ POLL ══ */
+        .poll-box{background:#f8f6f0;border-left:4px solid #D4AF37;padding:28px 26px;margin:36px 0}
+        .poll-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2.5px;
+                    text-transform:uppercase;color:#b8860b;margin-bottom:10px}
+        .poll-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:20px;font-weight:700;color:#000;margin-bottom:8px}
+        .poll-box p.poll-sub{font-size:15px;color:#666;margin-bottom:18px}
+        .poll-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:8px;
+                  background:#fff;border:1px solid #e0ddd8;border-radius:3px;cursor:pointer;
+                  -webkit-tap-highlight-color:transparent}
+        .poll-opt:hover{border-color:#D4AF37}
+        .poll-opt input{margin-top:5px;accent-color:#D4AF37;flex-shrink:0}
+        .poll-opt-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:15px;font-weight:700;color:#000;display:block;line-height:1.3}
+        .poll-opt-desc{font-family:Georgia,serif;font-size:14px;color:#666;display:block;line-height:1.5;margin-top:2px}
+        .poll-field{margin:14px 0 0}
+        .poll-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+                          color:#666;margin-bottom:6px}
+        .poll-field input,.poll-field textarea{width:100%;padding:10px 12px;border:1px solid #ccc;
+                                               font-family:Georgia,serif;font-size:16px;color:#222;background:#fff}
+        .poll-field textarea{height:70px;resize:vertical}
+        .poll-submit{width:100%;padding:13px;background:#D4AF37;color:#000;border:none;margin-top:16px;
+                     font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:800;
+                     letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s}
+        .poll-submit:hover{opacity:0.85}
+        .poll-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;margin-top:10px;min-height:20px}
+
+        /* ══ ENGAGEMENT BOX ══ */
+        .engagement-box{background:#f8f6f0;border-left:4px solid #D4AF37;
+                        padding:30px;margin:40px 0;text-align:center}
+        .engagement-box h3{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           margin:0 0 8px;color:#000}
+        .engagement-box p{margin-bottom:20px;color:#666}
+        .engagement-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .engagement-btn{display:inline-block;padding:12px 26px;font-weight:bold;
+                        font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                        font-size:14px;border-radius:4px;border:none;cursor:pointer}
+        .engagement-btn.primary{background:#D4AF37;color:#000}
+        .engagement-btn.secondary{background:#2b3e50;color:#fff}
+        .engagement-btn.tertiary{background:#fff;color:#2b3e50;border:1px solid #2b3e50}
+        .engagement-btn:hover{opacity:0.9}
+
+        /* ══ CITE THIS PAGE ══ */
+        .cite-this-page{background:#f8f6f0;border:1px solid #e0ddd8;
+                        padding:20px 24px;margin:32px 0}
+        .cite-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2px;
+                    text-transform:uppercase;color:#999;margin-bottom:10px}
+        .cite-text{font-family:Georgia,serif;font-size:14px;color:#333;
+                   line-height:1.6;margin-bottom:14px}
+        .cite-copy-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:11px;font-weight:700;letter-spacing:0.8px;
+                       text-transform:uppercase;color:#2b3e50;
+                       border:1px solid #2b3e50;background:#fff;
+                       padding:7px 16px;cursor:pointer;transition:all 0.15s}
+        .cite-copy-btn:hover{background:#2b3e50;color:#fff}
+        .cite-confirm{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#2a7a2a;margin-left:10px;font-weight:600}
+        .src-note{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#777;
+                  line-height:1.6;margin-bottom:14px}
+        .src-entry{font-size:15px;line-height:1.65;color:#333;margin-bottom:12px}
+        .src-entry a{color:#2b3e50;word-break:break-all}
+
+        /* ══ AUTHOR NOTE ══ */
+        .author-note{background:#f5ede0;border:2px solid #D4AF37;
+                     padding:34px 30px;margin:32px 0 0}
+        .author-note-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:800;letter-spacing:2.5px;
+                           text-transform:uppercase;color:#b8860b;margin-bottom:18px}
+        .author-note-text{font-family:Georgia,serif;font-size:16px;
+                          line-height:1.75;color:#333;margin-bottom:14px}
+        .author-note-text a{color:#2b3e50}
+        .author-note-quote{font-family:Georgia,serif;font-size:17px;font-style:italic;
+                           line-height:1.6;color:#1a1a1a;margin:6px 0 14px}
+        .author-note-sig{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;color:#666;margin-top:20px;margin-bottom:24px}
+        .author-note-btn{display:inline-block;padding:13px 34px;background:#2b3e50;
+                         color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;font-weight:800;letter-spacing:0.5px;border:none;
+                         border-radius:4px;cursor:pointer;text-transform:uppercase;
+                         transition:opacity 0.2s;text-decoration:none}
+        .author-note-btn:hover{opacity:0.85}
+
+        /* ══ ABOUT AUTHOR ══ */
+        .about-author{border:2px solid #ddd5c4;padding:28px;margin:32px 0}
+        .about-author-rule{display:flex;align-items:center;margin-bottom:18px}
+        .about-author-tag{background:#2b3e50;color:#D4AF37;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:800;letter-spacing:2.5px;
+                          text-transform:uppercase;padding:7px 14px}
+        .about-author-line{flex:1;height:1px;background:#ddd5c4;margin-left:12px}
+        .about-author-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:18px;font-weight:800;color:#000;margin-bottom:5px}
+        .about-author-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                            font-size:11px;font-weight:600;letter-spacing:1.5px;
+                            text-transform:uppercase;color:#D4AF37;margin-bottom:16px}
+        .about-author-bio{font-family:Georgia,serif;font-size:15px;
+                          line-height:1.75;color:#444;margin-bottom:12px}
+        .about-author-bio strong{color:#000}
+        .about-author-bio a{color:#2b3e50}
+        .about-author-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        .about-author-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#2b3e50;text-decoration:none;
+                           border:1px solid #2b3e50;padding:7px 14px;transition:all 0.2s}
+        .about-author-link:hover{background:#2b3e50;color:#D4AF37}
+
+        /* ══ ENGAGEMENT BAR v2 ══ */
+        .eng-bar{position:fixed;bottom:0;left:0;right:0;background:#fdf8ee;
+                 border-top:1px solid #e8dfc4;display:flex;align-items:center;
+                 justify-content:space-between;padding:10px 16px;gap:8px;
+                 z-index:500;box-shadow:0 -1px 6px rgba(0,0,0,0.06)}
+        .eng-bar-left{display:flex;align-items:center;gap:7px;flex:1;
+                      overflow-x:auto;scrollbar-width:none}
+        .eng-bar-left::-webkit-scrollbar{display:none}
+        .eng-chip{display:flex;align-items:center;gap:5px;padding:7px 13px;
+                  border-radius:20px;border:1px solid rgba(212,175,55,0.3);
+                  background:#fff;cursor:pointer;transition:background 0.15s;
+                  white-space:nowrap;flex-shrink:0;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:500;color:#333;text-decoration:none}
+        .eng-chip:hover{background:#faf6ed}
+        .eng-subscribe{display:flex;align-items:center;padding:8px 18px;
+                       border-radius:20px;background:#D4AF37;border:none;
+                       cursor:pointer;transition:background 0.15s;white-space:nowrap;
+                       flex-shrink:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:13px;font-weight:700;color:#1a1a1a}
+        .eng-subscribe:hover{background:#c9a227}
+        @media(max-width:380px){.eng-chip{padding:7px 9px;font-size:11px}
+            .eng-subscribe{padding:8px 12px}}
+
+        /* ══ FOOTER ══ */
+        footer{background:#faf8f4;padding:28px 20px 24px;
+               max-width:680px;margin:0 auto}
+        .footer-copy{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:13px;color:#888;margin-bottom:8px}
+        .footer-copy a{color:#888;text-decoration:none}
+        .footer-tags{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:11px;color:#bbb;letter-spacing:0.3px}
+        .topic-tag{display:inline-block;margin-right:8px;cursor:default}
+
+        /* ══ SHARE TOAST ══ */
+        #shareToast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+                    background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:13px;font-weight:500;z-index:600;opacity:0;
+                    transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+
+        /* ══ MODALS ══ */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);
+                       z-index:999;align-items:center;justify-content:center;padding:20px}
+        .modal-box{background:#fff;max-width:480px;width:100%;padding:36px;position:relative}
+        .modal-close{position:absolute;top:16px;right:16px;background:none;
+                     border:none;font-size:20px;cursor:pointer;color:#999}
+        .modal-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:16px;font-weight:800;letter-spacing:1px;
+                     text-transform:uppercase;color:#000;margin-bottom:20px}
+        .modal-field{margin-bottom:16px}
+        .modal-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#666;margin-bottom:6px}
+        .modal-field input,.modal-field textarea{width:100%;padding:10px 12px;
+                                                  border:1px solid #ccc;
+                                                  font-family:Georgia,serif;
+                                                  font-size:16px;color:#222}
+        .modal-field textarea{height:100px;resize:vertical}
+        .modal-submit{width:100%;padding:13px;background:#D4AF37;color:#000;
+                      border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:14px;font-weight:800;letter-spacing:0.5px;
+                      text-transform:uppercase;cursor:pointer;margin-top:8px;
+                      transition:opacity 0.2s}
+        .modal-submit:hover{opacity:0.85}
+        .modal-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:13px;margin-top:10px;min-height:20px}
+        .star-row{display:flex;gap:8px;margin-bottom:16px}
+        .star-btn{font-size:28px;background:none;border:none;cursor:pointer;
+                  color:#e0d8cc;transition:color 0.15s;line-height:1}
+        .star-btn.active{color:#D4AF37}
+
+        /* ══ RESPONSIVE ══ */
+        @media(max-width:768px){body{font-size:16px}h2{font-size:26px}
+            .main-title{font-size:22px}.tab{font-size:9px;padding:10px 14px}}
+        @media(max-width:400px){.tab{font-size:8px;padding:8px 10px}}
+    
+        /* series box */
+        .series-box{background:#f7f5f0;border-left:4px solid #D4AF37;padding:18px 20px 8px;margin:22px 0}
+        .series-box h4{font-family:Georgia,serif;font-size:19px;margin:0 0 12px;color:#000}
+        .series-box p{font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#333;margin:0 0 12px}
+        .series-box p b{color:#000}
+        .series-box small.soon{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;color:#888;letter-spacing:.5px;text-transform:uppercase;font-style:normal}
+        span.soon{font-size:11px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8a6d00;font-style:normal;white-space:nowrap}
+        a.part-link{color:#8a6d00;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+        /* text tables */
+        .math-table.tx th{text-align:left;vertical-align:bottom}
+        .math-table.tx td{vertical-align:top;font-size:12.5px;line-height:1.45;padding:8px 8px}
+        .math-table.tx td:first-child{font-weight:700;color:#111}
+        /* two-map sketch */
+        .umap{background:#faf8f4;border:1px solid #e0ddd8;border-top:3px solid #D4AF37;margin:20px 0 22px;padding:14px 14px 12px}
+        .umap-head{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#555;margin-bottom:10px}
+        .umap-stage{cursor:pointer;border:1px solid #d9d5c8;background:#f1efe9;-webkit-tap-highlight-color:transparent;outline-offset:2px}
+        .umap-stage svg{display:block;width:100%;height:auto;max-height:420px}
+        .umap-stage .um-small{font:11px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#555}
+        .umap-stage .um-lab{font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif}
+        .umap-stage .um-sub{font:12px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#444}
+        .umap-stage .um-white{fill:#fff}
+        .umap-stage .um-tag{font:800 12px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#111;letter-spacing:.4px;text-transform:uppercase}
+        .umap-stage .um-num{font:800 22px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#fff;stroke:#111;stroke-width:.8px;paint-order:stroke}
+        .umap-cap{font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#222;margin:12px 0 12px;min-height:7.5em}
+        .umap-ctl{display:flex;flex-direction:column;gap:10px}
+        .umap-next{width:100%;min-height:46px;background:#1a1a1a;color:#D4AF37;border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+        .umap-next:hover{opacity:.88}
+        .umap-chips{display:flex;gap:8px;flex-wrap:wrap}
+        .umap-chip{flex:1 1 auto;min-height:38px;padding:6px 10px;background:#fff;border:1px solid #cfc8b4;color:#333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+        .umap-chip[aria-pressed="true"]{background:#D4AF37;border-color:#D4AF37;color:#000}
+        .umap-foot{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;color:#777;line-height:1.45;margin-top:10px}
+
+        /* ══ BACK TO PART BAR — shown only when the reader arrived from another Part ══ */
+        .back-bar{position:fixed;left:0;right:0;bottom:58px;z-index:450;background:#1a1a1a;
+                  display:none;align-items:center;padding:0 16px;box-shadow:0 -1px 6px rgba(0,0,0,0.18)}
+        .back-bar.show{display:flex}
+        .back-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:none;border:none;
+                  color:#D4AF37;cursor:pointer;text-align:left;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;
+                  letter-spacing:0.3px;-webkit-tap-highlight-color:transparent}
+        .back-btn span{color:#fff;font-weight:500}
+        body.has-back{padding-bottom:116px}
+
+        .mast-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .mast-all{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #D4AF37;border-radius:18px;
+                  color:#D4AF37;text-decoration:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+        .mast-all:hover{background:#D4AF37;color:#000}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="signal-masthead mast-row">
+            <h1 class="main-title">THE SIGNAL</h1>
+            <a href="https://anandsinhausa.com/signal/" class="mast-all">&lsaquo; All Issues</a>
+        </div>
+    </div>
+    <div class="header-article-title">The Map: Who Draws Your District</div>
+    <div class="tab-container">
+        <nav class="tabs">
+            <div class="tab active" data-tab="overview">Overview</div>
+            <div class="tab" data-tab="quickread">Quick Read</div>
+            <div class="tab" data-tab="drawn">How It’s Drawn</div>
+            <div class="tab" data-tab="who">Who Draws</div>
+            <div class="tab" data-tab="wrong">What Can Go Wrong</div>
+            <div class="tab" data-tab="checks">The Checks</div>
+            <div class="tab" data-tab="sources">Sources &amp; Evidence</div>
+        </nav>
+    </div>
+</header>
+
+<main class="container"
+      data-section="america-civic"
+      data-tags="elections,redistricting,gerrymandering,us-policy,civic-life">
+
+    <!-- ══ OVERVIEW ══ -->
+    <article id="overview" class="tab-content active">
+        <div class="article-category">America &amp; Civic Life</div>
+        <h2>The Map: Who Draws Your District</h2>
+        <p class="subtitle"><em>How congressional district lines are drawn, who draws them, what can go wrong, and what checks exist</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Edition <span id="edition-number">28</span></span>&nbsp;&middot;&nbsp;
+            <span>25 min read</span>
+        </div>
+
+        <div class="callout-box note">
+            <p><strong>IN 60 SECONDS</strong><br><br>
+            Every ten years, America counts its people and recalculates how many House seats each state gets. <a class="part-link" href="uscongress-count.html">Part I</a> showed how. This part covers the step that follows. Inside each state, someone has to draw the district lines, and the lines decide which voters are grouped together. Redrawing is lawful, routine and necessary.</p>
+            <p>Who that someone is depends on your state. In most states it is the legislature. In eleven, a commission draws or shapes the map, and in six states with a single seat there are no lines to draw. This part explains how a map is drawn and who draws it, then looks at what can go wrong, including gerrymandering, and what checks exist. Part IV follows India&rsquo;s redrawing the same way and explains how gerrymandering works in full.</p>
+            <p>The lines also do not stay put. The word dates to 1812. Between 1970 and 2024 only two states redrew their congressional maps between censuses, by choice and for partisan advantage: Texas in 2003 and Georgia in 2005. In 2025 and 2026 nine states used new maps in the November House elections, and all nine were legal. Neither the Constitution nor federal law bars a mid-decade redraw. Federal courts enforce equal population and, narrowly, race, but since 2019 they do not hear claims that a map is too partisan. What is left is a patchwork: state courts and constitutions, citizen commissions in eight states, voters and legislators.</p>
+            <div class="series-box"><h4>🗳️ The Count and the Map</h4><p><b>Part I:</b> <a class="part-link" href="uscongress-count.html"><i>The Count: How 435 Seats in Congress Are Divided by State</i></a> — In Part I we saw how America counts: 435 seats divided among the states.</p><p><b>Part II:</b> <i>The Map: Who Draws Your District</i> — Here we see how it maps: how district lines are drawn inside each state, who draws them, what can go wrong, and which checks exist. <i>(This article)</i></p><p><b>Part III:</b> <a class="part-link" href="india-delimitation.html"><i>India’s Delimitation: The Math Behind the Biggest Parliament Change in 50 Years</i></a> — Part III counts India’s seats: how Parliament voted to add them and how that differs from America.</p><p><b>Part IV:</b> <i>The Map in India: What Could Go Wrong</i> — Part IV asks what could go wrong with India’s lines. <small class="soon">coming soon</small></p></div>
+        </div>
+
+        <p class="ov-note"><strong>Status as of December 10, 2026.</strong> Nine states used new maps in the November 3 election. Missouri&rsquo;s new map was rejected by voters and the 2022 map was used. Two Louisiana House races (Districts 5 and 6) go to runoffs on December 12. Maryland&rsquo;s and Virginia&rsquo;s efforts for 2028 are on hold after court rulings.</p>
+
+        <hr>
+
+        <div class="ov-label">Three numbers</div>
+        <div class="ov-steps">
+            <div class="ov-step"><div class="ov-num">2</div><div class="ov-cap">states redrew by choice between censuses for partisan advantage from 1970 to 2024</div></div>
+            <div class="ov-step ov-minus"><div class="ov-num">9</div><div class="ov-cap">states voted under new congressional maps in 2026</div></div>
+            <div class="ov-step ov-rank"><div class="ov-num">2019</div><div class="ov-cap">the year the Supreme Court closed federal courts to claims that a map is too partisan</div></div>
+        </div>
+        <p class="ov-note">Sources: Pew Research Center and Ballotpedia (the 2); Associated Press (the 9); Rucho v. Common Cause (2019).</p>
+
+        <div class="ov-label">Who draws the map, in one table</div>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:300px">
+                <thead><tr><th>Who draws</th><th>States</th><th>Which</th></tr></thead>
+                <tbody><tr><td>The legislature (some have a backup or advisory commission)</td><td>33</td><td>All other states with more than one seat, including Texas, Florida, Ohio, North Carolina, Pennsylvania and Utah</td></tr><tr><td>A commission whose members cannot hold office</td><td>8</td><td>Arizona, California, Colorado, Hawaii, Idaho, Michigan, Montana, Washington</td></tr><tr><td>A commission of party appointees</td><td>1</td><td>New Jersey</td></tr><tr><td>A commission plus the legislature</td><td>2</td><td>New York, Virginia</td></tr><tr><td>Nothing to draw: one seat</td><td>6</td><td>Alaska, Delaware, North Dakota, South Dakota, Vermont, Wyoming</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+
+        <p class="ov-note">California&rsquo;s commission map is set aside through 2030 by Proposition 50 (November 2025). Sources differ on how to label a few commissions; this follows Ballotpedia.</p>
+
+        <div class="ov-label">Find your state</div>
+        <div class="ov-finder">
+            <label for="stateLookup" class="ov-finder-label">Choose a state</label>
+            <select id="stateLookup" onchange="lookupState(this.value)"><option value="">Choose your state&hellip;</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select>
+            <div class="ov-result" id="stateResult" role="status" aria-live="polite">Pick a state to see how many seats it has, how many people each district should hold, who draws its map, and whether the map changed for 2026.</div>
+        </div>
+
+        <div class="read-choice-label">How would you like to read this?</div>
+        <div class="read-choices">
+            <div class="read-choice read-choice-primary" onclick="switchToTab('quickread')">
+                <div class="read-choice-time">4 min</div>
+                <div class="read-choice-name">Quick Read</div>
+                <div class="read-choice-desc">Conclusions first. What you need to know.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+            <div class="read-choice" onclick="switchToTab('drawn')">
+                <div class="read-choice-time">25 min</div>
+                <div class="read-choice-name">Full Analysis</div>
+                <div class="read-choice-desc">Four chapters, from how a map is drawn to which checks exist.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ══ QUICK READ ══ -->
+    <article id="quickread" class="tab-content">
+        <p class="article-parent-title">The Map: Who Draws Your District</p>
+        <h2>Who Draws Your Congressional District, and What Checks Them</h2>
+        <p class="subtitle"><em>A formula sets how many seats a state gets. People set where the lines go.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>4 min read &nbsp;&middot;&nbsp; Quick Read</span>
+        </div>
+        <p><em>The answer.</em> After the census sets a state’s number of seats, someone draws that many districts. The only rule every state must meet is that districts hold nearly equal populations. Michigan’s 13 districts, for example, each hold about 775,000 people. Everything else is left to whoever holds the pen, and in 33 states that is the legislature.</p>
+        <p><em>1. How a map is drawn.</em> Population data arrives from the census. The state’s mapmakers draft plans, take public comment, adopt one and defend it in court if challenged. Districts must be nearly equal in population. They should also be connected, reasonably compact and respect counties and communities where possible. Those goals conflict, so many different maps meet the rules.</p>
+        <p><em>2. Who draws it.</em> In 33 states, the legislature does, and the governor can usually veto. In eight states, a commission of citizens does, and in one more a commission of party appointees does. Michigan’s has 13 members picked by lottery from thousands of applicants. Each design tries to keep one party from drawing the map alone, and each has critics.</p>
+        <p><em>3. What can go wrong.</em> A map can favor one party (gerrymandering), split or pack minority voters, protect incumbents of both parties, backfire on its drafters, or have unequal populations. It has happened before and it just happened at scale: nine states used new maps in 2026. Part IV explains how gerrymandering works in full.</p>
+        <p><em>4. What checks exist.</em> Federal courts enforce equal population and a narrowed Voting Rights Act. They do not hear partisan gerrymandering claims. No federal law bars redrawing in the middle of a decade. What remains are state courts, citizen commissions and voter referendums, as Missouri voters showed in November.</p>
+        <p><em>What to remember.</em> Redistricting is legal, thinly regulated and happening again. A map sets the odds, and voters decide the games.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">The Quick Read gives you the result. The full analysis starts with how a map is drawn, then who draws it, what can go wrong, and what checks exist.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: The Full Analysis</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('drawn')">Read: The Full Analysis &rarr;</button>
+        </div>
+    </article>
+
+    <article id="drawn" class="tab-content">
+        <p class="article-parent-title">The Map: Who Draws Your District</p>
+        <h2>Equal Population Is the Rule. Everything Else Is a Choice.</h2>
+        <p class="subtitle"><em>Michigan’s 13 districts each hold about 775,000 people, and that is the only requirement every state must meet.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 1 of 4 &nbsp;&middot;&nbsp; How a Map Is Drawn</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">From a number to a map</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><a class="part-link" href="uscongress-count.html">Part I</a> ended with a number: Michigan has 13 seats in the House for this decade. That tells you how many districts the state must draw. It tells you nothing about where the lines go. The lines decide which neighbors vote together, which current members are safe, and which party is likely to win each seat. Drawing them is called redistricting.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The steps</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><strong>1. Count.</strong> The Census Bureau gives each state its population data the year after the census.</p>
+        <p><strong>2. Draft.</strong> Whoever has the authority in the state, a legislature or a commission, writes proposed maps.</p>
+        <p><strong>3. Public comment.</strong> Most states hold hearings or take comments, though rules vary.</p>
+        <p><strong>4. Adopt.</strong> The map becomes law, in most states as an ordinary bill, in commission states by a commission vote.</p>
+        <p><strong>5. Challenge.</strong> Anyone with standing can sue, and courts can order changes.</p>
+        <p>Michigan’s commission had a constitutional deadline of November 1, 2021, which slipped because census data came late. It adopted its congressional map on December 28, 2021, and the map took effect in March 2022.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The one rule every map must meet</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>In Wesberry v. Sanders (1964), the Supreme Court held that congressional districts within a state must be as nearly equal in population as practicable. The rule exists because unequal districts give some voters more weight than others. In practice, states draw districts that differ by a few people, and sometimes by one.</p>
+        <details class="math-box" data-box="c1-mi">
+            <summary>The math<span class="math-sub">Michigan's target district</span></summary>
+            <div class="math-body">
+                <p>Michigan’s 2020 resident population was 10,077,331 (official data). Divided among 13 districts, that is 775,179.3 people per district (Signal calculation). A district cannot hold a fraction of a person, so districts differ by at most one person.</p>
+                <p>Part I used Michigan’s apportionment population of 10,084,442, which adds overseas federal employees and their families. Districts are drawn on resident population, which is why the two numbers differ.</p>
+                <p class="math-tag">Official data: 2020 Census. Signal calculation.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+        <div class="section-rule">
+            <span class="section-rule-tag">The softer rules, and why they conflict</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Equal population settles one question. A state can draw thousands of maps that meet it, and they can produce very different results. So most states add rules of their own. Districts should be connected. They should be reasonably compact. They should keep counties and cities whole where possible and keep “communities of interest” together. Some states also bar maps drawn to favor a party or a current member.</p>
+        <p>These rules often pull against one another. A compact district can split a city. Keeping a community together can produce an odd shape. A rule that protects county lines can force a district to cross a river. Every real map trades one goal against another. That is why no map is perfectly neutral, and why the mapmaker’s choices matter.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">One more layer: the Voting Rights Act</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Section 2 of the Voting Rights Act has long required, in some places, districts where a minority group can elect its preferred candidate. The Supreme Court narrowed that requirement in April 2026, as Chapter 4 explains.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Equal population is the rule every map must meet. Who writes the map is a separate question, and the answer depends on where you live.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: Who Draws Your District</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('who')">Read: Who Draws Your District &rarr;</button>
+        </div>
+    </article>
+
+    <article id="who" class="tab-content">
+        <p class="article-parent-title">The Map: Who Draws Your District</p>
+        <h2>It Depends on Your State, and Each Design Tries to Be Fair in a Different Way</h2>
+        <p class="subtitle"><em>Legislators draw the lines in 33 states. Commissions do it in nine more, and two states split the job.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 2 of 4 &nbsp;&middot;&nbsp; Who Draws Your District</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">The default: the legislature</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The Constitution leaves the manner of congressional elections to each state’s legislature, subject to Congress. For most of American history that meant the legislature drew the map, and in 33 states it still does (Ballotpedia).</p>
+        <p>Here is how it works in most of them. A legislative committee drafts the first version, usually under the close watch of party leaders, often with staff and outside consultants. The plan then passes like an ordinary bill: a majority vote in each chamber. The governor can usually sign or veto it, and the legislature can override a veto, with the threshold set by each state. In a few states, including North Carolina, the governor has no veto over congressional maps. Several states keep a backup commission that draws the lines if the legislature fails to pass a plan by a deadline. The size of a legislature’s redistricting “team” varies by state. It is a committee of legislators plus staff, not a fixed panel.</p>
+        <p><em>The fairness argument.</em> Supporters say legislators are elected, so voters can punish a map they dislike, and that drawing lines is a political choice best made by people who answer to voters. Critics say legislators draw districts for themselves and their colleagues, so the party in power can use the map to keep power. Either party can be in that position.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Commissions: who is on them and how they are picked</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Eleven states give a commission some or all of the job. The designs differ, but most use the same four ideas to keep either party from controlling the result: split the seats between parties, keep officeholders and lobbyists off, select members by lottery or by a screening panel, and require votes from across the groups to adopt a map.</p>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:720px">
+                <thead><tr><th>State</th><th>Members</th><th>Who they are</th><th>How they are picked</th><th>Votes needed to adopt a map</th></tr></thead>
+                <tbody><tr><td>Arizona</td><td>5</td><td>2 from each major party, plus an independent chair</td><td>A screening body lists 25 nominees. The four legislative leaders each pick one. Those four pick the chair.</td><td>Majority</td></tr><tr><td>California</td><td>14</td><td>5 Democrats, 5 Republicans, 4 from neither</td><td>State auditors screen applicants down to 60. Eight are drawn by lottery, and those eight choose six more.</td><td>9, including 3 Democrats, 3 Republicans and 3 from neither</td></tr><tr><td>Colorado</td><td>12</td><td>4 Democrats, 4 Republicans, 4 unaffiliated</td><td>Part random draw, part picked by a panel of judges</td><td>8, including at least 2 unaffiliated</td></tr><tr><td>Hawaii</td><td>9</td><td>Bipartisan</td><td>Legislative leaders and minority-party legislators pick eight. The eight choose a ninth as chair.</td><td>Majority</td></tr><tr><td>Idaho</td><td>6</td><td>Bipartisan; none may be a state official</td><td>Four legislative leaders and two state party chairs each pick one</td><td>Two-thirds</td></tr><tr><td>Michigan</td><td>13</td><td>4 Democrats, 4 Republicans, 5 neither</td><td>Random draw from applicants (see below)</td><td>7, including 2 Democrats, 2 Republicans and 2 from neither</td></tr><tr><td>Montana</td><td>5</td><td>None may be a public official</td><td>Four legislative leaders each pick one. Those four pick the chair.</td><td>Majority</td></tr><tr><td>Washington</td><td>5 (4 vote)</td><td>Bipartisan; the chair does not vote</td><td>Four legislative leaders each pick one voting member. Those four pick the chair.</td><td>At least 3 of the 4 voting members</td></tr><tr><td>New Jersey</td><td>13</td><td>Politician commission: party appointees</td><td>Legislative leaders and party chairs pick 12. Those 12 pick the 13th, or the state Supreme Court does if they deadlock.</td><td>Majority</td></tr><tr><td>New York</td><td>10</td><td>Hybrid: commission drafts, legislature votes</td><td>Four legislative leaders each pick two. Those eight pick two more.</td><td>The legislature has the final vote; the governor signs</td></tr><tr><td>Virginia</td><td>16</td><td>Hybrid: 8 legislators (4 per party) and 8 citizens</td><td>A panel of retired judges picks the citizens</td><td>6 of 8 citizens and 6 of 8 legislators; the legislature approves but cannot change it</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+        <p class="ov-note">Sources: Ballotpedia, state constitutions, Loyola Law School redistricting guide.</p>
+        <p><em>The fairness argument.</em> Supporters say these rules work in three ways. Neither party can pass a map alone, because adoption requires votes from both sides or from outside the two parties. Officeholders and lobbyists, who have a stake, are kept off. And lottery or screening keeps legislative leaders from simply naming allies. Critics point to three weaknesses. Commissioners are not accountable to voters. Party labels are self-declared and can be gamed. And a commission is only as independent as its rules, which voters or legislators can change. California’s voters, for example, set aside their commission’s map for this decade in 2025.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Michigan: thirteen citizens, chosen by lottery</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Michigan moved from the legislature to a citizen commission when voters approved Proposal 2 in November 2018. The Independent Citizens Redistricting Commission has 13 members: four who affiliate with the Democratic Party, four with the Republican Party, and five with neither. Affiliation is self-declared. No member may be a partisan officeholder, an employee of one, or a lobbyist.</p>
+        <p>Selection runs on chance, with one political step. More than 9,300 Michiganders applied for the first commission. In June 2020, a random, statistically weighted drawing cut the pool to 200: 60 Democrats, 60 Republicans and 80 unaffiliated. The majority and minority leaders of the state House and Senate could each strike up to five names. On August 17, 2020, an independent accounting firm drew the final 13 at random from the remaining pool.</p>
+        <p>To adopt a map, at least seven commissioners must vote yes, including at least two Democrats, two Republicans and two unaffiliated members. The commission held public hearings across the state. In December 2023, a three-judge federal court unanimously ruled that the commission had relied too heavily on race in 13 Detroit-area state legislative districts, and the commission redrew them in 2024. That ruling concerned legislative districts, not the congressional map. The commission is now dormant until the next one is seated after the 2030 census.</p>
+        <p>Supporters say the model removed legislators from the pen, opened the process to public view and produced competitive districts. Critics say a random group of citizens has no accountability to voters, that party labels can be gamed, and that commissioners leaned heavily on paid consultants and lawyers. Proposals to change the commission have been introduced in Lansing, including a joint resolution to abolish it in 2023–24 and a June 2026 resolution barring commissioners from running for office. Neither has passed.</p>
+        <div class="callout-box">
+            <p>The same Michigan map produced a 7–6 Democratic delegation in 2022, a 7–6 Republican delegation in 2024, and a 9–4 Democratic delegation in 2026. The lines set the field. Voters decided the games.</p>
+        </div>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Knowing who draws the lines is half the picture. The other half is what can go wrong when they do.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: What Can Go Wrong</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('wrong')">Read: What Can Go Wrong &rarr;</button>
+        </div>
+    </article>
+
+    <article id="wrong" class="tab-content">
+        <p class="article-parent-title">The Map: Who Draws Your District</p>
+        <h2>Gerrymandering Is the Best-Known Problem. It Is One of Five.</h2>
+        <p class="subtitle"><em>A map can fail voters in several ways. Some have guardrails, and some do not.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 3 of 4 &nbsp;&middot;&nbsp; What Can Go Wrong</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">Gerrymandering in one minute</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Gerrymandering means drawing district lines so that one party wins more seats than its votes alone would earn. The two tools have names. <strong>Packing</strong> stuffs the other side’s voters into a few districts, so they win those by huge margins and their extra votes are wasted. <strong>Cracking</strong> splits them across many districts so they fall just short in each. It needs two things: each district elects one winner, and the mapmakers know where each party’s voters live. Both are true in every state with more than one House seat. Part IV walks through how this works with a small example.</p>
+        <details class="math-box" data-box="c3-origin">
+            <summary>The story<span class="math-sub">Where the word "gerrymander" comes from</span></summary>
+            <div class="math-body">
+                <p>In February 1812, Massachusetts Gov. Elbridge Gerry signed a new map of the state senate districts. Lawmakers from his party had drawn it to keep an advantage in the coming election. One district, in Essex County north of Boston, stretched across several towns in an odd shape. In March 1812, a Boston newspaper printed a cartoon of it with wings and claws added and a new name that joined “Gerry” and “salamander”: the Gerry-mander. The artist was Elkanah Tisdale. Who first said the word is not known. In that spring’s election, Gerry’s party won a larger state senate majority even though its opponents, the Federalists, got more votes statewide.</p>
+                <p>The word has nothing to do with “meander,” which comes from the name of a winding river in what is now Turkey, though gerrymandered districts often do wind and twist. Gerry pronounced his name with a hard G, as in “Gary.” Over the years the word came to be said with a soft J sound, and that is how most people say it today.</p>
+                <p class="math-tag">Sources: Library of Congress; Smithsonian Magazine.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+        <div class="section-rule">
+            <span class="section-rule-tag">A real case: one county, two maps</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Utah shows the idea with real lines. Salt Lake County is the state’s most populous county and, by voting history, its most Democratic-leaning. Utah has four U.S. House districts, so each holds about 818,000 people (3,271,616 residents in the 2020 census ÷ 4, Signal calculation). Tap the sketch below to see the same county under two maps.</p>
+        <div class="umap" id="umap">
+            <div class="umap-head">Salt Lake County, Utah: one county, two maps</div>
+            <div class="umap-stage" id="umapStage" tabindex="0" role="button" aria-label="Tap to show the next step of the map"><svg id="umapSvg" viewBox="0 0 360 300" role="img" aria-label="Simplified sketch of Salt Lake County, Utah" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="ctyClip"><path d="M105,38 L190,26 L262,44 L288,100 L278,168 L252,236 L178,274 L108,246 L80,170 L84,92 Z"/></clipPath>
+<clipPath id="topClip"><path d="M-10,-10 H370 V150 Q300,172 240,150 T120,152 T-10,148 Z"/></clipPath>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#111" stroke-width="2" opacity=".55"/></pattern>
+</defs>
+<rect width="360" height="300" fill="#f1efe9"/>
+<text x="10" y="290" class="um-small">Rest of Utah (not to scale)</text>
+<g id="um-m2-out" style="display:none"><polygon points="180,230 200,330 -40,330 -40,-20 60,-20" fill="#b5651d" fill-opacity=".22"/><polygon points="180,230 60,-20 170,-20" fill="#7a5c99" fill-opacity=".22"/><polygon points="180,230 170,-20 290,-20" fill="#d0a31a" fill-opacity=".22"/><polygon points="180,230 290,-20 400,-20 400,330 200,330" fill="#5e8c61" fill-opacity=".22"/></g>
+<path d="M105,38 L190,26 L262,44 L288,100 L278,168 L252,236 L178,274 L108,246 L80,170 L84,92 Z" fill="#ffffff"/>
+<g id="um-m1" style="display:none"><g clip-path="url(#ctyClip)"><rect width="360" height="300" fill="#e3ddcb"/><path d="M-10,-10 H370 V150 Q300,172 240,150 T120,152 T-10,148 Z" fill="#1f7a8c"/></g>
+<text x="184" y="92" text-anchor="middle" class="um-lab um-white">Map 1</text><text x="184" y="108" text-anchor="middle" class="um-sub um-white">one district</text>
+<text x="184" y="214" text-anchor="middle" class="um-sub">other districts</text></g>
+<g id="um-m2" style="display:none"><g clip-path="url(#ctyClip)"><polygon points="180,230 200,330 -40,330 -40,-20 60,-20" fill="#b5651d" fill-opacity=".85"/><polygon points="180,230 60,-20 170,-20" fill="#7a5c99" fill-opacity=".85"/><polygon points="180,230 170,-20 290,-20" fill="#d0a31a" fill-opacity=".85"/><polygon points="180,230 290,-20 400,-20 400,330 200,330" fill="#5e8c61" fill-opacity=".85"/></g>
+<text x="98" y="112" text-anchor="middle" class="um-num">1</text><text x="146" y="96" text-anchor="middle" class="um-num">2</text><text x="206" y="96" text-anchor="middle" class="um-num">3</text><text x="262" y="112" text-anchor="middle" class="um-num">4</text></g>
+<g id="um-diff" style="display:none"><g clip-path="url(#ctyClip)"><g clip-path="url(#topClip)"><polygon points="180,230 200,330 -40,330 -40,-20 60,-20" fill="#b5651d" fill-opacity="1"/><polygon points="180,230 60,-20 170,-20" fill="#7a5c99" fill-opacity="1"/><polygon points="180,230 170,-20 290,-20" fill="#d0a31a" fill-opacity="1"/><polygon points="180,230 290,-20 400,-20 400,330 200,330" fill="#5e8c61" fill-opacity="1"/><rect width="360" height="300" fill="url(#hatch)"/></g></g></g>
+<g id="um-m1line" style="display:none"><g clip-path="url(#ctyClip)"><path d="M-10,-10 H370 V150 Q300,172 240,150 T120,152 T-10,148 Z" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="7 4"/></g></g>
+<path d="M105,38 L190,26 L262,44 L288,100 L278,168 L252,236 L178,274 L108,246 L80,170 L84,92 Z" fill="none" stroke="#111" stroke-width="2.5"/>
+<text x="350" y="292" text-anchor="end" class="um-small">Salt Lake County</text>
+<text x="10" y="18" class="um-tag" id="um-tag"></text>
+</svg></div>
+            <div class="umap-cap" id="umapCap" role="status" aria-live="polite"></div>
+            <div class="umap-ctl">
+                <button type="button" class="umap-next" id="umapNext">Show Map 1</button>
+                <div class="umap-chips" role="group" aria-label="Jump to a step">
+                    <button type="button" class="umap-chip" data-step="1">Map 1</button>
+                    <button type="button" class="umap-chip" data-step="2">Overlay Map 2</button>
+                    <button type="button" class="umap-chip" data-step="3">Difference</button>
+                </div>
+            </div>
+            <div class="umap-foot">Simplified sketch, not to scale. Colors show districts, not voting data. The shapes are schematic; the court and the Legislature published the official maps.</div>
+        </div>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:520px">
+                <thead><tr><th></th><th>Map 1: the court-adopted map (2025)</th><th>Map 2: the legislature’s map (2021)</th></tr></thead>
+                <tbody><tr><td>Who drew it</td><td>A proposal from the plaintiffs in a lawsuit, chosen by a state judge on November 10, 2025</td><td>The Utah Legislature</td></tr><tr><td>What it does with Salt Lake County</td><td>Builds a Salt Lake City district on the northern part of the county</td><td>Divides the county among all four districts, each of which skews heavily Republican</td></tr><tr><td>Result by voting history</td><td>Kamala Harris would have carried the new 1st District by about 24 points (Inside Elections, via Roll Call)</td><td>All four districts elected Republicans by wide margins</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+        <p>The people did not move. Only the lines did, and what differed was who held the pen: lawmakers drew the 2021 map that split the county four ways, and a judge adopted the one that does not.</p>
+        <p><em>How a judge saw it.</em> In August 2025, Judge Dianna Gibson ruled that the 2021 map was unlawful. Utah voters had passed Proposition 4 in 2018 to ban partisan gerrymandering and create an independent commission, and she held that lawmakers had bypassed it. She also found that splitting Salt Lake County four ways diluted its residents’ voting power. Lawmakers then drew a replacement map, which she rejected in November as an extreme partisan outlier that unduly favored Republicans. She adopted Map 1 instead.</p>
+        <p><em>How Republican leaders saw it.</em> The Speaker and Senate President said the judge had overstepped, because in their reading the state constitution gives the Legislature the power to draw the map. They called the court’s map clearly gerrymandered and appealed.</p>
+        <p>Both sides used the same word for the other’s map. That is why measurement matters, and Part IV explains the tests analysts use. What this case shows is the technique, called <strong>cracking</strong>: a group of voters who could win one district is split across several, where each part is outnumbered.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Has it happened once, or many times? Many times.</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The word dates to 1812, when Massachusetts Gov. Elbridge Gerry signed a state senate map drawn to keep his party in power. Between 1970 and 2024, only two states redrew their congressional maps between censuses by choice and for partisan advantage: Texas in 2003 and Georgia in 2005 (Pew Research Center; Ballotpedia). In 2025, that custom broke. Nine states used new maps in the November 2026 House elections: seven chose to redraw, one was required to by its state constitution, and one acted under a court order (Associated Press).</p>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:480px">
+                <thead><tr><th>State</th><th>Who drew it</th><th>Designed to favor</th></tr></thead>
+                <tbody><tr><td>Texas</td><td>Legislature, signed Aug. 29, 2025</td><td>Republicans, up to 5 seats</td></tr><tr><td>California</td><td>Voters approved a legislature-drawn map (Prop. 50, Nov. 2025, about 64%)</td><td>Democrats, up to 5 seats</td></tr><tr><td>North Carolina</td><td>Legislature, Oct. 2025</td><td>Republicans, 1 seat</td></tr><tr><td>Ohio</td><td>Redistricting commission, 7–0, Oct. 31, 2025; required by state law</td><td>Leans Republican in 12 of 15 districts, up from 10</td></tr><tr><td>Utah</td><td>A state judge imposed a map after striking down the legislature’s</td><td>A Democratic-leaning district around Salt Lake City</td></tr><tr><td>Florida</td><td>Legislature, May 4, 2026</td><td>Republicans, up to 4 seats</td></tr><tr><td>Tennessee</td><td>Legislature, May 2026</td><td>Republicans; split a Democratic district in Memphis</td></tr><tr><td>Louisiana</td><td>Legislature, May 29, 2026</td><td>Republicans; removes one of two majority-Black districts</td></tr><tr><td>Alabama</td><td>Legislature’s map, allowed by courts June 2, 2026</td><td>Republicans</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+        <p class="ov-note">Sources: AP, NCSL, Ballotpedia. “Designed to favor” is the reported intent, not a measured result.</p>
+        <p>Both parties’ supporters describe their own redraws as a response to the other side or to a court ruling, and the other side describes them as abuse. In Texas, a federal court found the map was an illegal racial gerrymander, and the Supreme Court stayed that ruling on December 4, 2025 by a 6–3 vote, so the map was used. Where voters and courts stopped a redraw: Missouri’s new map was used in the August primary, but the state supreme court ordered the 2022 map for November, the U.S. Supreme Court declined to disturb that ruling, and voters rejected the new map on November 3. A Maryland amendment aimed at 2028 was kept off the ballot by a court. Colorado’s supreme court ruled that a redraw there before 2028 would violate the state constitution.</p>
+        <p><em>Did it work?</em> Before the election, the nine new maps were drawn to favor Republicans in about 15 districts and Democrats in about six (third-party analysis). Democrats had a strong year. By one count, Republicans won only two of the 15 targeted districts, while Democrats won all six of theirs (third-party count, Decision Desk HQ via NewsNation). One analysis, by Votebeat, estimates the redraws still gave Republicans four to seven more seats than the old maps would have (third-party analysis, a ballpark figure). The readings do not conflict. A map shifts the odds. It cannot control the national mood.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Five ways a map can fail voters</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Gerrymandering is the most discussed, but it is not the only way a map can go wrong. For each, the table shows what the guardrail is today, what is missing or debated, and what it means for voters if it happens.</p>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:760px">
+                <thead><tr><th>What it is</th><th>Guardrail today</th><th>Missing or debated</th><th>If it happens</th></tr></thead>
+                <tbody><tr><td><strong>Partisan gerrymander.</strong> Lines drawn so one party wins more seats than its votes earn.</td><td>Some state constitutions and state courts, as in Utah; citizen commissions in eight states; voter referendums, as in Missouri</td><td>No federal check since Rucho (2019); no national rule on mid-decade redraws. Proposals include federal standards, state bans on mid-decade redraws and commissions.</td><td>A party can win a majority of seats without a majority of votes. Voters in the disfavored party are less likely to elect anyone they prefer.</td></tr><tr><td><strong>Racial dilution or racial gerrymander.</strong> Lines that split or pack minority voters so they cannot elect their preferred candidates, or lines drawn mainly by race.</td><td>Voting Rights Act Section 2 and the Constitution’s equal protection clause</td><td>Narrowed by Louisiana v. Callais (April 2026). Supporters of the ruling say it bars race-based lines in either direction. Critics say it weakens protection for minority voters.</td><td>A community can lose representation, or a map can be struck down for relying too heavily on race, as in Michigan’s Detroit-area districts in 2023.</td></tr><tr><td><strong>Incumbent-protection map.</strong> Both parties agree to draw safe seats for current members.</td><td>Some states bar drawing maps to favor an incumbent; commissions</td><td>No federal check; courts do not police it</td><td>Fewer close races, and fewer chances for voters to change who represents them.</td></tr><tr><td><strong>Backfire (“dummymander”).</strong> A map stretches one party’s voters too thin and loses seats it meant to win.</td><td>None needed in law. Voters are the check.</td><td>Not a legal problem</td><td>A map built for a normal year can fail in a wave year. North Carolina’s new map is an example analysts cite.</td></tr><tr><td><strong>Unequal population.</strong> Districts that hold different numbers of people.</td><td>Wesberry v. Sanders (1964): districts must be nearly equal. Courts enforce it.</td><td>None; this is the firmest check</td><td>Some votes would count for more than others.</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">What this tells us</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The first and most firmly guarded risk is unequal population. The least guarded is partisan advantage. That gap, not any single redraw, is the main finding of this part, and Chapter 4 sets out where it comes from.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Five things can go wrong with a map. Chapter 4 asks who can stop each one.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: The Checks</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('checks')">Read: The Checks &rarr;</button>
+        </div>
+    </article>
+
+    <article id="checks" class="tab-content">
+        <p class="article-parent-title">The Map: Who Draws Your District</p>
+        <h2>The Courts Check Population and Race. They No Longer Check Partisanship.</h2>
+        <p class="subtitle"><em>Some safeguards exist, some depend on the state you live in, and one is missing at the federal level.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 4 of 4 &nbsp;&middot;&nbsp; The Checks</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">A checklist</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Chapter 3 showed five ways a map can go wrong. This chapter asks who can stop each. The answer depends on the kind of problem and on the state. The table sets out each check, whether it exists, and where.</p>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:560px">
+                <thead><tr><th>Check</th><th>Exists?</th><th>Where it applies</th><th>Limit</th></tr></thead>
+                <tbody><tr><td>Equal population</td><td>Yes</td><td>Every state; federal courts</td><td>Says nothing about who wins</td></tr><tr><td>Race (Voting Rights Act §2)</td><td>Yes, narrowed</td><td>Federal courts; Callais (Apr. 2026)</td><td>Stricter test since Callais</td></tr><tr><td>Partisan gerrymandering in federal court</td><td>No</td><td>None since Rucho (2019)</td><td>Courts call it a political question</td></tr><tr><td>State constitutions and state courts</td><td>Some states</td><td>Utah (2025), Pennsylvania (2018)</td><td>Depends on each state’s text and judges</td></tr><tr><td>Citizen commission</td><td>8 states, plus New Jersey, New York and Virginia in other forms</td><td>See Chapter 2</td><td>Voters can set it aside (California, 2025)</td></tr><tr><td>Voter referendum or initiative</td><td>Some states</td><td>Michigan (2018), Missouri (2026)</td><td>Needs signatures and a state that allows it</td></tr><tr><td>Ban on mid-decade redraws</td><td>Some states</td><td>New York; Colorado (court ruling)</td><td>Most states have none; no federal rule</td></tr><tr><td>Congressional rules</td><td>Possible</td><td>Elections Clause</td><td>Congress has not used it for partisanship</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">Federal courts: population, then race, then nothing</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The first check is equal population, from Wesberry (Chapter 1). It is firm, and also the easiest to meet, because mapmakers can balance populations and still tilt the result.</p>
+        <p>The second is race. Section 2 of the Voting Rights Act of 1965 has been the main federal tool for challenging maps that dilute minority votes, and it is the reason many Southern states have majority-Black districts. In Louisiana v. Callais on April 29, 2026, the Court ruled 6–3 that Louisiana’s second majority-Black district was an unconstitutional racial gerrymander. The majority, in an opinion by Justice Alito, did not strike down Section 2 but set a stricter framework for such claims. Supporters argue the Constitution forbids drawing lines by race in either direction. Critics, including the three dissenting justices, argue it weakens the protection that produced Black representation in the Deep South. Within weeks, several Southern states redrew.</p>
+        <p>The third is partisanship, and here the federal courts have stepped back. In Rucho v. Common Cause (June 27, 2019), the Supreme Court ruled 5–4 that claims of partisan gerrymandering present political questions beyond the reach of federal courts, because there is no workable standard for deciding how much partisanship is too much. The Chief Justice wrote that the ruling did not condone gerrymandering and that states and Congress could act. The dissent argued that courts had workable tools and that the decision left the practice unchecked at the federal level.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">State courts, voters and commissions</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Since Rucho, the remaining checks are at the state level, and they vary. State courts can apply state constitutions, as Utah’s did in 2025, when a judge enforced a voter-passed law against the legislature’s map. Voters can create commissions or anti-gerrymandering rules by ballot initiative where the state allows it, as Michigan did in 2018, and can reject maps by referendum, as Missouri voters did in November.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The checks that are missing</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Two gaps stand out. The first is timing. No federal law bars mid-decade redistricting, and the Supreme Court largely upheld a partisan mid-decade Texas redraw in LULAC v. Perry (2006), striking down only one district under the Voting Rights Act. A state can redraw whenever its government is aligned and its own constitution allows it. New York restricts it, and Colorado’s supreme court ruled in 2026 that a redraw could not happen there before 2028.</p>
+        <p>The second is that even a commission is only as independent as its rules. Applicants select themselves, and people with time to serve are not a random cross-section of the state. Party labels are self-declared. And as California showed in 2025, voters who created a commission can set its map aside when the national fight raises the stakes.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What could close the gaps, and what each choice costs</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>There is no consensus on a fix, but the options are well known, and each has supporters and critics.</p>
+        <p><strong>Citizen commissions.</strong> They remove officeholders from the pen. Critics point to accountability and to voters’ ability to override them, as in California.</p>
+        <p><strong>State constitutional rules.</strong> Criteria like compactness, whole counties and bans on partisan intent, enforced by state courts, as in Utah and Pennsylvania. They depend on each state’s judges and text.</p>
+        <p><strong>Limits on timing.</strong> A rule that maps hold for the decade would end mid-decade redraws. Supporters see stability. Critics say it freezes in an old map’s flaws.</p>
+        <p><strong>Federal law.</strong> Congress could set national standards under the Elections Clause. It has not, and any rule would face the same fight over who writes it.</p>
+        <p><strong>A different system.</strong> Some reformers would replace single-winner districts with multi-winner districts and ranked-choice voting. Critics say that is a deeper change than a redistricting rule and would need new federal law. It is a proposal, not the current system.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What this means</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The law answers some questions firmly and others not at all. Equal population is settled. Race is narrower than it was. Partisan fairness is left to whatever the state provides, which is why a voter in Michigan, Utah or Ohio can have more protection than a voter in Texas or Florida.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Count plus map</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><a class="part-link" href="uscongress-count.html">Part I</a> showed that a state’s seat count comes from a formula applied to the census. This part showed that what happens inside the state is a matter of judgment, and that the people exercising it range from legislators to citizens chosen by lottery. Two things are worth watching from Michigan. The 2030 census will decide whether Michigan keeps 13 seats, which <a class="part-link" href="uscongress-count.html">Part I</a> showed is close. And the next commission will be selected in 2030 under the same rules, unless voters change them first. Applications open to any registered Michigan voter who meets the eligibility rules.</p>
+        <p><a class="part-link" href="india-delimitation.html">Part III</a> turns to India, where the census also sets seats and a Delimitation Commission draws the lines. Part IV asks what could go wrong there, and explains how gerrymandering works in full.</p>
+        <div class="engagement-box">
+            <h3>What Did You Think?</h3>
+            <p>The Signal covers civic and analytical questions with sourced evidence and no partisan direction.</p>
+            <div class="engagement-buttons">
+                <button class="engagement-btn primary" onclick="openModal('subscribeModal')">Subscribe</button>
+                <button class="engagement-btn secondary" onclick="openModal('feedbackModal')">Send Feedback</button>
+                <button class="engagement-btn tertiary" onclick="openModal('rateModal')">Rate This Article</button>
+            </div>
+        </div>
+
+        <div class="author-note">
+            <div class="author-note-label">A Note from the Author</div>
+            <p class="author-note-text">I wrote this part because most people never see who draws the lines that decide their vote, or how few rules govern them. The point is not that any one party is the villain. Either party can hold the pen, and the checks are thin for both.</p>
+            <p class="author-note-text">Readers should know that I also serve as CIO and Chair of Social Media for <a href="https://www.americans4hindus.org/" target="_blank" rel="noopener">Americans4Hindus (A4H)</a>, a national PAC and Super PAC registered in 39 states, serving Indic Americans. The analysis here stands on its own evidence, and it does not represent the position of A4H or any organization on redistricting.</p>
+            <p class="author-note-quote">&ldquo;Be at the table &mdash; or be on the menu.&rdquo;</p>
+            <div class="author-note-sig">&mdash; Anand Sinha &nbsp;&middot;&nbsp; anandsinhausa.com/signal</div>
+            <div>
+                <a href="https://anandsinhausa.com/signal/" class="author-note-btn">Explore Other Articles &rarr;</a>
+            </div>
+        </div>
+
+        <div class="about-author">
+            <div class="about-author-rule">
+                <div class="about-author-tag">About the Author</div>
+                <div class="about-author-line"></div>
+            </div>
+            <div class="about-author-name">Anand Sinha</div>
+            <div class="about-author-title">Writer &middot; Independent Analyst &middot; Founder, The Signal</div>
+            <p class="about-author-bio">Anand Sinha is an independent writer and analyst based in Metro Detroit. He publishes <strong>The Signal</strong>, exploring geopolitics, economics, technology, elections, and civilizational history for readers who want to go beyond the headlines &mdash; examining the evidence, questioning conventional narratives, and connecting ideas across disciplines.</p>
+            <p class="about-author-bio">His work draws on a career spanning technology, business, and leadership, along with a continuing interest in public policy, history, and the forces shaping America, India, and the wider world.</p>
+            <p class="about-author-bio">He also serves as CIO and Chair of Social Media for <a href="https://www.americans4hindus.org/" target="_blank" rel="noopener">Americans4Hindus (A4H)</a>, a national PAC and Super PAC registered in 39 states, serving Indic Americans. The Signal's analysis is independent of A4H.</p>
+            <div class="about-author-links">
+                <a href="https://anandsinhausa.com/signal/" class="about-author-link">The Signal Archive</a>
+                <a href="#" class="about-author-link" onclick="openModal('feedbackModal'); return false;">Write to the Author</a>
+            </div>
+        </div>
+    </article>
+    <!-- ══ SOURCES & EVIDENCE ══ -->
+    <article id="sources" class="tab-content">
+        <p class="article-parent-title">The Map: Who Draws Your District</p>
+        <h2>Sources &amp; Evidence</h2>
+        <p class="subtitle"><em>Primary sources, data, and reporting, in order of evidentiary weight.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Sources &amp; Evidence</span>
+        </div>
+        <p class="src-note">Figures are labeled in the text as official data, third-party analysis, or Signal calculation. Signal calculations are the author's, computed from 2020 Census resident populations and the 2020 apportionment seat counts. "Designed to favor" describes the reported intent of a map, not a measured result.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Courts and law</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Rucho v. Common Cause, 588 U.S. 684 (2019); Louisiana v. Callais, No. 24-109 (2026); Wesberry v. Sanders, 376 U.S. 1 (1964); League of United Latin American Citizens v. Perry, 548 U.S. 399 (2006).</p>
+        <p class="src-entry">State constitutions: Washington Art. II §43; Hawaii Art. IV §2; Michigan Art. IV §6; California Art. XXI.</p>
+        <p class="src-entry">Agee v. Benson (W.D. Mich., Dec. 21, 2023 and Mar. 27, 2024).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Data and reporting on the 2025–26 redraws</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Pew Research Center, “Redistricting between censuses has been rare in the modern era,” Aug. 28, 2025.</p>
+        <p class="src-entry">Associated Press, “9 states have new US House districts for the midterm elections” and state-by-state guide.</p>
+        <p class="src-entry">Ballotpedia, “Redistricting ahead of the 2026 elections,” “State-by-state redistricting procedures,” and state pages; Michigan Proposal 2 (2018); Missouri Congressional Map Referendum (2026); Ohio Redistricting Commission (Oct. 31, 2025).</p>
+        <p class="src-entry">National Conference of State Legislatures, “Changing the Maps: Tracking Mid-Decade Redistricting” and “How Redistricting Maps Become Law.”</p>
+        <p class="src-entry">Congressional Research Service, “Mid-Decade Congressional Redistricting: Key Issues” (IF13082), updated March 4, 2026; “Redistricting Commissions for Congressional Districts” (IN11053); “Election Policy Fundamentals: Single-Member House Districts” (IF12567); Legal Sidebar LSB11431 on Louisiana v. Callais.</p>
+        <p class="src-entry">Missouri Independent, KCUR and St. Louis Public Radio (Missouri Proposition A); Associated Press (Maryland amendment).</p>
+        <p class="src-entry">Votebeat, Nov. 20, 2026; Roll Call, KCRA/Hearst, NewsNation and CBS News (results of redrawn districts).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Who draws the maps</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Loyola Law School, All About Redistricting (Prof. Justin Levitt), “Who draws the lines.”</p>
+        <p class="src-entry">Brennan Center for Justice, “Who Draws the Maps?”</p>
+        <p class="src-entry">Michigan Department of State and the Michigan Independent Citizens Redistricting Commission: random selection pages and Aug. 17, 2020 release; Michigan Advance (HJR W, June 2026); Bridge Michigan (2026 House results).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The Utah case and the word “gerrymander”</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Utah: Associated Press (Nov. 10–11, 2025); KSL; Axios Salt Lake City (Aug. 26, 2025); Salt Lake Tribune; KUER; Roll Call (Nov. 11, 2025); Ballotpedia (Nov. 14, 2025).</p>
+        <p class="src-entry">Library of Congress, “Elbridge Gerry and the Monstrous Gerrymander”; Library of Congress blog (origin of the term and pronunciation); Smithsonian Magazine, “Where did the term gerrymander come from?”</p>
+        <p class="src-entry">U.S. Census Bureau, 2020 Census apportionment results and QuickFacts, Utah.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">See the maps yourself</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry"><a href="https://planscore.org" target="_blank" rel="noopener">PlanScore</a> &middot; <a href="https://davesredistricting.org" target="_blank" rel="noopener">Dave’s Redistricting</a> &middot; <a href="https://ballotpedia.org" target="_blank" rel="noopener">Ballotpedia</a> &middot; <a href="https://www.census.gov" target="_blank" rel="noopener">U.S. Census Bureau</a></p>
+        <div class="cite-box">
+            <p class="cite-label">Cite this article</p>
+            <p class="cite-text" id="cite-text">Sinha, Anand. &ldquo;The Map: Who Draws Your District&rdquo; <em>The Signal</em>, December 2026. https://anandsinhausa.com/signal/uscongress-map.html</p>
+            <button class="cite-copy-btn" onclick="copyCitation()">Copy Citation</button>
+            <span class="cite-confirm" id="cite-confirm" style="display:none">&#10003; Copied</span>
+        </div>
+    </article>
+
+</main>
+
+<footer>
+    <p class="footer-copy">&copy; 2026 The Signal by Anand Sinha &nbsp;&middot;&nbsp;
+        <a href="https://anandsinhausa.com">anandsinhausa.com</a></p>
+    <p class="footer-tags">
+        <span class="topic-tag">Elections</span>
+        <span class="topic-tag">Redistricting</span>
+        <span class="topic-tag">Gerrymandering</span>
+        <span class="topic-tag">US Policy</span>
+        <span class="topic-tag">Civic Life</span>
+    </p>
+</footer>
+
+<div class="back-bar" id="backBar"><button type="button" class="back-btn" onclick="goBackToPart()"><b>&larr;</b> <span id="backLabel">Back</span></button></div>
+
+<!-- ENGAGEMENT BAR v2 — Feedback · Rate · Share · WhatsApp · All Issues | Subscribe -->
+<div class="eng-bar">
+    <div class="eng-bar-left">
+        <button class="eng-chip" onclick="openModal('feedbackModal')">&#10022; Feedback</button>
+        <button class="eng-chip" onclick="openModal('rateModal')">&#9733; Rate</button>
+        <button class="eng-chip" onclick="handleShare()">&#8599; Share</button>
+        <a href="#" class="eng-chip" id="whatsapp-share" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="https://anandsinhausa.com/signal/" class="eng-chip">&#9776; All Issues</a>
+    </div>
+    <button class="eng-subscribe" onclick="openModal('subscribeModal')">Subscribe</button>
+</div>
+
+<div id="shareToast">Link copied to clipboard</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="subscribeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('subscribeModal')">&times;</button>
+        <div class="modal-title">Subscribe to The Signal</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="sub-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email *</label><input type="email" id="sub-email" placeholder="your@email.com"></div>
+        <button class="modal-submit" onclick="submitSubscribe()">Subscribe</button>
+        <div class="modal-status" id="sub-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="feedbackModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('feedbackModal')">&times;</button>
+        <div class="modal-title">Send Feedback</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="feedback-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email (optional)</label><input type="email" id="feedback-email" placeholder="your@email.com"></div>
+        <div class="modal-field"><label>Your feedback *</label><textarea id="feedback-message" placeholder="What did you think?"></textarea></div>
+        <button class="modal-submit" onclick="submitFeedback()">Send Feedback</button>
+        <div class="modal-status" id="feedback-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="rateModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('rateModal')">&times;</button>
+        <div class="modal-title">Rate This Article</div>
+        <div class="star-row">
+            <button class="star-btn" onclick="setStars(1)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(2)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(3)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(4)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(5)">&#9733;</button>
+        </div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="rate-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Comment (optional)</label><textarea id="rate-comment" placeholder="Any thoughts?"></textarea></div>
+        <button class="modal-submit" id="rate-submit" onclick="submitRating()" disabled>Submit Rating</button>
+        <div class="modal-status" id="rate-status"></div>
+    </div>
+</div>
+
+<script>
+    /* ══ CONSTANTS — hardcoded string literals, never runtime-derived ══ */
+    const ENGAGEMENT_API_URL = 'https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+    const EDITIONS_API_URL   = ENGAGEMENT_API_URL;
+    /* V6 RULE: CURRENT_FILENAME must always be a hardcoded string literal. */
+    const CURRENT_FILENAME   = 'uscongress-map.html';
+    const ARTICLE_NAME       = "The Map: Who Draws Your District — Edition 28";
+    const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
+    const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
+
+    document.getElementById('whatsapp-share').href =
+        'https://wa.me/?text=' + encodeURIComponent(ARTICLE_NAME + ' ' + ARTICLE_URL);
+
+    /* ══ TAB SWITCHING ══ */
+    function switchToTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const tab     = document.querySelector('[data-tab="' + tabId + '"]');
+        const content = document.getElementById(tabId);
+        if (tab)     tab.classList.add('active');
+        if (content) content.classList.add('active');
+        if (tabId === 'overview') {
+            document.body.classList.add('overview-active');
+        } else {
+            document.body.classList.remove('overview-active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() { switchToTab(this.getAttribute('data-tab')); });
+    });
+
+    document.body.classList.add('overview-active');
+
+    /* ══ HASH ROUTING ══ */
+    (function() {
+        const valid = ['overview','quickread','drawn','who','wrong','checks','sources'];
+        const hash  = window.location.hash.replace('#','');
+        if (valid.includes(hash)) switchToTab(hash);
+    })();
+
+    /* ══ EDITION NUMBER SYNC ══ */
+    async function syncEditionNumber() {
+        const edEl = document.getElementById('edition-number');
+        if (!edEl) return;
+        try {
+            const res  = await fetch(EDITIONS_API_URL + '?action=editions');
+            if (!res.ok) return;
+            const data = await res.json();
+            const eds  = data.editions || data;
+            const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
+            if (cur) edEl.textContent = cur.Edition;
+        } catch(e) {}
+    }
+    document.addEventListener('DOMContentLoaded', syncEditionNumber);
+
+    /* ══ MATH BOX OPEN EVENT (GA4) ══ */
+    document.querySelectorAll('details.math-box').forEach(d => {
+        d.addEventListener('toggle', () => {
+            if (d.open && typeof gtag === 'function') {
+                gtag('event', 'math_open', { box: d.getAttribute('data-box') || 'unknown' });
+            }
+        });
+    });
+
+    /* ══ FIND YOUR STATE (Census Bureau resident counts and seats) ══ */
+    const STATE_DATA = {"Alabama":[7,5024279,"The state legislature, with the governor\u2019s signature or veto.","New map for 2026, allowed by the courts on June 2, 2026. Designed to favor Republicans."],"Alaska":[1,733391,"Nothing to draw: the state has one seat, so the whole state is the district.","No new map for 2026."],"Arizona":[9,7151502,"A 5-member independent commission: two members from each major party plus an independent chair.","No new map for 2026."],"Arkansas":[4,3011524,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"California":[52,39538223,"A 14-member citizen commission (5 Democrats, 5 Republicans, 4 from neither). Voters set its map aside through 2030 when they passed Proposition 50 in November 2025.","New map for 2026 (Proposition 50, November 2025). Designed to favor Democrats, up to 5 seats."],"Colorado":[8,5773714,"A 12-member commission: 4 Democrats, 4 Republicans and 4 unaffiliated members.","No new map. The state supreme court ruled that a redraw before 2028 would violate the state constitution."],"Connecticut":[5,3605944,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Delaware":[1,989948,"Nothing to draw: the state has one seat, so the whole state is the district.","No new map for 2026."],"Florida":[28,21538187,"The state legislature, with the governor\u2019s signature or veto.","New map for 2026, passed in May 2026. Designed to favor Republicans, up to 4 seats."],"Georgia":[14,10711908,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Hawaii":[2,1455271,"A 9-member commission, picked by legislative leaders and minority-party legislators.","No new map for 2026."],"Idaho":[2,1839106,"A 6-member commission: four legislative leaders and two party chairs each pick one member.","No new map for 2026."],"Illinois":[17,12812508,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Indiana":[9,6785528,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Iowa":[4,3190369,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Kansas":[4,2937880,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Kentucky":[6,4505836,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Louisiana":[6,4657757,"The state legislature, with the governor\u2019s signature or veto.","New map for 2026, passed May 29, 2026. Designed to favor Republicans; it removes one of two majority-Black districts."],"Maine":[2,1362359,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Maryland":[8,6177224,"The state legislature, with the governor\u2019s signature or veto.","No new map. A court kept a 2028-focused amendment off the ballot."],"Massachusetts":[9,7029917,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Michigan":[13,10077331,"A 13-member citizen commission chosen by lottery from applicants: 4 Democrats, 4 Republicans, 5 neither.","No new map. The same map produced a 9\u20134 Democratic delegation in 2026."],"Minnesota":[8,5706494,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Mississippi":[4,2961279,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Missouri":[8,6154913,"The state legislature, with the governor\u2019s signature or veto.","Passed a new map, but the 2022 map was used in November, and voters rejected the new map on November 3, 2026."],"Montana":[2,1084225,"A 5-member commission; no member may be a public official.","No new map for 2026."],"Nebraska":[3,1961504,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Nevada":[4,3104614,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"New Hampshire":[2,1377529,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"New Jersey":[12,9288994,"A 13-member commission of party appointees.","No new map for 2026."],"New Mexico":[3,2117522,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"New York":[26,20201249,"A 10-member commission drafts the map. The legislature has the final vote.","No new map for 2026."],"North Carolina":[14,10439388,"The legislature. North Carolina\u2019s governor has no veto over congressional maps.","New map for 2026, passed in October 2025. Designed to favor Republicans, 1 seat."],"North Dakota":[1,779094,"Nothing to draw: the state has one seat, so the whole state is the district.","No new map for 2026."],"Ohio":[15,11799448,"The legislature first, with a commission as backup. In October 2025 the commission adopted the map, 7\u20130.","New map for 2026, adopted by the commission 7\u20130 on October 31, 2025."],"Oklahoma":[5,3959353,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Oregon":[6,4237256,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Pennsylvania":[17,13002700,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Rhode Island":[2,1097379,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"South Carolina":[7,5118425,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"South Dakota":[1,886667,"Nothing to draw: the state has one seat, so the whole state is the district.","No new map for 2026."],"Tennessee":[9,6910840,"The state legislature, with the governor\u2019s signature or veto.","New map for 2026, passed in May 2026. Designed to favor Republicans; it splits a Democratic district in Memphis."],"Texas":[38,29145505,"The state legislature, with the governor\u2019s signature or veto.","New map for 2026, passed by the legislature in August 2025. Designed to favor Republicans, up to 5 seats."],"Utah":[4,3271616,"The legislature, with an advisory commission created by voters in 2018 (Proposition 4).","New map for 2026, imposed by a state judge in November 2025 after she struck down the legislature\u2019s map. It creates a Democratic-leaning district around Salt Lake City."],"Vermont":[1,643077,"Nothing to draw: the state has one seat, so the whole state is the district.","No new map for 2026."],"Virginia":[11,8631393,"A 16-member commission, 8 legislators and 8 citizens. The legislature approves the map but cannot change it.","No new map for 2026. An effort aimed at 2028 is on hold after a court ruling."],"Washington":[10,7705281,"A 5-member commission; four vote and the chair does not.","No new map for 2026."],"West Virginia":[2,1793716,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Wisconsin":[8,5893718,"The state legislature, with the governor\u2019s signature or veto.","No new map for 2026."],"Wyoming":[1,576851,"Nothing to draw: the state has one seat, so the whole state is the district.","No new map for 2026."]};  // [seats after the 2020 census, 2020 resident population, who draws, what changed for 2026]
+    function lookupState(name) {
+        const out = document.getElementById('stateResult');
+        const v = STATE_DATA[name];
+        if (!v) { out.textContent = 'Pick a state to see how many seats it has, how many people each district should hold, who draws its map, and whether the map changed for 2026.'; return; }
+        const seats = v[0], pop = v[1];
+        const fmt = n => Math.round(n).toLocaleString('en-US');
+        let head = name + ': ' + seats + (seats === 1 ? ' House seat' : ' House seats') + ' after the 2020 census.';
+        let size = seats === 1
+            ? 'With one seat, the whole state is the district, about ' + fmt(pop) + ' people.'
+            : 'Each district should hold about ' + fmt(pop / seats) + ' people (' + fmt(pop) + ' residents \u00f7 ' + seats + ', a Signal calculation from the 2020 Census).';
+        out.innerHTML = '<strong>' + head + '</strong><br><br>' + size + '<br><br><strong>Who draws the map:</strong> ' + v[2] + '<br><br><strong>2025\u201326:</strong> ' + v[3];
+        if (typeof gtag === 'function') gtag('event', 'state_lookup', { state: name });
+    }
+
+
+    /* ══ SALT LAKE COUNTY TWO-MAP SKETCH: tap 1 shows Map 1, tap 2 overlays Map 2, tap 3 shows the difference ══ */
+    (function() {
+        const stage = document.getElementById('umapStage'); if (!stage) return;
+        const next = document.getElementById('umapNext'), cap = document.getElementById('umapCap');
+        const chips = Array.prototype.slice.call(document.querySelectorAll('.umap-chip'));
+        const g = id => document.getElementById(id);
+        const CAP = [
+            'Salt Lake County is Utah\u2019s most populous county. Utah has four U.S. House districts, so each must hold about 818,000 people. In this sketch the people stay where they are in every step.',
+            'Map 1, adopted by a state judge on November 10, 2025, builds one district on the northern part of the county. Inside Elections estimated that Kamala Harris would have carried it by about 24 points.',
+            'Map 2, the Legislature\u2019s 2021 map, laid over Map 1: the county is divided among all four districts, each of which skews heavily Republican. All four elected Republicans by wide margins.',
+            'The difference. The hatched area is Map 1\u2019s district. Under Map 2 its voters are split across four districts and are outnumbered in each. The people did not move. Only the lines did. This technique is called cracking.'
+        ];
+        const LAB = ['Show Map 1', 'Overlay Map 2', 'Show the difference', 'Start over'];
+        let step = 0;
+        function render() {
+            g('um-m1').style.display = step === 1 ? '' : 'none';
+            g('um-m2-out').style.display = step >= 2 ? '' : 'none';
+            g('um-m2').style.display = step === 2 ? '' : 'none';
+            g('um-m1line').style.display = step === 2 ? '' : 'none';
+            g('um-diff').style.display = step === 3 ? '' : 'none';
+            g('um-m2-out').style.opacity = step === 3 ? '.35' : '1';
+            cap.textContent = CAP[step];
+            g('um-tag').textContent = ['County outline', 'Map 1: court-adopted map', 'Map 2 over Map 1 (dashed)', 'The difference'][step];
+            next.textContent = LAB[step];
+            chips.forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.step) === step)));
+            g('umapSvg').setAttribute('aria-label', ['Outline of Salt Lake County', 'Map 1: one district on the northern part of the county', 'Map 2 laid over Map 1: the county divided among four districts', 'The difference: Map 1\u2019s district is split four ways under Map 2'][step]);
+        }
+        function advance() { step = (step + 1) % 4; render(); if (typeof gtag === 'function') gtag('event', 'umap_step', { step: step }); }
+        next.addEventListener('click', advance);
+        stage.addEventListener('click', advance);
+        stage.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); } });
+        chips.forEach(c => c.addEventListener('click', function() { step = Number(c.dataset.step); render(); }));
+        render();
+    })();
+
+
+    /* ══ BACK TO PART — only for readers who tapped a Part link from another Part ══ */
+    const SERIES_PARTS = {
+        'uscongress-count.html':   { part: 'Part I',   title: 'The Count' },
+        'uscongress-map.html':     { part: 'Part II',  title: 'The Map' },
+        'india-delimitation.html': { part: 'Part III', title: 'India\'s Delimitation' }
+    };
+    (function() {
+        let from = '', t = '';
+        try {
+            const q = new URLSearchParams(window.location.search);
+            from = q.get('from') || ''; t = (q.get('t') || '').replace(/[^a-z0-9]/g, '');
+        } catch(e) {}
+        if (!Object.prototype.hasOwnProperty.call(SERIES_PARTS, from) || from === CURRENT_FILENAME) return;
+        const p = SERIES_PARTS[from];
+        document.getElementById('backLabel').textContent = 'Back to ' + p.part + ' (' + p.title + ')';
+        document.getElementById('backBar').classList.add('show');
+        document.body.classList.add('has-back');
+        window.__backTo = { from: from, t: t };
+    })();
+    function goBackToPart() {
+        const b = window.__backTo; if (!b) return;
+        let ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).pathname : ''; } catch(e) {}
+        if (ref.endsWith('/' + b.from) && window.history.length > 1) { window.history.back(); return; }
+        window.location.href = b.from + (b.t ? '#' + b.t : '');
+    }
+    /* Part links carry where the reader came from, and which tab */
+    document.querySelectorAll('a.part-link').forEach(a => {
+        a.addEventListener('click', function() {
+            const act = document.querySelector('.tab-content.active');
+            const base = this.getAttribute('href').split('?')[0];
+            this.href = base + '?from=' + encodeURIComponent(CURRENT_FILENAME) + '&t=' + (act ? act.id : 'overview');
+        });
+    });
+
+    /* ══ MATH BOX CLOSE — collapses the box and lands the reader just below it, ready to keep reading ══ */
+    function closeMath(btn) {
+        const d = btn.closest('details');
+        if (!d) return;
+        d.open = false;
+        const hdr = document.querySelector('header');
+        const off = (hdr ? hdr.offsetHeight : 0) + 16;
+        const top = d.getBoundingClientRect().top + window.pageYOffset - off;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'auto' });
+    }
+
+    /* ══ CITE THIS PAGE ══ */
+    function copyCitation() {
+        const text = document.getElementById('citation-text').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const confirm = document.getElementById('cite-confirm');
+            confirm.style.display = 'inline';
+            setTimeout(() => { confirm.style.display = 'none'; }, 2000);
+        }).catch(() => {});
+    }
+
+    /* ══ SHARE ══ */
+    async function handleShare() {
+        const shareData = { title: ARTICLE_NAME, url: ARTICLE_URL };
+        if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+            try { await navigator.share(shareData); return; } catch(e) {}
+        }
+        try {
+            await navigator.clipboard.writeText(ARTICLE_URL);
+            const t = document.getElementById('shareToast');
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2200);
+        } catch(e) {}
+    }
+
+    /* ══ MODALS ══ */
+    function openModal(id)  { document.getElementById(id).style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+
+    /* ══ SUBSCRIBE ══ */
+    async function submitSubscribe() {
+        const email  = document.getElementById('sub-email').value.trim();
+        const name   = document.getElementById('sub-name').value.trim();
+        const status = document.getElementById('sub-status');
+        if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Subscribed. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ FEEDBACK ══ */
+    async function submitFeedback() {
+        const message = document.getElementById('feedback-message').value.trim();
+        const name    = document.getElementById('feedback-name').value.trim();
+        const email   = document.getElementById('feedback-email').value.trim();
+        const status  = document.getElementById('feedback-status');
+        if (!message) { status.textContent = 'Please enter your feedback.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'feedback', article: ARTICLE_NAME, name, email, message }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Feedback received. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ RATING ══ */
+    let selectedStars = 0;
+    function setStars(n) {
+        selectedStars = n;
+        document.querySelectorAll('.star-btn').forEach((s,i) => { s.classList.toggle('active', i < n); });
+        document.getElementById('rate-submit').disabled = false;
+    }
+    async function submitRating() {
+        const comment = document.getElementById('rate-comment').value.trim();
+        const name    = document.getElementById('rate-name').value.trim();
+        const status  = document.getElementById('rate-status');
+        if (!selectedStars) { status.textContent = 'Please select a rating.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'rate', article: ARTICLE_NAME, stars: selectedStars, comment, name }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Rating submitted. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+</script>
+</body>
+</html>
