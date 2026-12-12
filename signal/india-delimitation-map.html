@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<!-- india-delimitation-map.html — The Signal — built from signal-article-shell-v6.html
+     Deliberate deviations from Starter Kit v6 (approved by the author):
+     (1) "The math" closed accordion boxes (<details class="math-box">)
+     (2) (poll removed in Part II)
+     (3) Find-your-state box; (6) interactive two-map sketch of Salt Lake County
+     (4) A4H disclosure in author note and About the Author (political piece)
+     (5) Continue the Argument omitted (to be added when the series is complete) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delimitation: Who Draws India’s Lines, and How Gerrymandering Works — The Signal</title>
+
+    <meta name="signal-section" content="america-civic">
+    <meta name="signal-tags" content="india,delimitation,gerrymandering,elections,civic-life">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://anandsinhausa.com/signal/india-delimitation-map.html">
+    <meta property="og:title" content="Delimitation: Who Draws India’s Lines, and How Gerrymandering Works">
+    <meta property="og:description" content="Part III counted India’s seats. Part IV explains delimitation, the redrawing of constituency lines: how it happens, what gerrymandering is, and what checks exist. Part IV of The Count and the Map.">
+    <meta property="og:image" content="https://anandsinhausa.com/signal/assets/india-delimitation-map-og.jpg">
+    <meta name="description" content="Part III counted India’s seats. Part IV explains delimitation, the redrawing of constituency lines: how it happens, what gerrymandering is, and what checks exist. Part IV of The Count and the Map.">
+    <link rel="canonical" href="https://anandsinhausa.com/signal/india-delimitation-map.html">
+
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC85E1GR1M"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KC85E1GR1M');</script>
+
+    <style>
+        /* ══ RESET ══ */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{overflow-x:clip;width:100%}
+        body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;
+             color:#222;background:#faf8f4;overflow-x:clip;width:100%;padding-bottom:68px}
+
+        /* ══ HEADER ══ */
+        header{background:#1a1a1a;padding:16px 0 0;position:sticky;top:0;
+               z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center}
+        .signal-masthead a{text-decoration:none}
+        .main-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+                    font-weight:700;letter-spacing:4px;text-transform:uppercase;
+                    color:#ffffff;margin:0;transition:color 0.2s}
+        .signal-masthead a:hover .main-title{color:#D4AF37}
+        .header-article-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);
+                               letter-spacing:0.3px;padding:7px 20px 0;
+                               max-width:1200px;margin:0 auto;
+                               white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+        /* ══ TAB BAR ══ */
+        .tab-container{background:transparent;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+        .tab-container::-webkit-scrollbar{display:none}
+        .overview-active .tab-container{display:none}
+        .overview-active header{padding-bottom:16px}
+        .tabs{display:flex;gap:0;padding:0 14px;flex-wrap:nowrap;
+              max-width:1200px;margin:0 auto;
+              border-bottom:1px solid rgba(255,255,255,0.1)}
+        .tab{padding:10px 20px 9px;color:rgba(255,255,255,0.4);
+             font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+             font-size:10px;font-weight:700;letter-spacing:1px;
+             text-transform:uppercase;white-space:nowrap;cursor:pointer;
+             border-bottom:2px solid transparent;margin-bottom:-1px;
+             transition:color 0.15s,border-color 0.15s;
+             -webkit-tap-highlight-color:transparent}
+        .tab:hover{color:rgba(255,255,255,0.82)}
+        .tab.active{color:#D4AF37;border-bottom-color:#D4AF37}
+
+        /* ══ ARTICLE CONTAINER ══ */
+        .container{max-width:680px;margin:0 auto;padding:40px 20px 60px;background:#ffffff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+
+        /* ══ TYPOGRAPHY ══ */
+        .article-category{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                          color:#999;margin-bottom:20px}
+        .article-parent-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:13px;font-weight:500;color:#999;margin:0 0 6px}
+        h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+           font-weight:700;line-height:1.3;margin:0 0 20px;color:#000}
+        .subtitle{font-size:20px;font-style:italic;color:#555;margin-bottom:30px}
+        .article-meta{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#999;margin-bottom:35px;
+                      padding-bottom:25px;border-bottom:1px solid #e5e5e5;
+                      letter-spacing:0.3px}
+        .article-meta .author{color:#666;font-weight:600}
+        p{font-family:Georgia,serif;font-size:18px;line-height:1.7;
+          color:#222;margin-bottom:14px;text-align:left}
+        hr{border:none;border-top:1px solid #e5e5e5;margin:40px 0}
+
+        /* ══ SECTION RULES ══ */
+        .section-rule{display:flex;align-items:center;margin:40px 0 20px}
+        .section-rule-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:20px;font-weight:700;color:#000;
+                          white-space:nowrap;flex-shrink:0}
+        .section-rule-line{flex:1;height:1px;background:#e5e5e5;margin-left:16px}
+        @media(max-width:600px){.section-rule-tag{white-space:normal;
+            max-width:calc(100vw - 48px);line-height:1.25;overflow-wrap:anywhere}}
+
+        /* ══ CALLOUT BOXES ══ */
+        .callout-box{background:#f8f6f0;border-left:3px solid #D4AF37;
+                     padding:20px 25px;margin:30px 0}
+        .callout-box p{margin:0;font-size:18px;font-weight:700;color:#1a1a1a}
+        .callout-box.note p{font-weight:400;font-size:17px;color:#333}
+
+        /* ══ OVERVIEW — READER CHOICE CARDS ══ */
+        .read-choice-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:700;letter-spacing:1.5px;
+                           text-transform:uppercase;color:#999;
+                           margin:30px 0 14px;text-align:center}
+        .read-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+        .read-choice{padding:18px 14px 20px;border:1px solid #e0ddd8;background:#fff;
+                     cursor:pointer;border-radius:3px;display:flex;flex-direction:column;
+                     transition:border-color 0.15s;-webkit-tap-highlight-color:transparent}
+        .read-choice:hover{border-color:#D4AF37}
+        .read-choice-primary{border-color:#D4AF37;background:#fffdf7}
+        .read-choice-time{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:700;letter-spacing:1px;
+                          text-transform:uppercase;color:#D4AF37;margin-bottom:6px}
+        .read-choice-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:16px;font-weight:700;color:#000;
+                          margin-bottom:6px;line-height:1.2}
+        .read-choice-desc{font-family:Georgia,serif;font-size:12px;color:#888;
+                          line-height:1.45;flex:1}
+        .read-choice-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:20px;color:#D4AF37;margin-top:14px}
+
+        /* ══ OVERVIEW VISUALS (quick-understanding block) ══ */
+        .ov-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;font-weight:800;
+                  letter-spacing:2px;text-transform:uppercase;color:#b8860b;margin:30px 0 12px}
+        .ov-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+        .ov-step{background:#f8f6f0;border-top:3px solid #D4AF37;padding:14px 10px 12px;text-align:center}
+        .ov-num{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;font-weight:800;color:#000;line-height:1.05}
+        .ov-cap{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#555;line-height:1.35;margin-top:6px}
+        .ov-rank{background:#fffdf7}
+        .ov-formula{font-family:Georgia,serif;font-size:15px;line-height:1.65;color:#333;margin:14px 0 6px}
+        .ov-moves{display:block}
+        .ov-explain{font-family:Georgia,serif;font-size:16px;line-height:1.65;color:#222;margin:0 0 14px}
+        .ov-table th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#888;text-align:left;padding:6px 8px;border-bottom:1px solid #e0ddd8}
+        .ov-table th:nth-child(2),.ov-table th:nth-child(3){text-align:right}
+        .ov-sh{color:#444;white-space:nowrap;font-size:11px}
+        .ov-table{min-width:0}
+        .ov-col{background:#fff;border:1px solid #e0ddd8;margin-bottom:14px}
+        .ov-colhead{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:800;
+                    letter-spacing:1.2px;text-transform:uppercase;padding:9px 10px;color:#000}
+        .ov-gain .ov-colhead{background:#eef5ea;border-bottom:2px solid #4a8a3a}
+        .ov-loss .ov-colhead{background:#f8ece8;border-bottom:2px solid #b5402a}
+        .ov-table{border-collapse:collapse;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#222}
+        .ov-table td{padding:7px 6px;border-bottom:1px solid #eee7da}
+        .ov-table tr:last-child td{border-bottom:none}
+        .ov-seat{font-weight:800;text-align:right;white-space:nowrap}
+        .ov-gain .ov-seat{color:#2f6f22}
+        .ov-loss .ov-seat{color:#b5402a}
+        .ov-ppl{text-align:right;color:#666;font-size:12px;white-space:nowrap}
+        .ov-note{font-family:Georgia,serif;font-size:14px;line-height:1.6;color:#666;margin:12px 0 4px}
+        .ov-finder{background:#f8f6f0;border-left:3px solid #D4AF37;padding:16px 18px;margin-bottom:10px}
+        .ov-finder-label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;
+                         letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:6px}
+        .ov-finder select{width:100%;padding:11px 12px;border:1px solid #ccc;background:#fff;font-family:Georgia,serif;font-size:16px;color:#222}
+        .ov-result{font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#222;margin-top:12px}
+        .ov-result strong{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+        .ov-all td:nth-child(2),.ov-all td:nth-child(3),.ov-all td:nth-child(4){white-space:nowrap}
+        .ov-all td:nth-child(3){text-align:right}.ov-all th:nth-child(3){text-align:right}
+        .ov-all td,.ov-all th{padding:6px 5px;font-size:12px}
+        .ov-all tr.ov-up td:nth-child(2){color:#2f6f22;font-weight:800}
+        .ov-all tr.ov-down td:nth-child(2){color:#b5402a;font-weight:800}
+        .math-table.ov-all{min-width:0;width:100%}
+        .ov-box .math-body{padding:0 8px 14px}
+        .ov-all td,.ov-all th{padding:6px 3px;font-size:11.5px}
+        @media(max-width:420px){.ov-num{font-size:26px}.ov-cap{font-size:11px}.ov-table{font-size:12px}.ov-table td{padding:6px 5px}}
+
+        /* ══ HERO IMAGE (default OFF) ══ */
+        .article-hero-img{width:100%;height:auto;display:block;margin:0 0 32px;border-radius:2px}
+        .article-hero-caption{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;color:#999;text-align:center;
+                               margin:-24px 0 32px;font-style:italic}
+
+        /* ══ INLINE RELATED SIGNAL ══ */
+        .related-signal-inline{border-left:3px solid #D4AF37;padding:10px 16px;
+                                margin:24px 0;background:#faf8f4}
+        .rsi-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:8px;font-weight:800;letter-spacing:2px;
+                   text-transform:uppercase;color:#b8860b;display:block;margin-bottom:4px}
+        .rsi-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:600;color:#1a1a1a;text-decoration:none}
+        .rsi-link:hover{color:#b8860b}
+        .rsi-desc{font-weight:400;color:#666}
+
+        /* ══ WHAT TO REMEMBER ══ */
+        .what-to-remember{background:#f8f6f0;border-left:3px solid #D4AF37;
+                          padding:24px 28px;margin:36px 0}
+        .wtr-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:9px;font-weight:800;letter-spacing:2.5px;
+                   text-transform:uppercase;color:#b8860b;margin-bottom:16px}
+        .wtr-list{list-style:none;padding:0;margin:0}
+        .wtr-list li{font-family:Georgia,serif;font-size:16px;color:#333;
+                     line-height:1.65;padding:8px 0;border-bottom:1px solid #e8e4dc;
+                     padding-left:20px;position:relative}
+        .wtr-list li:last-child{border-bottom:none}
+        .wtr-list li::before{content:"—";color:#D4AF37;position:absolute;left:0;font-weight:700}
+
+        /* ══ NEXT-TAB NAV ══ */
+        .next-tab-nav{margin:40px 0 30px;text-align:center;
+                      border-top:1px solid #e5e5e5;padding-top:36px}
+        .next-tab-teaser{font-style:italic;color:#555;font-size:18px;
+                         line-height:1.7;margin-bottom:24px}
+        .next-tab-prompt{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:15px;margin-bottom:20px;color:#444}
+        .next-tab-btn{display:block;width:100%;max-width:420px;margin:0 auto;
+                      padding:16px 30px;background:#D4AF37;color:#000;
+                      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:16px;font-weight:700;border:none;border-radius:4px;
+                      cursor:pointer;transition:opacity 0.2s}
+        .next-tab-btn:hover{opacity:0.85}
+
+        /* ══ THE MATH — closed accordion (deviation from kit v6) ══ */
+        .math-box{background:#faf8f4;border-left:3px solid #D4AF37;margin:24px 0}
+        .math-box summary{cursor:pointer;list-style:none;padding:14px 20px;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;font-weight:800;letter-spacing:2px;
+                          text-transform:uppercase;color:#b8860b;
+                          display:flex;justify-content:space-between;align-items:center;
+                          -webkit-tap-highlight-color:transparent}
+        .math-box summary::-webkit-details-marker{display:none}
+        .math-box summary::after{content:"+";font-size:18px;font-weight:700;color:#D4AF37}
+        .math-box[open] summary::after{content:"\2212"}
+        .math-sub{font-weight:600;letter-spacing:0.5px;text-transform:none;color:#555;
+                  font-size:12px;margin-left:10px;flex:1}
+        .math-body{padding:0 20px 14px}
+        .math-body p{font-size:15px;line-height:1.65;color:#333;margin-bottom:12px}
+        .math-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;
+                  color:#888;font-style:italic;letter-spacing:0.2px}
+        .math-close{display:block;margin:6px 0 0 auto;padding:8px 16px;background:#fff;border:1px solid #D4AF37;
+                    color:#b8860b;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;
+                    font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+                    -webkit-tap-highlight-color:transparent}
+        .math-close:hover{background:#D4AF37;color:#000}
+        .math-scroll{overflow-x:auto;margin:6px 0 14px}
+        .math-table{border-collapse:collapse;width:100%;min-width:480px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#333}
+        .math-table th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+                       color:#888;padding:6px 8px;border-bottom:1px solid #d9d3c4}
+        .math-table td{padding:7px 8px;border-bottom:1px solid #ece7da}
+        .math-table tr:last-child td{border-bottom:none}
+
+        /* ══ FIND YOUR STATE ══ */
+        .state-box{background:#f8f6f0;border:1px solid #e0ddd8;padding:22px 24px;margin:28px 0}
+        .state-box-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:9px;font-weight:800;letter-spacing:2.5px;
+                         text-transform:uppercase;color:#b8860b;margin-bottom:12px}
+        .state-table{border-collapse:collapse;width:100%;
+                     font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:#333}
+        .state-table td{padding:9px 6px;border-bottom:1px solid #e8e4dc;vertical-align:top;line-height:1.5}
+        .state-table tr:last-child td{border-bottom:none}
+        .state-table td:first-child{font-weight:700;color:#000;white-space:nowrap;padding-right:14px}
+
+        /* ══ POLL ══ */
+        .poll-box{background:#f8f6f0;border-left:4px solid #D4AF37;padding:28px 26px;margin:36px 0}
+        .poll-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2.5px;
+                    text-transform:uppercase;color:#b8860b;margin-bottom:10px}
+        .poll-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:20px;font-weight:700;color:#000;margin-bottom:8px}
+        .poll-box p.poll-sub{font-size:15px;color:#666;margin-bottom:18px}
+        .poll-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:8px;
+                  background:#fff;border:1px solid #e0ddd8;border-radius:3px;cursor:pointer;
+                  -webkit-tap-highlight-color:transparent}
+        .poll-opt:hover{border-color:#D4AF37}
+        .poll-opt input{margin-top:5px;accent-color:#D4AF37;flex-shrink:0}
+        .poll-opt-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:15px;font-weight:700;color:#000;display:block;line-height:1.3}
+        .poll-opt-desc{font-family:Georgia,serif;font-size:14px;color:#666;display:block;line-height:1.5;margin-top:2px}
+        .poll-field{margin:14px 0 0}
+        .poll-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+                          color:#666;margin-bottom:6px}
+        .poll-field input,.poll-field textarea{width:100%;padding:10px 12px;border:1px solid #ccc;
+                                               font-family:Georgia,serif;font-size:16px;color:#222;background:#fff}
+        .poll-field textarea{height:70px;resize:vertical}
+        .poll-submit{width:100%;padding:13px;background:#D4AF37;color:#000;border:none;margin-top:16px;
+                     font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:800;
+                     letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s}
+        .poll-submit:hover{opacity:0.85}
+        .poll-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;margin-top:10px;min-height:20px}
+
+        /* ══ ENGAGEMENT BOX ══ */
+        .engagement-box{background:#f8f6f0;border-left:4px solid #D4AF37;
+                        padding:30px;margin:40px 0;text-align:center}
+        .engagement-box h3{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           margin:0 0 8px;color:#000}
+        .engagement-box p{margin-bottom:20px;color:#666}
+        .engagement-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .engagement-btn{display:inline-block;padding:12px 26px;font-weight:bold;
+                        font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                        font-size:14px;border-radius:4px;border:none;cursor:pointer}
+        .engagement-btn.primary{background:#D4AF37;color:#000}
+        .engagement-btn.secondary{background:#2b3e50;color:#fff}
+        .engagement-btn.tertiary{background:#fff;color:#2b3e50;border:1px solid #2b3e50}
+        .engagement-btn:hover{opacity:0.9}
+
+        /* ══ CITE THIS PAGE ══ */
+        .cite-this-page{background:#f8f6f0;border:1px solid #e0ddd8;
+                        padding:20px 24px;margin:32px 0}
+        .cite-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2px;
+                    text-transform:uppercase;color:#999;margin-bottom:10px}
+        .cite-text{font-family:Georgia,serif;font-size:14px;color:#333;
+                   line-height:1.6;margin-bottom:14px}
+        .cite-copy-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:11px;font-weight:700;letter-spacing:0.8px;
+                       text-transform:uppercase;color:#2b3e50;
+                       border:1px solid #2b3e50;background:#fff;
+                       padding:7px 16px;cursor:pointer;transition:all 0.15s}
+        .cite-copy-btn:hover{background:#2b3e50;color:#fff}
+        .cite-confirm{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#2a7a2a;margin-left:10px;font-weight:600}
+        .src-note{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#777;
+                  line-height:1.6;margin-bottom:14px}
+        .src-entry{font-size:15px;line-height:1.65;color:#333;margin-bottom:12px}
+        .src-entry a{color:#2b3e50;word-break:break-all}
+
+        /* ══ AUTHOR NOTE ══ */
+        .author-note{background:#f5ede0;border:2px solid #D4AF37;
+                     padding:34px 30px;margin:32px 0 0}
+        .author-note-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:800;letter-spacing:2.5px;
+                           text-transform:uppercase;color:#b8860b;margin-bottom:18px}
+        .author-note-text{font-family:Georgia,serif;font-size:16px;
+                          line-height:1.75;color:#333;margin-bottom:14px}
+        .author-note-text a{color:#2b3e50}
+        .author-note-quote{font-family:Georgia,serif;font-size:17px;font-style:italic;
+                           line-height:1.6;color:#1a1a1a;margin:6px 0 14px}
+        .author-note-sig{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;color:#666;margin-top:20px;margin-bottom:24px}
+        .author-note-btn{display:inline-block;padding:13px 34px;background:#2b3e50;
+                         color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;font-weight:800;letter-spacing:0.5px;border:none;
+                         border-radius:4px;cursor:pointer;text-transform:uppercase;
+                         transition:opacity 0.2s;text-decoration:none}
+        .author-note-btn:hover{opacity:0.85}
+
+        /* ══ ABOUT AUTHOR ══ */
+        .about-author{border:2px solid #ddd5c4;padding:28px;margin:32px 0}
+        .about-author-rule{display:flex;align-items:center;margin-bottom:18px}
+        .about-author-tag{background:#2b3e50;color:#D4AF37;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:800;letter-spacing:2.5px;
+                          text-transform:uppercase;padding:7px 14px}
+        .about-author-line{flex:1;height:1px;background:#ddd5c4;margin-left:12px}
+        .about-author-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:18px;font-weight:800;color:#000;margin-bottom:5px}
+        .about-author-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                            font-size:11px;font-weight:600;letter-spacing:1.5px;
+                            text-transform:uppercase;color:#D4AF37;margin-bottom:16px}
+        .about-author-bio{font-family:Georgia,serif;font-size:15px;
+                          line-height:1.75;color:#444;margin-bottom:12px}
+        .about-author-bio strong{color:#000}
+        .about-author-bio a{color:#2b3e50}
+        .about-author-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        .about-author-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#2b3e50;text-decoration:none;
+                           border:1px solid #2b3e50;padding:7px 14px;transition:all 0.2s}
+        .about-author-link:hover{background:#2b3e50;color:#D4AF37}
+
+        /* ══ ENGAGEMENT BAR v2 ══ */
+        .eng-bar{position:fixed;bottom:0;left:0;right:0;background:#fdf8ee;
+                 border-top:1px solid #e8dfc4;display:flex;align-items:center;
+                 justify-content:space-between;padding:10px 16px;gap:8px;
+                 z-index:500;box-shadow:0 -1px 6px rgba(0,0,0,0.06)}
+        .eng-bar-left{display:flex;align-items:center;gap:7px;flex:1;
+                      overflow-x:auto;scrollbar-width:none}
+        .eng-bar-left::-webkit-scrollbar{display:none}
+        .eng-chip{display:flex;align-items:center;gap:5px;padding:7px 13px;
+                  border-radius:20px;border:1px solid rgba(212,175,55,0.3);
+                  background:#fff;cursor:pointer;transition:background 0.15s;
+                  white-space:nowrap;flex-shrink:0;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:500;color:#333;text-decoration:none}
+        .eng-chip:hover{background:#faf6ed}
+        .eng-subscribe{display:flex;align-items:center;padding:8px 18px;
+                       border-radius:20px;background:#D4AF37;border:none;
+                       cursor:pointer;transition:background 0.15s;white-space:nowrap;
+                       flex-shrink:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:13px;font-weight:700;color:#1a1a1a}
+        .eng-subscribe:hover{background:#c9a227}
+        @media(max-width:380px){.eng-chip{padding:7px 9px;font-size:11px}
+            .eng-subscribe{padding:8px 12px}}
+
+        /* ══ FOOTER ══ */
+        footer{background:#faf8f4;padding:28px 20px 24px;
+               max-width:680px;margin:0 auto}
+        .footer-copy{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:13px;color:#888;margin-bottom:8px}
+        .footer-copy a{color:#888;text-decoration:none}
+        .footer-tags{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:11px;color:#bbb;letter-spacing:0.3px}
+        .topic-tag{display:inline-block;margin-right:8px;cursor:default}
+
+        /* ══ SHARE TOAST ══ */
+        #shareToast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+                    background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:13px;font-weight:500;z-index:600;opacity:0;
+                    transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+
+        /* ══ MODALS ══ */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);
+                       z-index:999;align-items:center;justify-content:center;padding:20px}
+        .modal-box{background:#fff;max-width:480px;width:100%;padding:36px;position:relative}
+        .modal-close{position:absolute;top:16px;right:16px;background:none;
+                     border:none;font-size:20px;cursor:pointer;color:#999}
+        .modal-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:16px;font-weight:800;letter-spacing:1px;
+                     text-transform:uppercase;color:#000;margin-bottom:20px}
+        .modal-field{margin-bottom:16px}
+        .modal-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#666;margin-bottom:6px}
+        .modal-field input,.modal-field textarea{width:100%;padding:10px 12px;
+                                                  border:1px solid #ccc;
+                                                  font-family:Georgia,serif;
+                                                  font-size:16px;color:#222}
+        .modal-field textarea{height:100px;resize:vertical}
+        .modal-submit{width:100%;padding:13px;background:#D4AF37;color:#000;
+                      border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:14px;font-weight:800;letter-spacing:0.5px;
+                      text-transform:uppercase;cursor:pointer;margin-top:8px;
+                      transition:opacity 0.2s}
+        .modal-submit:hover{opacity:0.85}
+        .modal-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:13px;margin-top:10px;min-height:20px}
+        .star-row{display:flex;gap:8px;margin-bottom:16px}
+        .star-btn{font-size:28px;background:none;border:none;cursor:pointer;
+                  color:#e0d8cc;transition:color 0.15s;line-height:1}
+        .star-btn.active{color:#D4AF37}
+
+        /* ══ RESPONSIVE ══ */
+        @media(max-width:768px){body{font-size:16px}h2{font-size:26px}
+            .main-title{font-size:22px}.tab{font-size:9px;padding:10px 14px}}
+        @media(max-width:400px){.tab{font-size:8px;padding:8px 10px}}
+    
+        /* series box */
+        .series-box{background:#f7f5f0;border-left:4px solid #D4AF37;padding:18px 20px 8px;margin:22px 0}
+        .series-box h4{font-family:Georgia,serif;font-size:19px;margin:0 0 12px;color:#000}
+        .series-box p{font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#333;margin:0 0 12px}
+        .series-box p b{color:#000}
+        .series-box small.soon{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;color:#888;letter-spacing:.5px;text-transform:uppercase;font-style:normal}
+        span.soon{font-size:11px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8a6d00;font-style:normal;white-space:nowrap}
+        a.part-link{color:#8a6d00;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+        /* text tables */
+        .math-table.tx th{text-align:left;vertical-align:bottom}
+        .math-table.tx td{vertical-align:top;font-size:12.5px;line-height:1.45;padding:8px 8px}
+        .math-table.tx td:first-child{font-weight:700;color:#111}
+        /* part IV widgets */
+.hmap{max-width:560px;margin:20px auto}
+
+.hmap{border:1px solid #d8d2c2;border-radius:8px;background:#fff;padding:12px}
+.hmap-head{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.hmap-stage{cursor:pointer;background:#f1efe9;border-radius:6px}
+.hmap-stage svg{display:block;width:100%;height:auto}
+.hm-tag{font:700 11px Arial,sans-serif;fill:#111}
+.hm-small{font:10px Arial,sans-serif;fill:#444}
+.hm-lab{font:700 12px Arial,sans-serif}
+.hm-sub{font:700 9.5px Arial,sans-serif;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+.hmap-tally{display:flex;gap:8px;margin:8px 0;font:12px Arial,sans-serif}
+.hmap-tally div{flex:1;border-radius:6px;padding:6px 8px;background:#f1efe9}
+.hmap-tally b{display:block;font-size:18px}
+.hmap-pops{font:12px/1.4 Arial,sans-serif;background:#f7f4ea;border-radius:6px;padding:6px 8px;margin:0 0 6px}
+.hmap-cap{font-size:15px;line-height:1.45;min-height:8em;margin:6px 0}
+.hmap-next{width:100%;border:0;border-radius:6px;background:#111;color:#d4af37;font:700 14px Arial,sans-serif;padding:12px;cursor:pointer}
+.hmap-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hmap-chip{flex:1;min-width:30%;border:1px solid #999;background:#fff;border-radius:6px;font:12px Arial,sans-serif;padding:8px 4px;cursor:pointer}
+.hmap-chip[aria-pressed=true]{background:#d4af37;border-color:#d4af37;font-weight:700}
+.hmap-foot{font:11px/1.4 Arial,sans-serif;color:#555;margin-top:8px}
+
+.hmap{border-top:3px solid #D4AF37;background:#faf8f4}
+
+.upc{max-width:560px;margin:20px auto;border:1px solid #d8d2c2;border-top:3px solid #D4AF37;background:#faf8f4;padding:12px 14px}
+.upc-h{font:800 12px/1.3 'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.upc-s{font:12px/1.4 Arial,sans-serif;color:#555;margin-bottom:10px}
+.upc-r{display:grid;grid-template-columns:96px 1fr;align-items:start;gap:6px;margin:2px 0;font:12px Arial,sans-serif}
+.upc-n{font-weight:700}.upc-b2{margin-bottom:0}.upc-b{position:relative;height:16px}
+.upc-b i{position:absolute;left:0;top:0;height:16px;border-radius:2px;background:#2e7d32}
+.upc-b span{position:absolute;top:1px;font-size:11px;white-space:nowrap}
+.upc-ref .upc-b i{background:#c0392b}
+.upc-t{font:700 11px Arial,sans-serif;letter-spacing:.05em;color:#555;margin:12px 0 4px}
+.upc-f{font:11px/1.45 Arial,sans-serif;color:#555;margin-top:10px}.upc-d{font:10.5px Arial,sans-serif;color:#555;margin-top:1px}
+
+.upt-wrap{max-width:560px;margin:20px auto}
+.upt{width:100%;border-collapse:collapse;font:13px Arial,sans-serif;border:1px solid #bdbdbd}
+.upt th,.upt td{border:1px solid #bdbdbd;padding:7px 8px;text-align:left;vertical-align:middle}
+.upt th{background:#f2f2f2;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.upt td:nth-child(2){width:32%}
+.upt-bar{display:block;height:14px;border-radius:2px}
+.upt-n{font-weight:700;white-space:nowrap}
+.upt-f{font:11px/1.45 Arial,sans-serif;color:#555;margin-top:8px}
+
+        /* unused sketch */
+        .umap{background:#faf8f4;border:1px solid #e0ddd8;border-top:3px solid #D4AF37;margin:20px 0 22px;padding:14px 14px 12px}
+        .umap-head{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#555;margin-bottom:10px}
+        .umap-stage{cursor:pointer;border:1px solid #d9d5c8;background:#f1efe9;-webkit-tap-highlight-color:transparent;outline-offset:2px}
+        .umap-stage svg{display:block;width:100%;height:auto;max-height:420px}
+        .umap-stage .um-small{font:11px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#555}
+        .umap-stage .um-lab{font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif}
+        .umap-stage .um-sub{font:12px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#444}
+        .umap-stage .um-white{fill:#fff}
+        .umap-stage .um-tag{font:800 12px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#111;letter-spacing:.4px;text-transform:uppercase}
+        .umap-stage .um-num{font:800 22px 'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#fff;stroke:#111;stroke-width:.8px;paint-order:stroke}
+        .umap-cap{font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#222;margin:12px 0 12px;min-height:7.5em}
+        .umap-ctl{display:flex;flex-direction:column;gap:10px}
+        .umap-next{width:100%;min-height:46px;background:#1a1a1a;color:#D4AF37;border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+        .umap-next:hover{opacity:.88}
+        .umap-chips{display:flex;gap:8px;flex-wrap:wrap}
+        .umap-chip{flex:1 1 auto;min-height:38px;padding:6px 10px;background:#fff;border:1px solid #cfc8b4;color:#333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+        .umap-chip[aria-pressed="true"]{background:#D4AF37;border-color:#D4AF37;color:#000}
+        .umap-foot{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;color:#777;line-height:1.45;margin-top:10px}
+
+        /* ══ BACK TO PART BAR — shown only when the reader arrived from another Part ══ */
+        .back-bar{position:fixed;left:0;right:0;bottom:58px;z-index:450;background:#1a1a1a;
+                  display:none;align-items:center;padding:0 16px;box-shadow:0 -1px 6px rgba(0,0,0,0.18)}
+        .back-bar.show{display:flex}
+        .back-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:none;border:none;
+                  color:#D4AF37;cursor:pointer;text-align:left;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;
+                  letter-spacing:0.3px;-webkit-tap-highlight-color:transparent}
+        .back-btn span{color:#fff;font-weight:500}
+        body.has-back{padding-bottom:116px}
+
+        .mast-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .mast-all{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #D4AF37;border-radius:18px;
+                  color:#D4AF37;text-decoration:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+        .mast-all:hover{background:#D4AF37;color:#000}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="signal-masthead mast-row">
+            <h1 class="main-title">THE SIGNAL</h1>
+            <a href="https://anandsinhausa.com/signal/" class="mast-all">&lsaquo; All Issues</a>
+        </div>
+    </div>
+    <div class="header-article-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</div>
+    <div class="tab-container">
+        <nav class="tabs">
+            <div class="tab active" data-tab="overview">Overview</div>
+            <div class="tab" data-tab="quickread">Quick Read</div>
+            <div class="tab" data-tab="who">Who Draws</div>
+            <div class="tab" data-tab="wrong">What Could Go Wrong</div>
+            <div class="tab" data-tab="checks">The Checks</div>
+            <div class="tab" data-tab="judge">Judging a Map</div>
+            <div class="tab" data-tab="sources">Sources &amp; Evidence</div>
+        </nav>
+    </div>
+</header>
+
+<main class="container"
+      data-section="america-civic"
+      data-tags="india,delimitation,gerrymandering,elections,civic-life">
+
+    <!-- ══ OVERVIEW ══ -->
+    <article id="overview" class="tab-content active">
+        <div class="article-category">India &amp; Civic Life</div>
+        <h2>Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</h2>
+        <p class="subtitle"><em>How delimitation happens, what gerrymandering is, and what checks exist</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span id="edition-wrap" style="display:none">Edition <span id="edition-number"></span>&nbsp;&middot;&nbsp;</span>
+            <span>12 min read</span>
+        </div>
+
+        <div class="callout-box note">
+            <p><strong>IN 60 SECONDS</strong><br><br>
+            <a class="part-link" href="india-delimitation-process.html">Part III</a> counted India&rsquo;s seats. Seats are only half the job. <strong>Delimitation</strong> is the redrawing of constituency boundaries after a census. A Delimitation Commission would draw the new Lok Sabha and assembly constituency maps using the latest census figures published when the law takes effect. As of December 2026, those are the 2011 figures. Each constituency elects one member, and two maps can turn the same votes into different seat totals. When boundaries are deliberately drawn to give a party an electoral advantage, that is partisan gerrymandering.</p>
+            <p>This part explains how delimitation happens, what gerrymandering is and how it works, which checks exist, and how a reader can judge a map. It takes no side on whether any map will be fair. Citizens can review the draft map and submit objections or suggestions. The Commission must consider those received by the deadline and hold public sittings before it finalizes the boundaries, which is why The Checks tab matters.</p>
+            <div class="series-box"><h4>🗳️ The Count and the Map</h4><p><b>Part I:</b> <a class="part-link" href="uscongress-count.html"><i>The Count: How 435 Seats in Congress Are Divided by State</i></a> — In Part I we saw how America counts: 435 seats divided among the states after each census.</p><p><b>Part II:</b> <a class="part-link" href="uscongress-map.html"><i>The Map: Who Draws Your District</i></a> — In Part II we saw how America maps: who draws the lines, what can go wrong, and which checks exist.</p><p><b>Part III:</b> <a class="part-link" href="india-delimitation-process.html"><i>India’s Delimitation: The Math Behind the Biggest Parliament Change in 50 Years</i></a> — In Part III we saw how India counts: why Parliament voted to add seats, and how that differs from America.</p><p><b>Part IV:</b> <i>Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</i> — Now India’s lines: who would draw them, what could go wrong, and what checks exist. <i>(This article)</i></p></div>
+        </div>
+
+        <p class="ov-note"><strong>Status as of December 11, 2026.</strong> The Constitution (132nd Amendment) Bill passed the Lok Sabha on December 1 and the Rajya Sabha on December 3. By December 10, at least 14 of India&rsquo;s 28 state legislatures had ratified it, meeting the constitutional requirement, and Presidential assent was the next step. The accompanying delimitation bill provides for the central government to set up the Commission after the law comes into force.</p>
+
+        <hr>
+
+        <div class="ov-label">Three numbers</div>
+        <div class="ov-steps">
+            <div class="ov-step"><div class="ov-num">3</div><div class="ov-cap">members of the Delimitation Commission, led by a serving or former Supreme Court judge</div></div>
+            <div class="ov-step ov-minus"><div class="ov-num" style="font-size:24px;line-height:1.6;white-space:nowrap">Up to 10</div><div class="ov-cap">associate members per state, who advise but do not vote</div></div>
+            <div class="ov-step ov-rank"><div class="ov-num">2011</div><div class="ov-cap">the latest published census, fifteen years old</div></div>
+        </div>
+        <p class="ov-note">Source: PRS Legislative Research summary of the Delimitation (Second) Bill, 2026.</p>
+
+        <div class="ov-label">Who draws India&rsquo;s lines, in one table</div>
+        <div class="ov-col">
+            <div class="math-scroll">
+            <table class="math-table tx" style="min-width:300px">
+                <thead><tr><th>Who</th><th>Role</th><th>How appointed</th></tr></thead>
+                <tbody><tr><td>Chair</td><td>A serving or former Supreme Court judge</td><td>Appointed by the central government</td></tr><tr><td>Member</td><td>The Chief Election Commissioner, or an Election Commissioner the CEC nominates</td><td>By office</td></tr><tr><td>Member</td><td>The State Election Commissioner of the state concerned</td><td>By office</td></tr><tr><td>Associate members</td><td>Up to 10 per state: 5 Lok Sabha MPs and 5 state assembly members (fewer where a state has fewer than 5 MPs). They cannot vote. An associate member may ask to have a dissenting proposal published alongside the Commission’s draft.</td><td>Nominated by the Speakers</td></tr></tbody>
+            </table>
+            </div>
+        </div>
+
+        <p class="ov-note">Meghalaya and Nagaland differ: the Governor nominates the third member.</p>
+
+        <div class="read-choice-label">How would you like to read this?</div>
+        <div class="read-choices">
+            <div class="read-choice read-choice-primary" onclick="switchToTab('quickread')">
+                <div class="read-choice-time">3 min</div>
+                <div class="read-choice-name">Quick Read</div>
+                <div class="read-choice-desc">Conclusions first. What you need to know.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+            <div class="read-choice" onclick="switchToTab('who')">
+                <div class="read-choice-time">12 min</div>
+                <div class="read-choice-name">Full Analysis</div>
+                <div class="read-choice-desc">Four chapters, from who draws the lines to how you can judge a map.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ══ QUICK READ ══ -->
+    <article id="quickread" class="tab-content">
+        <p class="article-parent-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</p>
+        <h2>Delimitation: How It Happens, and What Could Go Wrong</h2>
+        <p class="subtitle"><em>The seat count is set. The lines are not.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>3 min read &nbsp;&middot;&nbsp; Quick Read</span>
+        </div>
+        <p><em>The answer.</em> Parliament has decided how many seats each state would get. It has not decided where the lines run. A three-member Delimitation Commission, chaired by a Supreme Court judge, would draw the new constituency maps using the latest published census, which is 2011.</p>
+        <p><em>1. How delimitation happens.</em> The Commission has the judge, the Chief Election Commissioner (or a nominee) and the state’s Election Commissioner. Up to ten associate members per state advise, and they cannot vote. The Commission publishes a draft, hears objections and issues final orders.</p>
+        <p><em>2. What gerrymandering is.</em> Each seat has one winner, and someone chooses the lines. That is enough to tilt a map, with no rule broken. Packing and cracking are the two tools, and either side can use them. Equal population does not prevent it.</p>
+        <p><em>3. What checks exist.</em> A judge chairs the Commission, drafts are public, objections must be heard and dissents are published. Critics note the central government appoints the chair, and the courts have little room to review a published order.</p>
+        <p><em>4. How to judge a map.</em> Ask who drew it, whether the data and reasons are public, whether populations stay close, and whether objections were answered. Free scoring tools used in America apply to any map.</p>
+        <p><em>What to remember.</em> Nothing in the process shows a tilted map. It shows where one could hide, and when a citizen can still object: at the draft stage.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">The Quick Read gives you the result. The full analysis starts with who draws the lines and by what rules, then what could go wrong, what checks exist, and how to judge a map.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: The Full Analysis</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('who')">Read: The Full Analysis &rarr;</button>
+        </div>
+    </article>
+
+    <article id="who" class="tab-content">
+        <p class="article-parent-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</p>
+        <h2>How Delimitation Happens, and Who Draws the Lines</h2>
+        <p class="subtitle"><em>A judge-led Commission, a short list of rules and a public draft.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 1 of 4 &nbsp;&middot;&nbsp; Who Draws</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">What delimitation is</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Delimitation means fixing the boundaries of constituencies, the areas that each elect one member. Because people move and populations grow unevenly, the lines must be redrawn from time to time so that seats stay roughly equal in population. India’s Constitution ties this to the census.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The Commission</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><a class="part-link" href="india-delimitation-process.html">Part III</a> covered how many seats each state would get. That is the first step. The second step has not happened yet: a Delimitation Commission would draw the new constituency maps, using the latest published census, which is 2011.</p>
+        <p><strong>Who draws.</strong> The central government constitutes a three-member Commission. The chair is a serving or former Supreme Court judge. The other two members are the Chief Election Commissioner, or an Election Commissioner the CEC nominates, and the State Election Commissioner of the state concerned. (OFFICIAL TEXT, per the PRS summary of the Bill.)</p>
+        <p><strong>Who assists.</strong> Each state gets up to ten associate members: ordinarily five Lok Sabha MPs and five state assembly members, nominated by the Speakers. Where a state has fewer than five MPs, all of them serve, so the total is smaller. They have no vote and cannot sign the Commission’s decisions. An associate member who disagrees may ask to have a dissenting proposal published alongside the Commission’s draft.</p>
+        <p>In Meghalaya and Nagaland, the Governor nominates the third member of the Commission.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The rules</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Population comes from the latest published census, which is 2011. Constituencies should be compact as far as practicable. The Commission must consider physical features, administrative boundaries, communication and public convenience. Each assembly constituency must sit wholly inside one Lok Sabha constituency. The Commission also decides which seats are reserved for Scheduled Castes, Scheduled Tribes and women.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The public stage</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The Commission publishes a draft in the Gazette and invites objections and suggestions. It must consider those received by the deadline, hold public sittings, and only then issue final orders.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The last time</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The 2008 order built Lok Sabha seats from whole assembly segments, and assembly segments from census-defined units such as tehsils and, where needed, parts of them. The Commission worked to a guideline of about 10 percent from the state or district average. A reader can see the building blocks of every seat in the order itself.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Who draws and what rules apply is the easy part. The harder question is what a person with the pen could do within those rules.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: What Could Go Wrong</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('wrong')">Read: What Could Go Wrong &rarr;</button>
+        </div>
+    </article>
+
+    <article id="wrong" class="tab-content">
+        <p class="article-parent-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</p>
+        <h2>What Is Gerrymandering, and How It Works</h2>
+        <p class="subtitle"><em>Two conditions are enough, and equal population does not prevent it.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 2 of 4 &nbsp;&middot;&nbsp; What Could Go Wrong</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">What gerrymandering is</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Gerrymandering is drawing constituency lines to help one party or group win more seats than its votes would otherwise earn. It can happen in any country that draws single-winner districts.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Where the word comes from</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>On February 11, 1812, Massachusetts Governor Elbridge Gerry, a Democratic-Republican, signed a bill redrawing the state’s senate districts. His party controlled the legislature, and its Federalist opponents said the new lines were built to keep the Democratic-Republicans in power. One district north of Boston wound around Essex County in an odd shape. On March 26, 1812, the Boston Gazette printed a cartoon map of it, drawn by the engraver Elkanah Tisdale, with a head, wings and claws added so it looked like a salamander. The paper called the creature a “Gerry-mander.”</p>
+        <p>The name stuck, and the first test of the plan is often cited. In the April 1812 election the Democratic-Republicans won a large majority of the state senate, even though the Federalists won more votes statewide. Gerry lost his own race for governor that year. Two details are worth knowing. The practice was older than the word, and the word was coined by Gerry’s opponents, so it carries their verdict. Gerry’s name was pronounced with a hard G, “Gary,” which is why the word is often said “Jerry-mander” today. Gerry later served as Vice President under James Madison.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Two conditions are enough</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>A map can tilt toward one party if two things are true. Each seat elects one winner, and the candidate with the most votes wins, even by one vote. And someone draws the lines knowing where each party’s voters live. Both hold in India, and the Bill keeps single-member seats. Neither condition needs bad intent. It needs only that the lines can move and that someone chooses where.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">One invented state, three maps</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>A made-up state of about one million people is split into 26 blocks, which you can think of as tehsils. Dense towns are small blocks and thinly populated countryside is large blocks. Party P voters are concentrated in the towns and Party T voters are spread across the countryside. The two sides split the votes 50–50, and the state elects four members, so each seat must hold about 250,000 people. That is why town seats are small in area and countryside seats are large. Tap through the three maps below. (ILLUSTRATION, not data. Party P and Party T are not any real party.)</p>
+        <div class="hmap" id="hmap">
+          <div class="hmap-head">One state, equal-population seats, three maps (invented example)</div>
+          <div class="hmap-stage" id="hmStage" tabindex="0" role="button" aria-label="Tap to show the next map"><svg id="hmSvg" viewBox="0 0 340 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Invented state divided into blocks and four seats"></svg></div>
+          <div class="hmap-tally" id="hmTally"></div>
+          <div class="hmap-pops" id="hmPops"></div>
+          <div class="hmap-cap" id="hmCap" role="status" aria-live="polite"></div>
+          <button class="hmap-next" id="hmNext" type="button">Draw a fair map</button>
+          <div class="hmap-chips" role="group" aria-label="Jump to a step">
+            <button class="hmap-chip" data-step="1" type="button">Fair map</button>
+            <button class="hmap-chip" data-step="2" type="button">Drawn for P</button>
+            <button class="hmap-chip" data-step="3" type="button">Drawn for T</button>
+          </div>
+          <div class="hmap-foot">Invented example, not a real place. The state has about one million people in 26 blocks (think of them as tehsils). Small blocks are dense towns and large blocks are thinly populated countryside. Party P (purple) and Party T (teal) are not any real party. Shading shows each block&rsquo;s lean. Numbers in a seat are Party P&ndash;Party T vote shares.</div>
+        </div>
+        <p>Map 1 is fair. Map 2 is drawn for Party P and Map 3 for Party T. All three are contiguous and equal in population within 3 percent. The voters did not change. Only the lines did, and either side can use the same trick.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Two tools, named</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p><em>Packing</em> puts one party’s voters into a few seats they win by wide margins, so their extra votes are wasted. <em>Cracking</em> splits a party’s voters across many seats where each falls just short. Either side can use them, and each side tends to call its own redraw a correction and the other’s an abuse.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Where the Bill leaves room</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>These are places where choice exists. They are not allegations. (SIGNAL ANALYSIS.)</p>
+        <p><strong>Which seats are reserved.</strong> Reserved seats must go where SC and ST populations are comparatively large and be spread across the state. Within that rule the Commission picks among eligible places, and the choice decides who can contest the seat.</p>
+        <p><strong>How “compact” is applied.</strong> Rivers, hills and district lines are legitimate reasons for odd shapes, and also available as reasons for shapes that happen to help one side.</p>
+        <p><strong>Which units to split.</strong> Dividing a district or city between constituencies is allowed, and splitting is the main tool of cracking.</p>
+        <p><strong>Population balance.</strong> The PRS summary of the Bill gives no numerical limit on how far one seat’s population may differ from another’s. In the United States, congressional districts in a state must be nearly equal.</p>
+        <p><strong>The census.</strong> The Bill uses 2011, which is fifteen years old.</p>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Choices exist. The next question is what stops a map from being misused, and where those checks run out.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: The Checks</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('checks')">Read: The Checks &rarr;</button>
+        </div>
+    </article>
+
+    <article id="checks" class="tab-content">
+        <p class="article-parent-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</p>
+        <h2>The Checks That Exist, and Their Limits</h2>
+        <p class="subtitle"><em>A judge in the chair, a public draft, and a court door that is narrow.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 3 of 4 &nbsp;&middot;&nbsp; The Checks</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">What exists</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>A judge chairs the Commission. The Election Commission and State Election Commissioners are constitutional bodies. Drafts are public, objections must be heard, dissents are published, and the Commission has civil-court powers to call for records. Defenders of the design point to these as the safeguards.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What critics say is missing</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The central government appoints the chair and sets the Commission’s term. The Bill does not require consulting the Chief Justice, state governments or the Opposition. Opposition parties have asked for consultation on appointments, more associate members and equal party representation. The Bill keeps three members and up to ten associate members per state. (REPORTED CLAIM.)</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">The court bar</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The Constitution says a law on delimitation or the allotment of seats cannot be questioned in any court, and clause 11(2) of the Bill gives published orders the same protection. The bar is not total. In 2024 the Supreme Court said the bar limits review but does not stop courts from stepping in where an order is plainly arbitrary. There are two different court routes: a challenge to the constitutional amendment itself on basic-structure grounds, and a challenge to a Commission’s order. How far the second door opens has not been tested on a new Commission’s order. (OFFICIAL RULINGS; the open point is Signal analysis.)</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Compared with the United States</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>U.S. federal courts review maps for equal population and, since April 2026, apply a narrower test for race, but not for partisanship (<a class="part-link" href="uscongress-map.html">Part II</a>). In India the door is narrower and closes earlier: objections before the Commission, then, in most cases, finality.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">A look at reserved seats: Uttar Pradesh</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Uttar Pradesh has 17 of India’s 84 SC-reserved Lok Sabha seats under the 2008 order. The table lists all 17, sorted from the highest SC share to the lowest, using the 2011 census share of each seat’s main district. Two seats that are not reserved, Amethi and Rae Bareli, are included for reference. The law asks for reserved seats to go where the SC share is comparatively large and to be spread across the state, so the table shows starting data, not a verdict.</p>
+        <div class="upt-wrap"><table class="upt"><thead><tr><th>Lok Sabha constituency</th><th></th><th>SC share</th><th>Category</th></tr></thead><tbody><tr><td>Kaushambi</td><td><span class="upt-bar" style="width:99%;background:#2e7d32"></span></td><td class="upt-n">34.7%</td><td>Reserved</td></tr><tr><td>Misrikh</td><td><span class="upt-bar" style="width:89%;background:#2e7d32"></span></td><td class="upt-n">31.1%</td><td>Reserved</td></tr><tr><td>Hardoi</td><td><span class="upt-bar" style="width:89%;background:#2e7d32"></span></td><td class="upt-n">31.1%</td><td>Reserved</td></tr><tr><td>Rae Bareli</td><td><span class="upt-bar" style="width:87%;background:#c0392b"></span></td><td class="upt-n">30.6%</td><td>General</td></tr><tr><td>Jalaun</td><td><span class="upt-bar" style="width:79%;background:#2e7d32"></span></td><td class="upt-n">27.7%</td><td>Reserved</td></tr><tr><td>Barabanki</td><td><span class="upt-bar" style="width:76%;background:#2e7d32"></span></td><td class="upt-n">26.5%</td><td>Reserved</td></tr><tr><td>Lalganj</td><td><span class="upt-bar" style="width:73%;background:#2e7d32"></span></td><td class="upt-n">25.4%</td><td>Reserved</td></tr><tr><td>Amethi</td><td><span class="upt-bar" style="width:71%;background:#c0392b"></span></td><td class="upt-n">~25.0%</td><td>General</td></tr><tr><td>Hathras</td><td><span class="upt-bar" style="width:71%;background:#2e7d32"></span></td><td class="upt-n">24.8%</td><td>Reserved</td></tr><tr><td>Etawah</td><td><span class="upt-bar" style="width:70%;background:#2e7d32"></span></td><td class="upt-n">24.6%</td><td>Reserved</td></tr><tr><td>Robertsganj</td><td><span class="upt-bar" style="width:65%;background:#2e7d32"></span></td><td class="upt-n">22.6%</td><td>Reserved</td></tr><tr><td>Agra</td><td><span class="upt-bar" style="width:64%;background:#2e7d32"></span></td><td class="upt-n">22.4%</td><td>Reserved</td></tr><tr><td>Machhlishahr</td><td><span class="upt-bar" style="width:63%;background:#2e7d32"></span></td><td class="upt-n">22.0%</td><td>Reserved</td></tr><tr><td>Nagina</td><td><span class="upt-bar" style="width:61%;background:#2e7d32"></span></td><td class="upt-n">21.4%</td><td>Reserved</td></tr><tr><td>Bansgaon</td><td><span class="upt-bar" style="width:60%;background:#2e7d32"></span></td><td class="upt-n">21.1%</td><td>Reserved</td></tr><tr><td>Mohanlalganj</td><td><span class="upt-bar" style="width:59%;background:#2e7d32"></span></td><td class="upt-n">20.7%</td><td>Reserved</td></tr><tr><td>Bulandshahr</td><td><span class="upt-bar" style="width:59%;background:#2e7d32"></span></td><td class="upt-n">20.7%</td><td>Reserved</td></tr><tr><td>Shahjahanpur</td><td><span class="upt-bar" style="width:51%;background:#2e7d32"></span></td><td class="upt-n">17.7%</td><td>Reserved</td></tr><tr><td>Bahraich</td><td><span class="upt-bar" style="width:42%;background:#2e7d32"></span></td><td class="upt-n">14.6%</td><td>Reserved</td></tr></tbody></table>
+<p class="upt-f">Green bars are SC-reserved seats; red bars are general seats. SC share is the 2011 census share of each seat&rsquo;s main district, sorted highest to lowest. Amethi&rsquo;s figure is a rough estimate: two segments in Rae Bareli district (30.6%) and three in Sultanpur district (21.4%), averaged by segment. Seats cross district lines and the Commission used the 2001 census, so treat these as rough guides.</p></div>
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Checks exist, with limits. The last question is what a reader can do with a proposed map.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: Judging a Map</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('judge')">Read: Judging a Map &rarr;</button>
+        </div>
+    </article>
+
+    <article id="judge" class="tab-content">
+        <p class="article-parent-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</p>
+        <h2>How a Reader Can Judge a Map</h2>
+        <p class="subtitle"><em>Four plain questions, three common tests, and a few claims you will hear.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Chapter 4 of 4 &nbsp;&middot;&nbsp; Judging a Map</span>
+        </div>
+        <div class="section-rule">
+            <span class="section-rule-tag">Four questions</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Both countries leave the final call to the people drawing the lines, so the practical safeguard is information. Four questions need no expertise.</p>
+        <p><strong>1. Who drew it,</strong> and who appointed them?</p>
+        <p><strong>2. Are the draft and the data public,</strong> with reasons for each change?</p>
+        <p><strong>3. Do the populations per constituency stay close,</strong> and is any large gap explained?</p>
+        <p><strong>4. Were objections answered in writing?</strong></p>
+        <p>The draft in the Gazette, not the final order, is when a citizen’s objection counts.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Tests analysts use</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Compactness scores flag sprawling shapes, but rivers and district lines lower scores for innocent maps. The efficiency gap compares each party’s wasted votes. The mean-median difference compares a party’s average and median seat share. Mathematicians have shown that no single map passes every fairness test at once.</p>
+        <details class="math-box" data-box="c4-eg">
+            <summary>The math<span class="math-sub">Efficiency gap on the three maps</span></summary>
+            <div class="math-body">
+                <p>Take the three maps above. A vote is wasted if it goes to a losing candidate, or if it exceeds half the votes in a seat a party wins. The efficiency gap is the difference in wasted votes divided by all votes (SIGNAL CALCULATION).</p>
+                <p>Map 1, fair: each party wastes about 250,000 votes. The gap is 0 points.</p>
+                <p>Map 2, drawn for Party P: Party P wastes about 121,000 votes and Party T about 378,000. The gap is about 26 points in Party P’s favor.</p>
+                <p>Map 3, drawn for Party T: the reverse, about 26 points in Party T’s favor.</p>
+                <p class="math-tag">Signal calculation from the widget data.</p>
+                <button type="button" class="math-close" onclick="closeMath(this)">Close &#9650;</button>
+            </div>
+        </details>
+        <div class="section-rule">
+            <span class="section-rule-tag">Claims you will hear</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Same method for each claim: what was said, what can be checked now, and what cannot be known yet.</p>
+        <p><strong>SC and ST seats.</strong> <em>Said:</em> Some opposition leaders say the new law locks SC and ST representation to the 2011 census, which is fifteen years old. <em>Checked now:</em> The Bill uses the latest published census, which is 2011 (PRS). News reports say the reserved-seat share would then stay fixed until 2051. <em>Not yet known:</em> How the Commission will allot reserved seats.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">What this means</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>The seat count says how many. The Commission will say where the lines run. Both are legal choices made by people, and both can be explained in a few sentences. That is why they are worth watching before the decisions are made, not after.</p>
+        <div class="engagement-box">
+            <h3>What Did You Think?</h3>
+            <p>The Signal covers civic and analytical questions with sourced evidence and no partisan direction.</p>
+            <div class="engagement-buttons">
+                <button class="engagement-btn primary" onclick="openModal('subscribeModal')">Subscribe</button>
+                <button class="engagement-btn secondary" onclick="openModal('feedbackModal')">Send Feedback</button>
+                <button class="engagement-btn tertiary" onclick="openModal('rateModal')">Rate This Article</button>
+            </div>
+        </div>
+
+        <div class="author-note">
+            <div class="author-note-label">A Note from the Author</div>
+            <p class="author-note-text">I wrote this part because most people never see who draws the lines that decide their vote, or how few rules govern them. The point is not that any one party is the villain. Either party can hold the pen, and the checks are thin for both.</p>
+            <p class="author-note-text">Readers should know that I also serve as CIO and Chair of Social Media for <a href="https://www.americans4hindus.org/" target="_blank" rel="noopener">Americans4Hindus (A4H)</a>, a national PAC and Super PAC registered in 39 states, serving Indic Americans. The analysis here stands on its own evidence, and it does not represent the position of A4H or any organization on delimitation.</p>
+            <p class="author-note-quote">&ldquo;Be at the table &mdash; or be on the menu.&rdquo;</p>
+            <div class="author-note-sig">&mdash; Anand Sinha &nbsp;&middot;&nbsp; anandsinhausa.com/signal</div>
+            <div>
+                <a href="https://anandsinhausa.com/signal/" class="author-note-btn">Explore Other Articles &rarr;</a>
+            </div>
+        </div>
+
+        <div class="about-author">
+            <div class="about-author-rule">
+                <div class="about-author-tag">About the Author</div>
+                <div class="about-author-line"></div>
+            </div>
+            <div class="about-author-name">Anand Sinha</div>
+            <div class="about-author-title">Writer &middot; Independent Analyst &middot; Founder, The Signal</div>
+            <p class="about-author-bio">Anand Sinha is an independent writer and analyst based in Metro Detroit. He publishes <strong>The Signal</strong>, exploring geopolitics, economics, technology, elections, and civilizational history for readers who want to go beyond the headlines &mdash; examining the evidence, questioning conventional narratives, and connecting ideas across disciplines.</p>
+            <p class="about-author-bio">His work draws on a career spanning technology, business, and leadership, along with a continuing interest in public policy, history, and the forces shaping America, India, and the wider world.</p>
+            <p class="about-author-bio">He also serves as CIO and Chair of Social Media for <a href="https://www.americans4hindus.org/" target="_blank" rel="noopener">Americans4Hindus (A4H)</a>, a national PAC and Super PAC registered in 39 states, serving Indic Americans. The Signal's analysis is independent of A4H.</p>
+            <div class="about-author-links">
+                <a href="https://anandsinhausa.com/signal/" class="about-author-link">The Signal Archive</a>
+                <a href="#" class="about-author-link" onclick="openModal('feedbackModal'); return false;">Write to the Author</a>
+            </div>
+        </div>
+    </article>
+    <!-- ══ SOURCES & EVIDENCE ══ -->
+    <article id="sources" class="tab-content">
+        <p class="article-parent-title">Delimitation: Who Draws India’s Lines, and How Gerrymandering Works</p>
+        <h2>Sources &amp; Evidence</h2>
+        <p class="subtitle"><em>Primary sources, data, and reporting, in order of evidentiary weight.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Sources &amp; Evidence</span>
+        </div>
+        <p class="src-note">Figures are labeled in the text as official text, reported claim, or Signal calculation or analysis. The invented state in Chapter 2 is an illustration, not data. District SC shares in Chapter 3 are 2011 census figures used as a rough guide.</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Law and rulings</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">PRS Legislative Research, summary of the Delimitation (Second) Bill, 2026; Constitution (132nd Amendment) Bill passage records.</p>
+        <p class="src-entry">Constitution of India, Articles 81, 82, 330, 332 and 329(a); Delimitation Act, 2002, section 9(1)(c).</p>
+        <p class="src-entry">Kishorchandra Chhanganlal Rathod v. Union of India, Supreme Court of India (2024).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Maps and census data</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Election Commission of India, Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (Uttar Pradesh; Rae Bareli, Amethi and the 17 SC-reserved seats).</p>
+        <p class="src-entry">Census of India 2011, Table A-10 (Appendix), Scheduled Caste population by district, Uttar Pradesh; district SC shares from the 2011 census as compiled in Wikipedia, “Distribution of Scheduled Castes by district in Uttar Pradesh.”</p>
+        <p class="src-entry">Election Commission of India, Atlas 2024 (84 SC-reserved Lok Sabha seats; 17 in Uttar Pradesh).</p>
+        <div class="section-rule">
+            <span class="section-rule-tag">Reporting</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p class="src-entry">Deccan Chronicle; National Herald (reporting on the 2011 census basis and reserved seats).</p>
+        <p class="src-entry">Library of Congress blogs on the origin of the term gerrymander (2017 and 2024); Massachusetts Historical Society, collections entry on the gerrymander; Smithsonian Magazine, “Where Did the Term Gerrymander Come From?”; Cornell University Library, PJ Mode Collection, “The Gerry-Mander” (1813).</p>
+        <p class="src-entry">Part II of this series for the U.S. rulings, tools and the Utah case.</p>
+        <div class="cite-this-page">
+            <div class="cite-label">Cite This Article</div>
+            <p class="cite-text" id="citation-text">Sinha, Anand. "Delimitation: Who Draws India’s Lines, and How Gerrymandering Works." <em>The Signal</em>. anandsinhausa.com/signal/india-delimitation-map.html. December 2026.</p>
+            <button class="cite-copy-btn" onclick="copyCitation()">Copy Citation</button>
+            <span class="cite-confirm" id="cite-confirm" style="display:none">&#10003; Copied</span>
+        </div>
+    </article>
+</main>
+
+<footer>
+    <p class="footer-copy">&copy; 2026 The Signal by Anand Sinha &nbsp;&middot;&nbsp;
+        <a href="https://anandsinhausa.com">anandsinhausa.com</a></p>
+    <p class="footer-tags">
+        <span class="topic-tag">India</span>
+        <span class="topic-tag">Delimitation</span>
+        <span class="topic-tag">Gerrymandering</span>
+        <span class="topic-tag">Elections</span>
+        <span class="topic-tag">Civic Life</span>
+    </p>
+</footer>
+
+<div class="back-bar" id="backBar"><button type="button" class="back-btn" onclick="goBackToPart()"><b>&larr;</b> <span id="backLabel">Back</span></button></div>
+
+<!-- ENGAGEMENT BAR v2 — Feedback · Rate · Share · WhatsApp · All Issues | Subscribe -->
+<div class="eng-bar">
+    <div class="eng-bar-left">
+        <button class="eng-chip" onclick="openModal('feedbackModal')">&#10022; Feedback</button>
+        <button class="eng-chip" onclick="openModal('rateModal')">&#9733; Rate</button>
+        <button class="eng-chip" onclick="handleShare()">&#8599; Share</button>
+        <a href="#" class="eng-chip" id="whatsapp-share" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="https://anandsinhausa.com/signal/" class="eng-chip">&#9776; All Issues</a>
+    </div>
+    <button class="eng-subscribe" onclick="openModal('subscribeModal')">Subscribe</button>
+</div>
+
+<div id="shareToast">Link copied to clipboard</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="subscribeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('subscribeModal')">&times;</button>
+        <div class="modal-title">Subscribe to The Signal</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="sub-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email *</label><input type="email" id="sub-email" placeholder="your@email.com"></div>
+        <button class="modal-submit" onclick="submitSubscribe()">Subscribe</button>
+        <div class="modal-status" id="sub-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="feedbackModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('feedbackModal')">&times;</button>
+        <div class="modal-title">Send Feedback</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="feedback-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email (optional)</label><input type="email" id="feedback-email" placeholder="your@email.com"></div>
+        <div class="modal-field"><label>Your feedback *</label><textarea id="feedback-message" placeholder="What did you think?"></textarea></div>
+        <button class="modal-submit" onclick="submitFeedback()">Send Feedback</button>
+        <div class="modal-status" id="feedback-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="rateModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('rateModal')">&times;</button>
+        <div class="modal-title">Rate This Article</div>
+        <div class="star-row">
+            <button class="star-btn" onclick="setStars(1)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(2)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(3)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(4)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(5)">&#9733;</button>
+        </div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="rate-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Comment (optional)</label><textarea id="rate-comment" placeholder="Any thoughts?"></textarea></div>
+        <button class="modal-submit" id="rate-submit" onclick="submitRating()" disabled>Submit Rating</button>
+        <div class="modal-status" id="rate-status"></div>
+    </div>
+</div>
+
+<script>
+    /* ══ CONSTANTS — hardcoded string literals, never runtime-derived ══ */
+    const ENGAGEMENT_API_URL = 'https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+    const EDITIONS_API_URL   = ENGAGEMENT_API_URL;
+    /* V6 RULE: CURRENT_FILENAME must always be a hardcoded string literal. */
+    const CURRENT_FILENAME   = 'india-delimitation-map.html';
+    const ARTICLE_BASE       = "Delimitation: Who Draws India’s Lines, and How Gerrymandering Works";
+    let   ARTICLE_NAME = ARTICLE_BASE;
+    const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
+    const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
+
+    document.getElementById('whatsapp-share').href =
+        'https://wa.me/?text=' + encodeURIComponent(ARTICLE_NAME + ' ' + ARTICLE_URL);
+
+    /* ══ TAB SWITCHING ══ */
+    function switchToTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const tab     = document.querySelector('[data-tab="' + tabId + '"]');
+        const content = document.getElementById(tabId);
+        if (tab)     tab.classList.add('active');
+        if (content) content.classList.add('active');
+        if (tabId === 'overview') {
+            document.body.classList.add('overview-active');
+        } else {
+            document.body.classList.remove('overview-active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() { switchToTab(this.getAttribute('data-tab')); });
+    });
+
+    document.body.classList.add('overview-active');
+
+    /* ══ HASH ROUTING ══ */
+    (function() {
+        const valid = ['overview','quickread','who','wrong','checks','judge','sources'];
+        const hash  = window.location.hash.replace('#','');
+        if (valid.includes(hash)) switchToTab(hash);
+    })();
+
+    /* ══ EDITION NUMBER SYNC ══ */
+    async function syncEditionNumber() {
+        const edEl = document.getElementById('edition-number');
+        if (!edEl) return;
+        try {
+            const res  = await fetch(EDITIONS_API_URL + '?action=editions');
+            if (!res.ok) return;
+            const data = await res.json();
+            const eds  = data.editions || data;
+            const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
+            if (cur) {
+                edEl.textContent = cur.Edition;
+                const w = document.getElementById('edition-wrap'); if (w) w.style.display = '';
+                ARTICLE_NAME = ARTICLE_BASE + ' — Edition ' + cur.Edition;
+            }
+        } catch(e) {}
+    }
+    document.addEventListener('DOMContentLoaded', syncEditionNumber);
+
+    /* ══ MATH BOX OPEN EVENT (GA4) ══ */
+    document.querySelectorAll('details.math-box').forEach(d => {
+        d.addEventListener('toggle', () => {
+            if (d.open && typeof gtag === 'function') {
+                gtag('event', 'math_open', { box: d.getAttribute('data-box') || 'unknown' });
+            }
+        });
+    });
+
+    /* ══ FIND YOUR STATE (Census Bureau resident counts and seats) ══ */
+
+    /* ══ PART IV MAP WIDGET ══ */
+    (function(){
+  var D={"blocks": [{"p": "M62.2,14.2 L60.0,14.0 L18.0,40.0 L15.9,64.1 L70.9,85.3 L83.8,73.8 L62.2,14.2Z", "b": 0.75, "n": 54000}, {"p": "M83.8,73.8 L94.6,76.3 L107.8,65.7 L110.7,19.8 L62.2,14.2 L83.8,73.8Z", "b": 0.764, "n": 54000}, {"p": "M70.9,85.3 L15.9,64.1 L12.0,110.0 L14.6,123.0 L47.8,123.0 L75.1,98.7 L70.9,85.3Z", "b": 0.701, "n": 66000}, {"p": "M99.3,93.6 L94.6,76.3 L83.8,73.8 L70.9,85.3 L75.1,98.7 L86.0,102.9 L99.3,93.6Z", "b": 0.81, "n": 52000}, {"p": "M125.5,101.6 L129.5,85.0 L107.8,65.7 L94.6,76.3 L99.3,93.6 L125.5,101.6Z", "b": 0.698, "n": 62000}, {"p": "M86.0,102.9 L75.1,98.7 L47.8,123.0 L80.8,137.7 L93.7,133.7 L86.0,102.9Z", "b": 0.813, "n": 53000}, {"p": "M129.0,112.6 L125.5,101.6 L99.3,93.6 L86.0,102.9 L93.7,133.7 L103.0,135.5 L129.0,112.6Z", "b": 0.732, "n": 71000}, {"p": "M129.5,85.0 L150.8,65.2 L121.3,21.0 L110.7,19.8 L107.8,65.7 L129.5,85.0Z", "b": 0.752, "n": 64000}, {"p": "M150.8,65.2 L172.0,69.3 L188.1,54.7 L186.5,10.7 L130.0,22.0 L121.3,21.0 L150.8,65.2Z", "b": 0.342, "n": 32800}, {"p": "M188.1,54.7 L230.2,68.4 L239.1,63.0 L249.3,21.5 L190.0,10.0 L186.5,10.7 L188.1,54.7Z", "b": 0.286, "n": 26400}, {"p": "M239.1,63.0 L272.8,79.9 L313.7,46.2 L262.0,24.0 L249.3,21.5 L239.1,63.0Z", "b": 0.166, "n": 31900}, {"p": "M326.1,114.4 L330.0,104.0 L318.0,48.0 L313.7,46.2 L272.8,79.9 L277.4,102.8 L326.1,114.4Z", "b": 0.122, "n": 33900}, {"p": "M150.0,121.0 L177.6,104.0 L172.0,69.3 L150.8,65.2 L129.5,85.0 L125.5,101.6 L129.0,112.6 L150.0,121.0Z", "b": 0.383, "n": 30500}, {"p": "M188.1,54.7 L172.0,69.3 L177.6,104.0 L203.5,116.4 L220.6,108.5 L230.2,68.4 L188.1,54.7Z", "b": 0.309, "n": 31000}, {"p": "M220.6,108.5 L256.9,128.3 L277.4,102.8 L272.8,79.9 L239.1,63.0 L230.2,68.4 L220.6,108.5Z", "b": 0.221, "n": 26700}, {"p": "M277.4,102.8 L256.9,128.3 L258.8,138.4 L290.3,154.9 L312.5,150.6 L326.1,114.4 L277.4,102.8Z", "b": 0.155, "n": 25000}, {"p": "M117.3,167.2 L156.5,157.9 L150.0,121.0 L129.0,112.6 L103.0,135.5 L117.3,167.2Z", "b": 0.372, "n": 27600}, {"p": "M203.5,116.4 L177.6,104.0 L150.0,121.0 L156.5,157.9 L166.8,165.3 L199.3,151.2 L203.5,116.4Z", "b": 0.32, "n": 27300}, {"p": "M203.5,116.4 L199.3,151.2 L222.1,168.3 L240.6,164.0 L258.8,138.4 L256.9,128.3 L220.6,108.5 L203.5,116.4Z", "b": 0.276, "n": 23100}, {"p": "M273.4,208.8 L290.3,154.9 L258.8,138.4 L240.6,164.0 L273.4,208.8Z", "b": 0.121, "n": 21000}, {"p": "M117.3,167.2 L103.0,135.5 L93.7,133.7 L80.8,137.7 L59.4,201.8 L64.0,206.0 L95.8,212.0 L117.3,167.2Z", "b": 0.381, "n": 37300}, {"p": "M14.6,123.0 L24.0,170.0 L59.4,201.8 L80.8,137.7 L47.8,123.0 L14.6,123.0Z", "b": 0.397, "n": 46100}, {"p": "M166.8,165.3 L156.5,157.9 L117.3,167.2 L95.8,212.0 L128.0,218.0 L169.9,209.2 L166.8,165.3Z", "b": 0.303, "n": 29200}, {"p": "M222.1,168.3 L199.3,151.2 L166.8,165.3 L169.9,209.2 L190.0,205.0 L210.8,207.6 L222.1,168.3Z", "b": 0.256, "n": 26200}, {"p": "M273.4,208.8 L240.6,164.0 L222.1,168.3 L210.8,207.6 L262.0,214.0 L273.7,210.5 L273.4,208.8Z", "b": 0.195, "n": 27400}, {"p": "M290.3,154.9 L273.4,208.8 L273.7,210.5 L322.0,196.0 L312.0,152.0 L312.5,150.6 L290.3,154.9Z", "b": 0.121, "n": 19300}], "maps": {"A": [{"cells": [0, 2, 5, 20, 21], "out": "M18.0,40.0 L15.9,64.1 L12.0,110.0 L14.6,123.0 L24.0,170.0 L59.4,201.8 L64.0,206.0 L95.8,212.0 L117.3,167.2 L103.0,135.5 L93.7,133.7 L86.0,102.9 L75.1,98.7 L70.9,85.3 L83.8,73.8 L62.2,14.2 L60.0,14.0 L18.0,40.0Z", "lx": 51.3, "ly": 116.5, "blue": 0.6331, "pop": 256400}, {"cells": [1, 7, 8, 9, 10, 11], "out": "M239.1,63.0 L272.8,79.9 L277.4,102.8 L326.1,114.4 L330.0,104.0 L318.0,48.0 L313.7,46.2 L262.0,24.0 L249.3,21.5 L190.0,10.0 L186.5,10.7 L130.0,22.0 L121.3,21.0 L110.7,19.8 L62.2,14.2 L83.8,73.8 L94.6,76.3 L107.8,65.7 L129.5,85.0 L150.8,65.2 L172.0,69.3 L188.1,54.7 L230.2,68.4 L239.1,63.0Z", "lx": 260.6, "ly": 58.8, "blue": 0.4836, "pop": 243000}, {"cells": [3, 4, 6, 12, 16], "out": "M107.8,65.7 L94.6,76.3 L83.8,73.8 L70.9,85.3 L75.1,98.7 L86.0,102.9 L93.7,133.7 L103.0,135.5 L117.3,167.2 L156.5,157.9 L150.0,121.0 L177.6,104.0 L172.0,69.3 L150.8,65.2 L129.5,85.0 L107.8,65.7Z", "lx": 126.1, "ly": 112.5, "blue": 0.6553, "pop": 243100}, {"cells": [13, 14, 15, 17, 18, 19, 22, 23, 24, 25], "out": "M150.0,121.0 L156.5,157.9 L117.3,167.2 L95.8,212.0 L128.0,218.0 L169.9,209.2 L190.0,205.0 L210.8,207.6 L262.0,214.0 L273.7,210.5 L322.0,196.0 L312.0,152.0 L312.5,150.6 L326.1,114.4 L277.4,102.8 L272.8,79.9 L239.1,63.0 L230.2,68.4 L188.1,54.7 L172.0,69.3 L177.6,104.0 L150.0,121.0Z", "lx": 235.3, "ly": 135.8, "blue": 0.235, "pop": 256200}], "B": [{"cells": [0, 2, 5, 20, 21], "out": "M18.0,40.0 L15.9,64.1 L12.0,110.0 L14.6,123.0 L24.0,170.0 L59.4,201.8 L64.0,206.0 L95.8,212.0 L117.3,167.2 L103.0,135.5 L93.7,133.7 L86.0,102.9 L75.1,98.7 L70.9,85.3 L83.8,73.8 L62.2,14.2 L60.0,14.0 L18.0,40.0Z", "lx": 51.3, "ly": 116.5, "blue": 0.6331, "pop": 256400}, {"cells": [1, 4, 7, 8, 12], "out": "M188.1,54.7 L186.5,10.7 L130.0,22.0 L121.3,21.0 L110.7,19.8 L62.2,14.2 L83.8,73.8 L94.6,76.3 L99.3,93.6 L125.5,101.6 L129.0,112.6 L150.0,121.0 L177.6,104.0 L172.0,69.3 L188.1,54.7Z", "lx": 129.8, "ly": 62.0, "blue": 0.6392, "pop": 243300}, {"cells": [3, 6, 16, 17, 18, 22, 23], "out": "M83.8,73.8 L70.9,85.3 L75.1,98.7 L86.0,102.9 L93.7,133.7 L103.0,135.5 L117.3,167.2 L95.8,212.0 L128.0,218.0 L169.9,209.2 L190.0,205.0 L210.8,207.6 L222.1,168.3 L240.6,164.0 L258.8,138.4 L256.9,128.3 L220.6,108.5 L203.5,116.4 L177.6,104.0 L150.0,121.0 L129.0,112.6 L125.5,101.6 L99.3,93.6 L94.6,76.3 L83.8,73.8Z", "lx": 179.9, "ly": 151.2, "blue": 0.5265, "pop": 256400}, {"cells": [9, 10, 11, 13, 14, 15, 19, 24, 25], "out": "M330.0,104.0 L318.0,48.0 L313.7,46.2 L262.0,24.0 L249.3,21.5 L190.0,10.0 L186.5,10.7 L188.1,54.7 L172.0,69.3 L177.6,104.0 L203.5,116.4 L220.6,108.5 L256.9,128.3 L258.8,138.4 L240.6,164.0 L222.1,168.3 L210.8,207.6 L262.0,214.0 L273.7,210.5 L322.0,196.0 L312.0,152.0 L312.5,150.6 L326.1,114.4 L330.0,104.0Z", "lx": 276.6, "ly": 111.4, "blue": 0.1917, "pop": 242600}], "C": [{"cells": [0, 2, 3, 6], "out": "M18.0,40.0 L15.9,64.1 L12.0,110.0 L14.6,123.0 L47.8,123.0 L75.1,98.7 L86.0,102.9 L93.7,133.7 L103.0,135.5 L129.0,112.6 L125.5,101.6 L99.3,93.6 L94.6,76.3 L83.8,73.8 L62.2,14.2 L60.0,14.0 L18.0,40.0Z", "lx": 52.1, "ly": 75.1, "blue": 0.7441, "pop": 243000}, {"cells": [1, 4, 12, 13, 14, 18, 24], "out": "M99.3,93.6 L125.5,101.6 L129.0,112.6 L150.0,121.0 L177.6,104.0 L203.5,116.4 L199.3,151.2 L222.1,168.3 L210.8,207.6 L262.0,214.0 L273.7,210.5 L273.4,208.8 L240.6,164.0 L258.8,138.4 L256.9,128.3 L277.4,102.8 L272.8,79.9 L239.1,63.0 L230.2,68.4 L188.1,54.7 L172.0,69.3 L150.8,65.2 L129.5,85.0 L107.8,65.7 L110.7,19.8 L62.2,14.2 L83.8,73.8 L94.6,76.3 L99.3,93.6Z", "lx": 233.7, "ly": 114.5, "blue": 0.4845, "pop": 254700}, {"cells": [5, 16, 17, 20, 21, 22, 23], "out": "M47.8,123.0 L14.6,123.0 L24.0,170.0 L59.4,201.8 L64.0,206.0 L95.8,212.0 L128.0,218.0 L169.9,209.2 L190.0,205.0 L210.8,207.6 L222.1,168.3 L199.3,151.2 L203.5,116.4 L177.6,104.0 L150.0,121.0 L129.0,112.6 L103.0,135.5 L93.7,133.7 L86.0,102.9 L75.1,98.7 L47.8,123.0Z", "lx": 116.3, "ly": 159.8, "blue": 0.4465, "pop": 246700}, {"cells": [7, 8, 9, 10, 11, 15, 19, 25], "out": "M272.8,79.9 L277.4,102.8 L256.9,128.3 L258.8,138.4 L240.6,164.0 L273.4,208.8 L273.7,210.5 L322.0,196.0 L312.0,152.0 L312.5,150.6 L326.1,114.4 L330.0,104.0 L318.0,48.0 L313.7,46.2 L262.0,24.0 L249.3,21.5 L190.0,10.0 L186.5,10.7 L130.0,22.0 L121.3,21.0 L110.7,19.8 L107.8,65.7 L129.5,85.0 L150.8,65.2 L172.0,69.3 L188.1,54.7 L230.2,68.4 L239.1,63.0 L272.8,79.9Z", "lx": 300.1, "ly": 109.2, "blue": 0.3342, "pop": 254300}]}, "T": 249675};
+  var NS='http://www.w3.org/2000/svg', svg=document.getElementById('hmSvg');
+  function mix(b){var t=b,r=0+(106-0)*t,g=137+(44-137)*t,bl=123+(145-123)*t;
+    return 'rgb('+Math.round(255-(255-r)*.78)+','+Math.round(255-(255-g)*.78)+','+Math.round(255-(255-bl)*.78)+')';}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function fmt(n){return n.toLocaleString('en-US');}
+  var KEYS=[null,'A','B','C'];
+  var CAP=[
+    'A made-up state of about one million people, split into 26 blocks. Dense towns are small blocks on the left. The thinly populated countryside is made of large blocks. Party P voters are concentrated in the towns and Party T voters are spread across the countryside. Overall the two sides split the votes evenly, 50–50.',
+    'The state elects four members, so each seat must hold about 250,000 people, give or take 3 percent. That is why the town seats are small in area and the countryside seats are large. Map 1 is a fair map: contiguous, compact seats of equal population. Party P wins two and Party T wins two, matching the votes.',
+    'Map 2 is drawn for Party P. Every seat still holds about 250,000 people and is contiguous. But Party T’s voters are packed into one seat that Party T wins with about 81 percent, and the rest are drawn so Party P edges ahead in three. Party P wins three of four seats on half the votes.',
+    'Map 3 is drawn for Party T. Same people, same blocks, equal populations. Party P’s town voters are packed into one seat that Party P wins with about 74 percent, and the rest are drawn so Party T wins the other three, one by only about three points. Party T wins three of four seats on half the votes.'
+  ];
+  var LAB=['Draw a fair map','Draw it for Party P','Draw it for Party T','Start over'];
+  var TAG=['The blocks, shaded by Party P–Party T lean','Map 1: fair','Map 2: drawn for Party P','Map 3: drawn for Party T'];
+  var step=0, reserved=0;
+  function draw(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    svg.appendChild(el('rect',{width:340,height:232,fill:'#f1efe9'}));
+    D.blocks.forEach(function(b){svg.appendChild(el('path',{d:b.p,fill:mix(b.b),stroke:'#fff','stroke-width':step===0?1:.7}));});
+    var tagt=el('text',{x:8,y:226,'class':'hm-tag'});tagt.textContent=TAG[step];svg.appendChild(tagt);
+    var key=KEYS[step], seats=key?D.maps[key]:null, bw=0;
+    if(seats){
+      seats.forEach(function(s,i){
+        var win=s.blue>=.5; if(win)bw++;
+        var isEl=(step===4&&(i===0||i===3)), on=(step===4&&i===(reserved?3:0));
+        svg.appendChild(el('path',{d:s.out,fill:isEl?'rgba(212,175,55,'+(on?'.35':'.12')+')':'none',stroke:on?'#d4af37':'#111','stroke-width':on?4.2:3,'stroke-linejoin':'round'}));
+      });
+      seats.forEach(function(s,i){
+        var win=s.blue>=.5;
+        svg.appendChild(el('circle',{cx:s.lx,cy:s.ly-4,r:10,fill:win?'#6a2c91':'#00897b',stroke:'#fff','stroke-width':1.5}));
+        var l=el('text',{x:s.lx,y:s.ly,'text-anchor':'middle','class':'hm-lab',fill:'#fff'});l.textContent=win?'P':'T';svg.appendChild(l);
+        var t=el('text',{x:s.lx,y:s.ly+16,'text-anchor':'middle','class':'hm-sub'});t.textContent=Math.round(s.blue*100)+'–'+(100-Math.round(s.blue*100));svg.appendChild(t);
+        if(step===4&&(i===0||i===3)){var on2=(i===(reserved?3:0));var g=el('text',{x:s.lx,y:s.ly+28,'text-anchor':'middle','class':'hm-sub'});g.textContent=on2?'SC reserved':'eligible';svg.appendChild(g);}
+      });
+    }
+    tally(seats?bw:null);
+    var pp=document.getElementById('hmPops');
+    if(seats){pp.style.display='';pp.innerHTML='<b>Population per seat:</b> '+seats.map(function(s){return fmt(s.pop);}).join(' · ')+' <span style="color:#555">(average '+fmt(D.T)+')</span>';}
+    else pp.style.display='none';
+  }
+  function tally(bw){
+    var t=document.getElementById('hmTally');
+    if(bw===null){t.innerHTML='<div><b style="color:#6a2c91">50%</b>Party P votes</div><div><b style="color:#00897b">50%</b>Party T votes</div>';return;}
+    t.innerHTML='<div><b style="color:#6a2c91">'+bw+' of 4</b>Party P seats ('+bw*25+'%)</div><div><b style="color:#00897b">'+(4-bw)+' of 4</b>Party T seats ('+(4-bw)*25+'%)</div><div><b>50 / 50</b>P / T votes (fixed)</div>';
+  }
+  function render(){
+    draw();
+    document.getElementById('hmCap').textContent=CAP[step];
+    document.getElementById('hmNext').textContent=LAB[step];
+    Array.prototype.forEach.call(document.querySelectorAll('.hmap-chip'),function(c){c.setAttribute('aria-pressed',String(Number(c.dataset.step)===step));});
+  }
+  document.getElementById('hmNext').addEventListener('click',function(){ step=(step+1)%4;reserved=0;render(); });
+  document.getElementById('hmStage').addEventListener('click',function(){ step=(step+1)%4;reserved=0;render(); });
+  document.getElementById('hmStage').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});
+  Array.prototype.forEach.call(document.querySelectorAll('.hmap-chip'),function(c){c.addEventListener('click',function(){step=Number(c.dataset.step);reserved=0;render();});});
+  render();
+})();
+
+
+    /* ══ BACK TO PART — only for readers who tapped a Part link from another Part ══ */
+    const SERIES_PARTS = {
+        'uscongress-count.html':   { part: 'Part I',   title: 'The Count' },
+        'uscongress-map.html':     { part: 'Part II',  title: 'The Map' },
+        'india-delimitation-process.html': { part: 'Part III', title: 'India\'s Delimitation' },
+        'india-delimitation-map.html':          { part: 'Part IV',  title: 'Delimitation and Gerrymandering' }
+    };
+    (function() {
+        let from = '', t = '';
+        try {
+            const q = new URLSearchParams(window.location.search);
+            from = q.get('from') || ''; t = (q.get('t') || '').replace(/[^a-z0-9]/g, '');
+        } catch(e) {}
+        if (!Object.prototype.hasOwnProperty.call(SERIES_PARTS, from) || from === CURRENT_FILENAME) return;
+        const p = SERIES_PARTS[from];
+        document.getElementById('backLabel').textContent = 'Back to ' + p.part + ' (' + p.title + ')';
+        document.getElementById('backBar').classList.add('show');
+        document.body.classList.add('has-back');
+        window.__backTo = { from: from, t: t };
+    })();
+    function goBackToPart() {
+        const b = window.__backTo; if (!b) return;
+        let ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).pathname : ''; } catch(e) {}
+        if (ref.endsWith('/' + b.from) && window.history.length > 1) { window.history.back(); return; }
+        window.location.href = b.from + (b.t ? '#' + b.t : '');
+    }
+    /* Part links carry where the reader came from, and which tab */
+    document.querySelectorAll('a.part-link').forEach(a => {
+        a.addEventListener('click', function() {
+            const act = document.querySelector('.tab-content.active');
+            const base = this.getAttribute('href').split('?')[0];
+            this.href = base + '?from=' + encodeURIComponent(CURRENT_FILENAME) + '&t=' + (act ? act.id : 'overview');
+        });
+    });
+
+    /* ══ MATH BOX CLOSE — collapses the box and lands the reader just below it, ready to keep reading ══ */
+    function closeMath(btn) {
+        const d = btn.closest('details');
+        if (!d) return;
+        d.open = false;
+        const hdr = document.querySelector('header');
+        const off = (hdr ? hdr.offsetHeight : 0) + 16;
+        const top = d.getBoundingClientRect().top + window.pageYOffset - off;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'auto' });
+    }
+
+    /* ══ CITE THIS PAGE ══ */
+    function copyCitation() {
+        const text = document.getElementById('citation-text').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const confirm = document.getElementById('cite-confirm');
+            confirm.style.display = 'inline';
+            setTimeout(() => { confirm.style.display = 'none'; }, 2000);
+        }).catch(() => {});
+    }
+
+    /* ══ SHARE ══ */
+    async function handleShare() {
+        const shareData = { title: ARTICLE_NAME, url: ARTICLE_URL };
+        if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+            try { await navigator.share(shareData); return; } catch(e) {}
+        }
+        try {
+            await navigator.clipboard.writeText(ARTICLE_URL);
+            const t = document.getElementById('shareToast');
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2200);
+        } catch(e) {}
+    }
+
+    /* ══ MODALS ══ */
+    function openModal(id)  { document.getElementById(id).style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+
+    /* ══ SUBSCRIBE ══ */
+    async function submitSubscribe() {
+        const email  = document.getElementById('sub-email').value.trim();
+        const name   = document.getElementById('sub-name').value.trim();
+        const status = document.getElementById('sub-status');
+        if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Subscribed. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ FEEDBACK ══ */
+    async function submitFeedback() {
+        const message = document.getElementById('feedback-message').value.trim();
+        const name    = document.getElementById('feedback-name').value.trim();
+        const email   = document.getElementById('feedback-email').value.trim();
+        const status  = document.getElementById('feedback-status');
+        if (!message) { status.textContent = 'Please enter your feedback.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'feedback', article: ARTICLE_NAME, name, email, message }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Feedback received. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ RATING ══ */
+    let selectedStars = 0;
+    function setStars(n) {
+        selectedStars = n;
+        document.querySelectorAll('.star-btn').forEach((s,i) => { s.classList.toggle('active', i < n); });
+        document.getElementById('rate-submit').disabled = false;
+    }
+    async function submitRating() {
+        const comment = document.getElementById('rate-comment').value.trim();
+        const name    = document.getElementById('rate-name').value.trim();
+        const status  = document.getElementById('rate-status');
+        if (!selectedStars) { status.textContent = 'Please select a rating.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'rate', article: ARTICLE_NAME, stars: selectedStars, comment, name }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Rating submitted. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+</script>
+</body>
+</html>
