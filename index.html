@@ -65,13 +65,13 @@
   --ink:        #1a1a1a;
   --ink-soft:   #4a4642;
   --line:       #d8d3c6;
-  --hero-bg:    #1a1a1a;
-  --hero-text:  #ffffff;
-  --hero-sub:   #8a9ba8;
-  --hero-accent:#D4AF37;
-  --hero-rule:  none;
-  --topbar-bg:  #1a1a1a;
-  --topbar-text:#ffffff;
+  --hero-bg:    #f7f5f0;
+  --hero-text:  #1a1a1a;
+  --hero-sub:   #4a4642;
+  --hero-accent:#9a7a12;
+  --hero-rule:  1px solid #d8d3c6;
+  --topbar-bg:  #efece4;
+  --topbar-text:#1a1a1a;
   --desk-strip: #f7f5f0;
   --desk-text:  #1a1a1a;
   --desk-eyebrow-default: #999;
@@ -271,6 +271,28 @@
 }
 @media (max-width: 540px) {.hero h1 { font-size: 34px; }.top-bar-links a:not(.btn-contact-bar) { display: none; }.theme-toggle { gap: 2px; }.theme-btn { padding: 5px 8px; font-size: 9px; letter-spacing: 0; }.contact-panel { padding: 28px 20px; }
 }
+
+/* Light theme: fully light hero and top bar */
+[data-theme="B"] .hero-wrap { border-bottom: 1px solid #d8d3c6; }
+[data-theme="B"] .top-bar { border-bottom: 1px solid #d8d3c6; }
+[data-theme="B"] .top-bar-links a { color: #6b665e; }
+[data-theme="B"] .top-bar-links a:hover { color: #1a1a1a; }
+[data-theme="B"] .theme-toggle { border-color: #cfc9ba; }
+[data-theme="B"] .theme-btn { color: #6b665e; }
+[data-theme="B"] .theme-btn.active { background: var(--gold); color: #000; }
+[data-theme="B"] .theme-btn:hover:not(.active) { color: #1a1a1a; }
+[data-theme="B"] .hero-kicker, [data-theme="B"] .hero-right-label { color: #8a6d10; }
+[data-theme="B"] .hero-sub strong { color: #1a1a1a; }
+[data-theme="B"] .hero-right { background: #fff; border: 1px solid #d8d3c6; border-left: 3px solid var(--gold); }
+[data-theme="B"] .credential { border-bottom-color: #e4dfd2; }
+[data-theme="B"] .credential-role { color: #1a1a1a; }
+[data-theme="B"] .credential-org { color: #8a6d10; }
+[data-theme="B"] .credential-detail { color: #5f5a52; }
+[data-theme="B"] .hero-location { color: #6b665e; border-top-color: #e4dfd2; }
+[data-theme="B"] .btn-contact-hero { border: 1.5px solid #1a1a1a; color: #1a1a1a; }
+[data-theme="B"] .btn-contact-hero:hover { background: #1a1a1a; color: #fff; }
+[data-theme="B"] .btn-pill { color: #8a6d10; border-color: #b8962e; }
+[data-theme="B"] .btn-pill:hover { background: var(--gold); color: #1a1a1a; }
 </style>
 </head>
 <body>
