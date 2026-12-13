@@ -351,10 +351,10 @@
         .term{background:none;border:0;border-bottom:1px dotted #D4AF37;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer}
         .term:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
         .term[aria-expanded="true"]{background:#fbf3d6}
-        .note{display:none;margin:4px 0 22px;padding:6px 16px 14px;background:#f8f6f0;border-left:3px solid #D4AF37;font-size:.95em}
-        .note.open{display:block}
-        .note p{margin:.7em 0}
-        .note a{color:inherit;text-decoration:underline;text-decoration-color:#D4AF37}
+        .tapnote{display:none;margin:4px 0 22px;padding:6px 16px 14px;background:#f8f6f0;border-left:3px solid #D4AF37;font-size:.95em}
+        .tapnote.open{display:block}
+        .tapnote p{margin:.7em 0}
+        .tapnote a{color:inherit;text-decoration:underline;text-decoration-color:#D4AF37}
         .note-close{display:inline-block;margin-top:6px;background:#fff;border:1px solid #D4AF37;color:#1a1a1a;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;padding:9px 14px;cursor:pointer}
         .acc-body .note-close{margin:4px 0 14px}
         .data-note{font-size:.92em;border-left:3px solid #C9A227;padding:6px 0 6px 14px;opacity:.9}
@@ -524,7 +524,7 @@
 
         <p>The Upaniṣads, the philosophical heart of the Vedas, ask what all this ritual is for. Their answer is <button type="button" class="term" aria-expanded="false" aria-controls="n-brahman" onclick="openNote(this)">Brahman</button>, the one reality underlying everything, and mokṣa, the freedom that comes from knowing it. A havan, a fast, and a lamp lit before the household shrine were meant as steps toward that understanding, which is why a family that keeps the practice but loses the purpose has kept the road and forgotten the destination.</p>
 
-        <div class="note" id="n-brahman" role="region">
+        <div class="tapnote" id="n-brahman" role="region">
             <p><strong>Brahman and mokṣa.</strong> In the Upaniṣads, Brahman is the one reality that underlies and sustains everything, and mokṣa is liberation, freedom from the cycle of birth and death through knowing that reality. The schools of Vedānta explain the relationship between the individual self and Brahman differently: Advaita, associated with Śaṅkara, holds that they are ultimately one; Viśiṣṭādvaita holds that the self is part of Brahman yet distinct from it; and Dvaita holds that they are eternally different. All of them treat knowledge, devotion, or both as the way, and many Hindu families follow devotional traditions that place bhakti at the center.</p><p>The Gītā brings this idea into ritual itself. In <a href="https://www.holy-bhagavad-gita.org/chapter/4/verse/24/" target="_blank" rel="noopener">Gītā 4.24</a>, the ladle, the offering, the fire, and the one who offers are all described as Brahman, so that the sacrifice becomes an act of seeing the one reality in everything. For a child, you might say that Brahman is the one great reality behind everything we see, and mokṣa is finally knowing that and feeling free.</p>
             <button type="button" class="note-close" onclick="closeNote('n-brahman')">Close and keep reading &darr;</button>
         </div>
@@ -643,15 +643,15 @@
 
         <p>Many parents will answer all of this with a fair question: we are teaching our children to be good human beings, so isn’t that enough? Raising honest, compassionate, and responsible children is an admirable objective, and no parent should apologize for it. But it leaves another question unanswered. A child can grow up to be an excellent human being without knowing anything about Hinduism, so how will that child, on becoming a parent, teach it to his or her own children? The survival of a value system and the survival of the civilization that nurtured it are two distinct questions, and both deserve our attention.</p>
         <p>Sanātana Dharma offers more than festivals and ceremonies. Dharma is a way of deciding what is right when interest and responsibility pull apart, Karma teaches accountability, <button type="button" class="term" aria-expanded="false" aria-controls="n-karmayoga" onclick="openNote(this)">Karma Yoga</button> teaches effort without being consumed by outcomes, and <button type="button" class="term" aria-expanded="false" aria-controls="n-viveka" onclick="openNote(this)">Viveka</button> sharpens discernment in an age of misinformation. Sevā, Aparigraha, and Ahiṃsā answer the pressures of comparison and consumerism with service, restraint, and compassion, while the <button type="button" class="term" aria-expanded="false" aria-controls="n-purusartha" onclick="openNote(this)">Puruṣārthas</button> offer a fuller measure of success than career and wealth alone.</p>
-        <div class="note" id="n-karmayoga" role="region">
+        <div class="tapnote" id="n-karmayoga" role="region">
             <p><strong>Karma Yoga.</strong> In <a href="https://holy-bhagavad-gita.org/chapter/2/verse/47" target="_blank" rel="noopener">Gītā 2.47</a>, Kṛṣṇa tells Arjuna that his right is to action alone and never to its fruits. Karma Yoga is the discipline of acting with full effort while not being ruled by the outcome. It is a practical idea for a child facing exams and comparison: do the work well, and do not let a result define your worth. How this fits with the law of karma and with free will is explained differently in different traditions.</p>
             <button type="button" class="note-close" onclick="closeNote('n-karmayoga')">Close and keep reading &darr;</button>
         </div>
-        <div class="note" id="n-viveka" role="region">
+        <div class="tapnote" id="n-viveka" role="region">
             <p><strong>Viveka.</strong> Viveka means discernment, the ability to tell what is lasting from what is passing, or the real from the merely apparent. It is a central virtue in Vedānta, and it is exactly what a teenager exercises when she asks “why?” Teaching it is not a matter of handing over answers but of showing how to weigh them, which is why a child who has learned Viveka is better protected in an age of misinformation than one who has only been told what to believe.</p>
             <button type="button" class="note-close" onclick="closeNote('n-viveka')">Close and keep reading &darr;</button>
         </div>
-        <div class="note" id="n-purusartha" role="region">
+        <div class="tapnote" id="n-purusartha" role="region">
             <p><strong>The Puruṣārthas.</strong> Puruṣārtha means “a human aim,” and the classical list has four: dharma (right conduct and duty), artha (material security), kāma (legitimate desire and enjoyment), and mokṣa (liberation). The tradition does not ask us to renounce the first three; it asks us to pursue them within dharma and with mokṣa in view. That is why it offers a fuller measure of success than career and wealth alone, and why a parent can answer the question “what is a good life?” from within the tradition. Teachers and schools weigh the four aims differently, but the list itself is common ground.</p>
             <button type="button" class="note-close" onclick="closeNote('n-purusartha')">Close and keep reading &darr;</button>
         </div>
@@ -704,15 +704,15 @@
         </div>
 
         <p>Never ask a child to participate in a festival, fast, or daily observance without pairing it with one clear, truthful explanation of its underlying principle. Lighting a dīpa can be understood as a visual reminder that clarity and knowledge (jñāna) dispel ignorance, and that one flame can light many others without diminishing itself. Namaste and touching elders’ feet can be understood not as blind hierarchy but as a deliberate practice in humility, recognizing the shared divine spark (Ātman) in another person and honoring accumulated life experience. Fasting (upavāsa), from upa (near) and vāsa (dwelling), is traditionally understood as drawing near to the divine, and in practice it uses voluntary restraint over sensory impulses to build mental discipline and gratitude for sustenance. Families and traditions explain these practices in different ways, so offer the explanation your own tradition gives. The <button type="button" class="term" aria-expanded="false" aria-controls="n-coconut" onclick="openNote(this)">coconut</button> at the temple, the <button type="button" class="term" aria-expanded="false" aria-controls="n-akshata" onclick="openNote(this)">akṣata</button> in the pūjā plate, and the fire of a <button type="button" class="term" aria-expanded="false" aria-controls="n-havan" onclick="openNote(this)">havan</button> all carry explanations that have been handed down in families, and many parents are surprised to find that they can offer those explanations themselves.</p>
-        <div class="note" id="n-coconut" role="region">
+        <div class="tapnote" id="n-coconut" role="region">
             <p><strong>The coconut (nārikela, or śrīphala).</strong> Many families explain that the hard shell stands for the ego and the sweet water inside for the pure self, so that breaking the coconut before the deity expresses surrender. Its three marks are often linked to the three eyes of Śiva, and the coconut is commonly compared to a human head. Some traditions offer it whole and others break it, and the explanations vary between them.</p><p>These are traditional and popular explanations. I have not found a Vedic source for offering the coconut, so it is better to tell children plainly that this is the meaning families have long given it, and not to present it as a verse. For a child you might say: we give God something whole to show that we are giving ourselves, and breaking it reminds us to be less proud.</p>
             <button type="button" class="note-close" onclick="closeNote('n-coconut')">Close and keep reading &darr;</button>
         </div>
-        <div class="note" id="n-akshata" role="region">
+        <div class="tapnote" id="n-akshata" role="region">
             <p><strong>Akṣata (unbroken rice).</strong> The word itself is clear: a-kṣata means “not broken, not damaged,” which is why only whole grains are used, usually tinted with turmeric or kuṅkuma, and offered or sprinkled during pūjā, weddings, and blessings. The usual explanation is that unbroken grains stand for wholeness, completeness, and unbroken prosperity, and rice for fertility and abundance, which is why it is showered on a couple at a wedding.</p><p>For a child you might say: these grains are whole, with nothing missing, and we offer them with the wish that your life and our family stay whole too.</p>
             <button type="button" class="note-close" onclick="closeNote('n-akshata')">Close and keep reading &darr;</button>
         </div>
-        <div class="note" id="n-havan" role="region">
+        <div class="tapnote" id="n-havan" role="region">
             <p><strong>Havan, or homa (the sacred fire).</strong> The Ṛgveda opens with a hymn to Agni, the fire, as the priest and divine messenger of the sacrifice; in the translation of Jamison and Brereton, the first verse (<a href="https://vedisk.sites.ku.dk/?p=192" target="_blank" rel="noopener">Ṛgveda 1.1.1</a>) invokes Agni as the god and priest of the sacrifice, placed at its front. In the Vedic understanding, offerings placed in the fire reach the devas through Agni.</p><p>The Gītā then carries the meaning of the fire inward. In <a href="https://www.holy-bhagavad-gita.org/chapter/4/verse/24/" target="_blank" rel="noopener">Gītā 4.24</a>, the offering, the fire, and the one who offers are all Brahman, which is the verse many families recite before meals. For a child you might say: fire carries what we give upward, and a havan is a way of saying thank you together.</p>
             <button type="button" class="note-close" onclick="closeNote('n-havan')">Close and keep reading &darr;</button>
         </div>
@@ -726,7 +726,7 @@
 
         <p>The Purāṇas are where many of us first met these ideas as children, in the stories of Prahlāda and Dhruva, long before anyone used the word “philosophy”. Across the eighteen <button type="button" class="term" aria-expanded="false" aria-controls="n-purana" onclick="openNote(this)">Mahāpurāṇas</button>, the tradition tells of devotion, courage, and the pull between duty and desire, and a bedtime story with the question “what is this teaching?” is a simple way to restart the habit. It also reminds us that the tradition meant its stories, its rituals, and its philosophy to be understood together.</p>
 
-        <div class="note" id="n-purana" role="region">
+        <div class="tapnote" id="n-purana" role="region">
             <p><strong>The Purāṇas.</strong> The word means “ancient.” Tradition counts eighteen Mahāpurāṇas, the great Purāṇas, along with a further group of Upapurāṇas, and the stories of Prahlāda and Dhruva are told in the Viṣṇu and Bhāgavata Purāṇas. The sixth-century dictionary Amarakośa describes a Purāṇa as dealing with five subjects: creation, re-creation, genealogies, the ages of the Manus, and the histories of dynasties. In practice those subjects occupy only a small part of what the Purāṇas contain, which also includes devotional teaching, ritual instruction, and philosophy.</p><p>Scholars date the major Purāṇas, in their present form, to roughly 400 to 1500 CE, although the tradition regards their material as far older. Further reading: <a href="https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/puranas" target="_blank" rel="noopener">Purāṇas (Encyclopedia.com)</a> and the <a href="https://press-files.anu.edu.au/downloads/press/n8264/html/introduction.xhtml" target="_blank" rel="noopener">introduction to the Viṣṇu Purāṇa (ANU Press)</a>.</p>
             <button type="button" class="note-close" onclick="closeNote('n-purana')">Close and keep reading &darr;</button>
         </div>
@@ -1140,7 +1140,7 @@
         const note = document.getElementById(id);
         if (!note) return;
         const wasOpen = note.classList.contains('open');
-        document.querySelectorAll('.note.open').forEach(function(n){
+        document.querySelectorAll('.tapnote.open').forEach(function(n){
             n.classList.remove('open');
             document.querySelectorAll('[aria-controls="' + n.id + '"]').forEach(function(t){ t.setAttribute('aria-expanded','false'); });
         });
