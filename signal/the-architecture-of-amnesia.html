@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<!-- Edition 33 · built from signal-article-shell-v7.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of Amnesia — The Signal</title>
+
+    <!-- V6 canonical section + tag metadata — stored now, navigation activated when topic pages exist -->
+    <meta name="signal-section" content="history-civilization">
+    <meta name="signal-tags" content="history,india,indic-thought,society">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://anandsinhausa.com/signal/the-architecture-of-amnesia.html">
+    <meta property="og:title" content="We Are Raising Critical Thinkers. Will We Have the Answers?">
+    <meta property="og:description" content="Will our children eventually stop being Hindu if we cannot answer their questions? We need to start preparing ourselves today. Here’s how.">
+    <meta property="og:image" content="https://anandsinhausa.com/signal/assets/the-architecture-of-amnesia-og.jpg">
+    <meta name="description" content="Will our children eventually stop being Hindu if we cannot answer their questions? We need to start preparing ourselves today. Here’s how.">
+    <link rel="canonical" href="https://anandsinhausa.com/signal/the-architecture-of-amnesia.html">
+
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC85E1GR1M"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KC85E1GR1M');</script>
+
+    <style>
+        /* ══ RESET ══ */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{overflow-x:clip;width:100%}
+        body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;
+             color:#222;background:#faf8f4;overflow-x:clip;width:100%;padding-bottom:68px}
+
+        /* ══ HEADER ══ */
+        header{background:#1a1a1a;padding:16px 0 0;position:sticky;top:0;
+               z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+        .header-content{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center}
+        .main-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+                    font-weight:700;letter-spacing:4px;text-transform:uppercase;
+                    color:#ffffff;margin:0}
+        /* v7: masthead row — wordmark is plain text; the All Issues pill is the only link */
+        .mast-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .mast-all{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;
+                  border:1px solid #D4AF37;border-radius:18px;color:#D4AF37;text-decoration:none;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;
+                  letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+        .mast-all:hover{background:#D4AF37;color:#000}
+        .header-article-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);
+                               letter-spacing:0.3px;padding:7px 20px 0;
+                               max-width:1200px;margin:0 auto;
+                               white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+        /* ══ TAB BAR ══ */
+        .tab-container{background:transparent;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+        .tab-container::-webkit-scrollbar{display:none}
+        .overview-active .tab-container{display:none}
+        .overview-active header{padding-bottom:16px}
+        .tabs{display:flex;gap:0;padding:0 14px;flex-wrap:nowrap;
+              max-width:1200px;margin:0 auto;
+              border-bottom:1px solid rgba(255,255,255,0.1)}
+        .tab{padding:10px 20px 9px;color:rgba(255,255,255,0.4);
+             font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+             font-size:10px;font-weight:700;letter-spacing:1px;
+             text-transform:uppercase;white-space:nowrap;cursor:pointer;
+             border-bottom:2px solid transparent;margin-bottom:-1px;
+             transition:color 0.15s,border-color 0.15s;
+             -webkit-tap-highlight-color:transparent}
+        .tab:hover{color:rgba(255,255,255,0.82)}
+        .tab.active{color:#D4AF37;border-bottom-color:#D4AF37}
+
+        /* ══ ARTICLE CONTAINER ══ */
+        .container{max-width:680px;margin:0 auto;padding:40px 20px 60px;background:#ffffff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+
+        /* ══ TYPOGRAPHY ══ */
+        .article-category{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                          color:#999;margin-bottom:20px}
+        .article-parent-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:13px;font-weight:500;color:#999;margin:0 0 6px}
+        h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;
+           font-weight:700;line-height:1.3;margin:0 0 20px;color:#000}
+        .subtitle{font-size:20px;font-style:italic;color:#555;margin-bottom:30px}
+        .article-meta{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#999;margin-bottom:35px;
+                      padding-bottom:25px;border-bottom:1px solid #e5e5e5;
+                      letter-spacing:0.3px}
+        .article-meta .author{color:#666;font-weight:600}
+        p{font-family:Georgia,serif;font-size:18px;line-height:1.7;
+          color:#222;margin-bottom:14px;text-align:left}
+        hr{border:none;border-top:1px solid #e5e5e5;margin:40px 0}
+
+        /* ══ SECTION RULES ══ */
+        .section-rule{display:flex;align-items:center;margin:40px 0 20px}
+        .section-rule-tag{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:20px;font-weight:700;color:#000;
+                          white-space:nowrap;flex-shrink:0}
+        .section-rule-line{flex:1;height:1px;background:#e5e5e5;margin-left:16px}
+        @media(max-width:600px){.section-rule-tag{white-space:normal;
+            max-width:calc(100vw - 48px);line-height:1.25;overflow-wrap:anywhere}}
+
+        /* ══ CALLOUT BOXES ══ */
+        .callout-box{background:#f8f6f0;border-left:3px solid #D4AF37;
+                     padding:20px 25px;margin:30px 0}
+        .callout-box p{margin:0;font-size:18px;font-weight:700;color:#1a1a1a}
+        .callout-box.note p{font-weight:400;font-size:17px;color:#333}
+
+        /* ══ OVERVIEW — READER CHOICE CARDS ══ */
+        .read-choice-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:700;letter-spacing:1.5px;
+                           text-transform:uppercase;color:#999;
+                           margin:30px 0 14px;text-align:center}
+        .read-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+        .read-choice{padding:18px 14px 20px;border:1px solid #e0ddd8;background:#fff;
+                     cursor:pointer;border-radius:3px;display:flex;flex-direction:column;
+                     transition:border-color 0.15s;-webkit-tap-highlight-color:transparent}
+        .read-choice:hover{border-color:#D4AF37}
+        .read-choice-primary{border-color:#D4AF37;background:#fffdf7}
+        .read-choice-time{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:700;letter-spacing:1px;
+                          text-transform:uppercase;color:#D4AF37;margin-bottom:6px}
+        .read-choice-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:16px;font-weight:700;color:#000;
+                          margin-bottom:6px;line-height:1.2}
+        .read-choice-desc{font-family:Georgia,serif;font-size:12px;color:#888;
+                          line-height:1.45;flex:1}
+        .read-choice-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:20px;color:#D4AF37;margin-top:14px}
+
+        /* ══ HERO IMAGE (default OFF — uncomment in article when used) ══ */
+        .article-hero-img{width:100%;height:auto;display:block;margin:0 0 32px;border-radius:2px}
+        .article-hero-caption{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                               font-size:11px;color:#999;text-align:center;
+                               margin:-24px 0 32px;font-style:italic}
+
+        /* ══ INLINE RELATED SIGNAL ══ */
+        .related-signal-inline{border-left:3px solid #D4AF37;padding:10px 16px;
+                                margin:24px 0;background:#faf8f4}
+        .rsi-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:8px;font-weight:800;letter-spacing:2px;
+                   text-transform:uppercase;color:#b8860b;display:block;margin-bottom:4px}
+        .rsi-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:600;color:#1a1a1a;text-decoration:none}
+        .rsi-link:hover{color:#b8860b}
+        .rsi-desc{font-weight:400;color:#666}
+
+        /* ══ WHAT TO REMEMBER ══ */
+        .what-to-remember{background:#f8f6f0;border-left:3px solid #D4AF37;
+                          padding:24px 28px;margin:36px 0}
+        .wtr-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                   font-size:9px;font-weight:800;letter-spacing:2.5px;
+                   text-transform:uppercase;color:#b8860b;margin-bottom:16px}
+        .wtr-list{list-style:none;padding:0;margin:0}
+        .wtr-list li{font-family:Georgia,serif;font-size:16px;color:#333;
+                     line-height:1.65;padding:8px 0;border-bottom:1px solid #e8e4dc;
+                     padding-left:20px;position:relative}
+        .wtr-list li:last-child{border-bottom:none}
+        .wtr-list li::before{content:"—";color:#D4AF37;position:absolute;left:0;font-weight:700}
+
+        /* ══ NEXT-TAB NAV ══ */
+        .next-tab-nav{margin:40px 0 30px;text-align:center;
+                      border-top:1px solid #e5e5e5;padding-top:36px}
+        .next-tab-teaser{font-style:italic;color:#555;font-size:18px;
+                         line-height:1.7;margin-bottom:24px}
+        .next-tab-prompt{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:15px;margin-bottom:20px;color:#444}
+        .next-tab-btn{display:block;width:100%;max-width:420px;margin:0 auto;
+                      padding:16px 30px;background:#D4AF37;color:#000;
+                      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:16px;font-weight:700;border:none;border-radius:4px;
+                      cursor:pointer;transition:opacity 0.2s}
+        .next-tab-btn:hover{opacity:0.85}
+
+        /* ══ ENGAGEMENT BOX ══ */
+        .engagement-box{background:#f8f6f0;border-left:4px solid #D4AF37;
+                        padding:30px;margin:40px 0;text-align:center}
+        .engagement-box h3{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           margin:0 0 8px;color:#000}
+        .engagement-box p{margin-bottom:20px;color:#666}
+        .engagement-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .engagement-btn{display:inline-block;padding:12px 26px;font-weight:bold;
+                        font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                        font-size:14px;border-radius:4px;border:none;cursor:pointer}
+        .engagement-btn.primary{background:#D4AF37;color:#000}
+        .engagement-btn.secondary{background:#2b3e50;color:#fff}
+        .engagement-btn.tertiary{background:#fff;color:#2b3e50;border:1px solid #2b3e50}
+        .engagement-btn:hover{opacity:0.9}
+
+        /* ══ CONTINUE THE ARGUMENT ══ */
+        .continue-argument{margin:40px 0 0;padding-top:36px;border-top:1px solid #e5e5e5}
+        .continue-argument-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                                  font-size:9px;font-weight:800;letter-spacing:2.5px;
+                                  text-transform:uppercase;color:#b8860b;margin-bottom:20px}
+        .ca-item{display:block;text-decoration:none;padding:16px 0;
+                 border-bottom:1px solid #f0ece4;transition:all 0.15s}
+        .ca-item:last-child{border-bottom:none}
+        .ca-item:hover .ca-title{color:#b8860b}
+        .ca-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:16px;font-weight:700;color:#1a1a1a;
+                  margin-bottom:4px;line-height:1.3}
+        .ca-desc{font-family:Georgia,serif;font-size:14px;color:#777;line-height:1.55}
+        .ca-arrow{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;color:#D4AF37;margin-top:6px;display:block;font-weight:700}
+
+        /* ══ CITE THIS PAGE ══ */
+        .cite-this-page{background:#f8f6f0;border:1px solid #e0ddd8;
+                        padding:20px 24px;margin:32px 0}
+        .cite-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:9px;font-weight:800;letter-spacing:2px;
+                    text-transform:uppercase;color:#999;margin-bottom:10px}
+        .cite-text{font-family:Georgia,serif;font-size:14px;color:#333;
+                   line-height:1.6;margin-bottom:14px}
+        .cite-copy-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:11px;font-weight:700;letter-spacing:0.8px;
+                       text-transform:uppercase;color:#2b3e50;
+                       border:1px solid #2b3e50;background:#fff;
+                       padding:7px 16px;cursor:pointer;transition:all 0.15s}
+        .cite-copy-btn:hover{background:#2b3e50;color:#fff}
+        .cite-confirm{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:12px;color:#2a7a2a;margin-left:10px;font-weight:600}
+
+        /* ══ AUTHOR NOTE ══ */
+        .author-note{background:#f5ede0;border:2px solid #D4AF37;
+                     padding:34px 30px;margin:32px 0 0}
+        .author-note-label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:9px;font-weight:800;letter-spacing:2.5px;
+                           text-transform:uppercase;color:#b8860b;margin-bottom:18px}
+        .author-note-text{font-family:Georgia,serif;font-size:16px;
+                          line-height:1.75;color:#333;margin-bottom:14px}
+        .author-note-sig{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;color:#666;margin-top:20px;margin-bottom:24px}
+        .author-note-btn{display:inline-block;padding:13px 34px;background:#2b3e50;
+                         color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                         font-size:13px;font-weight:800;letter-spacing:0.5px;border:none;
+                         border-radius:4px;cursor:pointer;text-transform:uppercase;
+                         transition:opacity 0.2s;text-decoration:none}
+        .author-note-btn:hover{opacity:0.85}
+
+        /* ══ ABOUT AUTHOR ══ */
+        .about-author{border:2px solid #ddd5c4;padding:28px;margin:32px 0}
+        .about-author-rule{display:flex;align-items:center;margin-bottom:18px}
+        .about-author-tag{background:#2b3e50;color:#D4AF37;
+                          font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                          font-size:9px;font-weight:800;letter-spacing:2.5px;
+                          text-transform:uppercase;padding:7px 14px}
+        .about-author-line{flex:1;height:1px;background:#ddd5c4;margin-left:12px}
+        .about-author-name{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:18px;font-weight:800;color:#000;margin-bottom:5px}
+        .about-author-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                            font-size:11px;font-weight:600;letter-spacing:1.5px;
+                            text-transform:uppercase;color:#D4AF37;margin-bottom:16px}
+        .about-author-bio{font-family:Georgia,serif;font-size:15px;
+                          line-height:1.75;color:#444;margin-bottom:12px}
+        .about-author-bio strong{color:#000}
+        .about-author-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+        .about-author-link{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#2b3e50;text-decoration:none;
+                           border:1px solid #2b3e50;padding:7px 14px;transition:all 0.2s}
+        .about-author-link:hover{background:#2b3e50;color:#D4AF37}
+
+        /* ══ ENGAGEMENT BAR v2 ══ */
+        .eng-bar{position:fixed;bottom:0;left:0;right:0;background:#fdf8ee;
+                 border-top:1px solid #e8dfc4;display:flex;align-items:center;
+                 justify-content:space-between;padding:10px 16px;gap:8px;
+                 z-index:500;box-shadow:0 -1px 6px rgba(0,0,0,0.06)}
+        .eng-bar-left{display:flex;align-items:center;gap:7px;flex:1;
+                      overflow-x:auto;scrollbar-width:none}
+        .eng-bar-left::-webkit-scrollbar{display:none}
+        .eng-chip{display:flex;align-items:center;gap:5px;padding:7px 13px;
+                  border-radius:20px;border:1px solid rgba(212,175,55,0.3);
+                  background:#fff;cursor:pointer;transition:background 0.15s;
+                  white-space:nowrap;flex-shrink:0;
+                  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                  font-size:13px;font-weight:500;color:#333;text-decoration:none}
+        .eng-chip:hover{background:#faf6ed}
+        .eng-subscribe{display:flex;align-items:center;padding:8px 18px;
+                       border-radius:20px;background:#D4AF37;border:none;
+                       cursor:pointer;transition:background 0.15s;white-space:nowrap;
+                       flex-shrink:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                       font-size:13px;font-weight:700;color:#1a1a1a}
+        .eng-subscribe:hover{background:#c9a227}
+        @media(max-width:380px){.eng-chip{padding:7px 9px;font-size:11px}
+            .eng-subscribe{padding:8px 12px}}
+
+        /* ══ FOOTER ══ */
+        footer{background:#faf8f4;padding:28px 20px 24px;
+               max-width:680px;margin:0 auto}
+        .footer-copy{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:13px;color:#888;margin-bottom:8px}
+        .footer-copy a{color:#888;text-decoration:none}
+        .footer-tags{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:11px;color:#bbb;letter-spacing:0.3px}
+        .topic-tag{display:inline-block;margin-right:8px;cursor:default}
+
+        /* ══ SHARE TOAST ══ */
+        #shareToast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+                    background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;
+                    font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                    font-size:13px;font-weight:500;z-index:600;opacity:0;
+                    transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+
+        /* ══ MODALS ══ */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);
+                       z-index:999;align-items:center;justify-content:center;padding:20px}
+        .modal-box{background:#fff;max-width:480px;width:100%;padding:36px;position:relative}
+        .modal-close{position:absolute;top:16px;right:16px;background:none;
+                     border:none;font-size:20px;cursor:pointer;color:#999}
+        .modal-title{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                     font-size:16px;font-weight:800;letter-spacing:1px;
+                     text-transform:uppercase;color:#000;margin-bottom:20px}
+        .modal-field{margin-bottom:16px}
+        .modal-field label{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                           font-size:11px;font-weight:700;letter-spacing:1px;
+                           text-transform:uppercase;color:#666;margin-bottom:6px}
+        .modal-field input,.modal-field textarea{width:100%;padding:10px 12px;
+                                                  border:1px solid #ccc;
+                                                  font-family:Georgia,serif;
+                                                  font-size:16px;color:#222}
+        .modal-field textarea{height:100px;resize:vertical}
+        .modal-submit{width:100%;padding:13px;background:#D4AF37;color:#000;
+                      border:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:14px;font-weight:800;letter-spacing:0.5px;
+                      text-transform:uppercase;cursor:pointer;margin-top:8px;
+                      transition:opacity 0.2s}
+        .modal-submit:hover{opacity:0.85}
+        .modal-status{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+                      font-size:13px;margin-top:10px;min-height:20px}
+        .star-row{display:flex;gap:8px;margin-bottom:16px}
+        .star-btn{font-size:28px;background:none;border:none;cursor:pointer;
+                  color:#e0d8cc;transition:color 0.15s;line-height:1}
+        .star-btn.active{color:#D4AF37}
+
+        /* ══ RESPONSIVE ══ */
+        @media(max-width:768px){body{font-size:16px}h2{font-size:26px}
+            .main-title{font-size:22px}.tab{font-size:9px;padding:10px 14px}}
+        @media(max-width:400px){.tab{font-size:8px;padding:8px 10px}}
+
+        /* ══ ACCORDION ══ */
+        .acc{margin:24px 0;border:1px solid #e0ddd8}
+        .acc-trigger{width:100%;text-align:left;background:#f8f6f0;border:0;padding:14px 18px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;color:#1a1a1a;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+        .acc-trigger::after{content:'+';color:#D4AF37;font-size:20px;line-height:1}
+        .acc-trigger.open::after{content:'\2212'}
+        .acc-body{display:none;padding:6px 18px 4px}
+        .acc-body.open{display:block}
+        .modal-field select{width:100%;padding:10px 12px;border:1px solid #ccc;font-size:15px;font-family:inherit;background:#fff}
+        .ask-form{margin:28px 0}
+        .ask-privacy{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#777;margin:0 0 14px}
+        .data-note{font-size:.92em;border-left:3px solid #C9A227;padding:6px 0 6px 14px;opacity:.9}
+.modal-submit:disabled{opacity:.6;cursor:default}
+        </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <!-- v7: wordmark is plain text (no link). The pill is the one deliberate route to the landing page. -->
+        <div class="signal-masthead mast-row">
+            <h1 class="main-title">THE SIGNAL</h1>
+            <a href="https://anandsinhausa.com/signal/" class="mast-all">&lsaquo; All Issues</a>
+        </div>
+    </div>
+    <div class="header-article-title">The Architecture of Amnesia</div>
+    <div class="tab-container">
+        <nav class="tabs">
+            <div class="tab active" data-tab="overview">Overview</div>
+            <div class="tab" data-tab="quickread">Quick Read</div>
+            <div class="tab" data-tab="part1">I &middot; The Gap</div>
+            <div class="tab" data-tab="part2">II &middot; The Rupture</div>
+            <div class="tab" data-tab="part3">III &middot; The Collision</div>
+            <div class="tab" data-tab="part4">IV &middot; The Toolkit</div>
+            <div class="tab" data-tab="ask">Ask Anand</div>
+            <div class="tab" data-tab="sources">Sources</div>
+        </nav>
+    </div>
+</header>
+
+<main class="container"
+      data-section="history-civilization"
+      data-tags="history,india,indic-thought,society">
+
+    <!-- ══ OVERVIEW ══ -->
+    <article id="overview" class="tab-content active">
+        <div class="article-category">History &amp; Civilization</div>
+        <h2>The Architecture of Amnesia</h2>
+        <p class="subtitle"><em>If we do not understand our own religion, what exactly are we passing on to our children?</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Edition <span id="edition-number">33</span></span>&nbsp;&middot;&nbsp;
+            <span>10 min read</span>
+        </div>
+
+        <div class="callout-box note">
+            <p><strong>IN 60 SECONDS</strong><br><br>
+            As a grandfather, I take immense pleasure in watching my grandchildren dress up in traditional Indian clothes, participate enthusiastically in puja, and perform ārati alongside their parents. I see similar enthusiasm in many young Hindu families. We are also raising our children to think critically, question assumptions, and seek explanations, and we take considerable pride in developing those abilities. Today, they join us in puja. Tomorrow, they will ask us why. While we are preparing our children to ask increasingly intelligent questions, are we preparing ourselves to answer them?<br><br>
+            We invest enormous time, effort, and money in our children’s education, yet how much do we invest in understanding the religion, philosophy, and values we expect them to inherit? For generations, Hindu children absorbed much of that knowledge from grandparents, extended families, neighborhood traditions, and festivals, and in urban India and the West much of that supporting environment has weakened. What was once absorbed naturally must now be taught consciously.<br><br>
+            The consequences can unfold within a few generations. The first generation knows why, the second knows how, and the third wonders why it should bother. A religion does not have to be persecuted to disappear from a family; it can simply cease to be taught, while the family continues to call itself Hindu. What happens to the fourth generation?<br><br>
+            Colonial educational policies contributed to the widening separation between formal education and traditional religious knowledge, and changing family structures, migration, and modern lifestyles have compounded it. The responsibility for reversing the drift now rests with us, and it begins with parents educating themselves, even with twenty or thirty minutes a week. The aim is not to make anyone a scholar of Sanātana Dharma, but to give children enough understanding that they keep their faith in it and feel proud to be Hindu.</p>
+        </div>
+
+        <hr>
+
+        <div class="callout-box note">
+            <p><strong>A PERSONAL OFFER FROM THE AUTHOR</strong><br><br>
+            If you have a question about Hinduism that you have been unable to answer for yourself or your children, please ask me. I have the time and the resources to research it and prepare a response for you, free of charge. No question is too elementary, too difficult, or too uncomfortable.</p>
+            <button class="next-tab-btn" onclick="switchToTab('ask')">Ask Anand &rarr;</button>
+        </div>
+
+        <div class="read-choice-label">How would you like to read this?</div>
+        <div class="read-choices">
+            <div class="read-choice read-choice-primary" onclick="switchToTab('quickread')">
+                <div class="read-choice-time">3 min</div>
+                <div class="read-choice-name">Quick Read</div>
+                <div class="read-choice-desc">Conclusions first. What you need to know and do.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+            <div class="read-choice" onclick="switchToTab('part1')">
+                <div class="read-choice-time">10 min</div>
+                <div class="read-choice-name">Full Analysis</div>
+                <div class="read-choice-desc">Four parts: the inheritance gap, how it happened, the questioning collision, and a toolkit for parents.</div>
+                <div class="read-choice-arrow">&rarr;</div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ══ QUICK READ ══ -->
+    <article id="quickread" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>What Are We Passing On?</h2>
+        <p class="subtitle"><em>When one generation loses the ability to explain its traditions, the next may lose the reason to keep them.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>3 min read &nbsp;&middot;&nbsp; Quick Read</span>
+        </div>
+
+        <p>Walk into an Indian household in Mumbai, Troy, or San Jose during a major festival, and the outward forms of Sanātana Dharma look vibrant. Lamps are lit, mantras are chanted, elders are touched on the feet, and families gather around festive meals. Yet ask a straightforward follow-up question at the dinner table, such as why we light a diya before starting an event, what Karma means beyond “what goes around comes around,” or why Hinduism has so many deities instead of one, and the conversation often stalls.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">The Three-Generation Erosion</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>A religion does not have to be persecuted to disappear from a family; it can simply cease to be taught. The first generation knows why. The second generation knows how. The third generation wonders why it should bother, and the fourth may never think to ask. The process is quiet, and it can happen inside families that continue to identify proudly as Hindu.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Why the Old Safety Net Is Gone</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Earlier generations of Hindu children absorbed much of what their parents never formally taught, through grandparents’ stories, festivals shared with extended families, evening prayers, and Indian languages. Today nuclear families, distant grandparents, English-dominant households, and weekend-only exposure leave families in Bengaluru and Noida facing some of the same challenges as those in Detroit and Sydney. Colonial educational policy contributed to the widening separation of ritual from philosophy; after Macaulay’s 1835 Minute on Indian Education, many educated Indians learned Western history and science in the classroom while absorbing their own heritage through imitation at home. That history explains the gap, but it does not relieve us of the task of closing it.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">When Critical Thinking Meets Incomplete Knowledge</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Today, that gap creates an acute collision across generations. Parents raise children to think critically, question assumptions, and demand evidence in school, and then feel blindsided when those same children apply critical scrutiny to household traditions. Without foundational literacy, families usually fall into one of two traps. The first is silent alienation, in which parents answer “Why?” with “Because that is how we have always done it,” prompting analytical teenagers to dismiss the tradition as empty ritual. The second is defensive apologetics, in which parents reach for sweeping claims, such as that every ancient practice was secretly a modern medical or physics breakthrough, without knowing which scripture, if any, actually says it, and the claims collapse the moment a sharp teenager asks for the chapter and verse.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Parents Must Learn First</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Co-learning helps, but waiting for a child’s question is not enough, because many children never ask. Our children cannot inherit knowledge we have never acquired, so the responsibility for preserving Sanātana Dharma begins with the education of the parents. The goal is not scholarship; it is enough understanding that our children keep their faith and feel proud to be Hindu, and even twenty or thirty minutes a week is a meaningful start.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">A Practical Playbook for Busy Parents</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Closing this gap does not require academic fluency in Sanskrit or hours of extra study for working parents. It requires changing how families engage with tradition at home. Four habits make the difference.</p>
+
+        <p>The first habit is to shift from lecturing to co-learning. When your child asks a question you cannot answer, say, “I inherited the habit, not the full explanation—let’s look up the actual text and philosophy together.” Modeling honest curiosity earns far more respect than bluffing.</p>
+
+        <p>The second habit is One Ritual, One Why. Never ask a child to perform a ritual without pairing it with one clear, honest sentence explaining the philosophical idea or human discipline behind it, such as lighting a diya as an offering of light that also symbolizes knowledge dispelling ignorance. It takes one sentence, not a lecture.</p>
+
+        <p>The third habit is to use Itihāsa as an ethical sandbox. Instead of handing down rigid moral rules, read episodes from the Rāmāyaṇa and Mahābhārata as real-world case studies in competing duties, ethical dilemmas, and human consequences. Children remember stories of complex human choices long after they forget rules.</p>
+
+        <p>The fourth habit is to reclaim questioning as Dharmic. Remind young people that Sanātana Dharma is built on rigorous debate, from the Upaniṣads to Arjuna’s questions to Krishna in the Bhagavad Gītā. Asking hard questions is not rebelling against the tradition; it is practicing it.</p>
+
+        <p>Have a question you have always wanted to ask, or one your child has asked that you could not answer? Ask me, and I will research it against credible sources and reply by email. There is no charge, and no question is too basic.</p>
+        <button class="next-tab-btn" onclick="switchToTab('ask')" style="margin-bottom:30px">Have a Question About Hinduism? Ask Anand &rarr;</button>
+
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">The Quick Read gives you the conclusions and the habits. The Full Analysis shows the history behind the gap, why modern skepticism exposes it, and how to close it in a busy household.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: The Full Analysis</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('part1')">Read: The Full Analysis &rarr;</button>
+        </div>
+    </article>
+
+    <!-- ══ PART I ══ -->
+    <article id="part1" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>The Inheritance Gap</h2>
+        <p class="subtitle"><em>How a living philosophical tradition was reduced to unexamined habit, and why the symptoms are increasingly visible in many contemporary Hindu households.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Part I of IV &nbsp;&middot;&nbsp; The Gap</span>
+        </div>
+
+        <p>Across the global Indian diaspora and urban India alike, a quiet paradox defines modern Hindu life. By almost every conventional metric, including educational attainment, professional leadership, family stability, and institutional philanthropy, the community thrives. Yet beneath that outward success lies an acute vulnerability: an entire generation of highly analytical adults and their children are trying to sustain a civilizational tradition thousands of years old using fragmented childhood memories and half-remembered habits.</p>
+
+        <p>The symptoms appear in ordinary moments. A physician in Michigan or a software architect in Bengaluru can dissect clinical trial data or distributed systems architecture with effortless precision. Yet when a fourteen-year-old asks at the dinner table why Hindus revere rivers, observe fasting days, or worship multiple forms of the divine, the same parent hesitates, pivots to cultural nostalgia, or falls back on “Ask your grandparents.”</p>
+
+        <div class="callout-box">
+            <p>Core Diagnosis: Modern Hindu families did not abandon their heritage; they inherited the grammar of action (ritual) without the vocabulary of meaning (philosophy). When outward practice is detached from inner reasoning, tradition becomes fragile the moment it meets sustained questioning.</p>
+        </div>
+
+        <p>In Sanātana Dharma, ritual (karma-kāṇḍa) and philosophical inquiry (jñāna-kāṇḍa) were never meant to operate in isolation. Rituals functioned as embodied reminders, daily, seasonal, and life-stage anchors designed to focus attention on deeper truths about interconnectedness, self-restraint, gratitude, and the nature of consciousness. Without the philosophical framework explaining what those symbols point toward, the ritual loses its referent. What remains is an outer shell: an inherited routine that feels emotionally comforting to older generations who grew up inside a reinforcing cultural environment, but feels arbitrary and opaque to young people raised in an analytical, questioning world.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">What Does the Evidence Tell Us?</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>A Pew Research Center study published in March 2025 found that 99% of adults raised Hindu in India continue to identify as Hindu. In the United States, about eight in ten do, which means nearly one in five American adults raised Hindu no longer identifies as Hindu. Of all American adults raised Hindu, 11% now describe themselves as religiously unaffiliated, 6% as Christian, and 1% as Muslim.</p>
+
+        <p>Affiliation, however, tells us only part of the story. How many of those who continue to identify as Hindu could explain their traditions, articulate their philosophical foundations, and confidently pass that understanding to their children? A survey may go on counting a family as Hindu long after much of its religious knowledge has quietly left the household.</p>
+
+        <p class="data-note"><strong>A note on the data.</strong> Pew measures religious affiliation among American adults raised Hindu, including immigrants and the U.S.-born. Its findings do not establish why individuals changed their affiliation, and they do not measure anyone’s knowledge of Hinduism. They are context for my argument, not proof of it.</p>
+
+        <p>Religious knowledge can begin disappearing from a household long before religious identity does, and that quieter loss is the subject of this article.</p>
+
+        <p>Knowledge rarely leaves a family by decision. A religion does not have to be outlawed, persecuted, or forcibly converted out of existence to fade from a household; it can simply cease to be taught. When one generation loses the ability to explain its traditions, the next loses the opportunity to understand them, participation becomes optional, and soon there is little left to transmit. The process can unfold quietly inside families that continue to identify proudly as Hindu, and by the time the loss is visible, the grandparents who held the knowledge may no longer be there to restore it.</p>
+
+        <p>Consider an illustrative progression, one that many families have successfully reversed. In the first generation, a person understands why a ritual is performed and can explain it. In the second, the same ritual is performed from memory, festivals have become cultural celebrations, and a handful of stories survive. In the third, participation is occasional, the prayers are no longer understood, and the values may endure without anyone knowing where they came from.</p>
+
+        <div class="callout-box">
+            <p>The Three-Generation Erosion: The first generation knows why. The second generation knows how. The third generation wonders why it should bother. What happens to the fourth?</p>
+        </div>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">What Happens When the Grandparents Are Gone?</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>When a child asks a difficult question about Hinduism, many parents instinctively answer, “Ask Dadaji, Dadiji, Nanaji, or Naniji.” For the moment that may work, but who will answer those questions when the grandparents are no longer around? When today’s parents become grandparents themselves, will they hold the knowledge they now expect their own parents to provide?</p>
+
+        <p>Every generation that postpones acquiring this knowledge reduces the number of people available to transmit it. We are today the children of the previous generation, and tomorrow we will be the grandparents of the next. The question is whether we are preparing ourselves for that responsibility.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">When a Family’s Loss Becomes a Civilizational Loss</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>What happens within one family may appear to be a private matter. But when the same process repeats across thousands or millions of households, the consequences reach far beyond individual families. Who will teach the next generation, sustain our mandirs, explain our festivals, and preserve our philosophical traditions?</p>
+
+        <p>A civilization survives through the families who understand it, value it, practice it, and transmit it. If successive generations stop acquiring that knowledge, Sanātana Dharma risks surviving in some communities mainly as a cultural identity, increasingly separated from its religious, philosophical, and spiritual foundations. This is a serious risk rather than a certainty, and it is one that individual families can still change.</p>
+
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">If the symptoms are this familiar, the cause is older than any one household. The next part traces how nineteenth-century schooling pulled ritual and philosophy apart.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: Part II &middot; The Rupture</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('part2')">Read: Part II &middot; The Rupture &rarr;</button>
+        </div>
+    </article>
+
+    <!-- ══ PART II ══ -->
+    <article id="part2" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>How Colonial Education Widened the Knowledge Gap</h2>
+        <p class="subtitle"><em>How colonial schooling displaced indigenous knowledge transmission and read Hindu traditions through an Abrahamic lens.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Part II of IV &nbsp;&middot;&nbsp; The Rupture</span>
+        </div>
+
+        <p>To understand how an inquiry-driven civilization ended up unable to explain itself, one must examine the structural shift set in motion in nineteenth-century India. Before colonial educational policy reorganized Indian schooling, local pāṭhaśālās, temple centers, and family lineages transmitted knowledge as an integrated whole. A student learning language, logic (Nyāya), or ethics encountered stories from Itihāsa and Purāṇa alongside foundational concepts of Dharma, Karma, and Mokṣa.</p>
+
+        <div class="acc">
+            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-history" onclick="toggleAcc(this)">The history behind the split: Macaulay, Bentinck, and the Abrahamic lens</button>
+            <div class="acc-body" id="acc-history">
+                <p>That ecosystem was progressively weakened as colonial policy redirected institutional support toward English-medium instruction, a shift symbolized by Thomas Babington Macaulay’s Minute on Indian Education of 2 February 1835 and by Governor-General William Bentinck’s resolution of March 1835. Bentinck’s resolution did allow existing indigenous institutions to continue while there was demand for them, but it directed new funding toward European literature and science. Macaulay argued that colonial authorities should prioritize English education over Sanskrit and vernacular learning, and that it should create a class of Indians who would serve as cultural intermediaries, “Indian in blood and colour, but English in tastes, in opinions, in morals and in intellect.” Over the next century, that policy did far more than introduce a new administrative language; it contributed to a widening separation between formal education and traditional religious and philosophical knowledge.</p>
+
+                <p>At the same time, colonial administrators, missionaries, and early Orientalist scholars categorized Indian traditions through an Abrahamic framework, a point developed at length by S. N. Balagangadhara. Accustomed to religions defined by a single historical founder, a single canonical scripture, an authoritative clergy, and a strict boundary between belief and heresy, Western observers struggled to classify a civilization built on multiple darśanas (philosophical viewpoints), open debate, and localized sacred practices. Rather than recognizing Sanātana Dharma’s internal coherence, colonial curricula labeled its philosophical texts as “mythology” and its daily practices as “superstition” or “custom,” and educated Indians gradually internalized that external gaze. By the time India gained independence in 1947, its professional and academic elites had become fluent in Western intellectual categories, and many were more familiar with Western intellectual traditions than with their own classical texts, a condition that persists in post-independence Indian curricula and diaspora households today.</p>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <p>The Structural Asymmetry: For nearly two centuries, educated Indians learned European history, Western political thought, and empirical reasoning in school, while absorbing Hindu traditions largely through unexamined domestic imitation at home.</p>
+        </div>
+
+        <p>The loss is not only a diaspora problem, and colonial policy is not its only cause. Earlier generations of Hindu children absorbed much of what their parents never formally taught: grandparents told stories from the Rāmāyaṇa and Mahābhārata, festivals involved extended families and entire neighborhoods, evening prayers were part of the household’s rhythm, and Indian languages opened the door to bhajans and devotional literature. Even parents with limited scriptural knowledge could rely on that surrounding environment. Today nuclear families, grandparents living in another city or country, English-dominant households, and weekend-only exposure to religious life leave families in Bengaluru, Mumbai, Gurugram, and Noida facing many of the same challenges as families in Detroit, Toronto, London, and Sydney. What was once absorbed naturally must now be taught consciously.</p>
+
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">The historical split would stay academic if children did not grow up questioning everything. The next part examines what happens when sharp critical thinking meets half-remembered tradition.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: Part III &middot; The Collision</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('part3')">Read: Part III &middot; The Collision &rarr;</button>
+        </div>
+    </article>
+
+    <!-- ══ PART III ══ -->
+    <article id="part3" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>When Critical Thinking Meets Incomplete Knowledge</h2>
+        <p class="subtitle"><em>Why modern skepticism exposes half-remembered traditions, and why defensive apologetics backfire.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Part III of IV &nbsp;&middot;&nbsp; The Collision</span>
+        </div>
+
+        <p>The consequences of that historical split become unmistakable when children reach adolescence. Modern schooling, whether in American suburbs or Indian metropolitan cities, trains students to prize critical thinking, interrogate authority, demand evidence, and spot logical inconsistencies. Parents actively encourage those habits in math, science, and debate club. Yet when teenagers bring that exact same intellectual rigor to the family prayer room or festival gathering, many parents experience their questions as disrespect or cultural rejection.</p>
+
+        <p>In reality, the friction rarely comes from too much critical thinking; it comes from applying modern analytical tools to incomplete, distorted data. When teenagers question Hindu practices, they are often responding to a half-explained household habit or an external textbook summary written through a colonial lens, and sometimes to genuine philosophical and ethical concerns that deserve thoughtful answers. When confronted with sharp questions they were never trained to answer, well-meaning parents typically default to two counterproductive responses.</p>
+
+        <p>The first is the authority shutdown: “Just do it because it’s our tradition.” Treating ritual as an unquestionable command contradicts the spirit of Sanātana Dharma, where the Bhagavad Gītā (18.63), near its close, has Krishna telling Arjuna to reflect fully on everything he has heard and then choose freely (yathecchasi tathā kuru). To a modern teenager, an answer that forbids questioning is an admission that no good answer exists.</p>
+
+        <p>The second is defensive apologetics: “Our ancestors already invented quantum physics and modern medicine in every ritual.” Anxious to validate their heritage in the eyes of Western materialism, many adults justify symbolic or spiritual practices as covert scientific discoveries without knowing what the scriptures actually say about them. When a teenager discovers that the claim cannot be traced to any text, or that the parent cannot name the scripture and chapter where it appears, they throw out the profound philosophical meaning along with the flawed claim.</p>
+
+        <div class="callout-box">
+            <p>Validating Sanātana Dharma does not require borrowing legitimacy from external frameworks. Its strength lies in its own internal philosophical clarity: a sophisticated examination of human psychology, ethical duty, the limits of material accumulation, and the pursuit of inner freedom.</p>
+        </div>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Isn’t Teaching Good Values Enough?</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Many parents will answer all of this with a fair question: we are teaching our children to be good human beings, so isn’t that enough? Raising honest, compassionate, and responsible children is an admirable objective, and no parent should apologize for it. But it leaves another question unanswered. A child can grow up to be an excellent human being without knowing anything about Hinduism, so how will that child, on becoming a parent, teach it to his or her own children? The survival of a value system and the survival of the civilization that nurtured it are two distinct questions, and both deserve our attention.</p>
+        <p>Sanātana Dharma offers more than festivals and ceremonies. Dharma is a way of deciding what is right when interest and responsibility pull apart, Karma teaches accountability, Karma Yoga teaches effort without being consumed by outcomes, and Viveka sharpens discernment in an age of misinformation. Seva, Aparigraha, and Ahimsa answer the pressures of comparison and consumerism with service, restraint, and compassion, while the Puruṣārthas offer a fuller measure of success than career and wealth alone.</p>
+
+        <p>The goal is not to turn children into scholars of the Vedas and Upaniṣads, or to dictate what they must believe. It is to give them enough understanding that they keep their faith in this inheritance and feel proud to be Hindu, whether they approach it as devotion, philosophy, or both. A child who has never been offered that inheritance cannot meaningfully embrace it or question it, so the choice is not yet truly theirs. Teaching good values is essential, and teaching the foundations they came from gives children the ability to understand, preserve, and transmit them.</p>
+
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Diagnosing the gap is easier than closing it in a busy household. The final part offers four habits that work on a weeknight, not just in a seminar.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Read: Part IV &middot; The Toolkit</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('part4')">Read: Part IV &middot; The Toolkit &rarr;</button>
+        </div>
+    </article>
+
+    <!-- ══ PART IV (last content tab) ══ -->
+    <article id="part4" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>Restoring Civilizational Literacy: A Toolkit for Parents</h2>
+        <p class="subtitle"><em>Four practical habits to move from rote instruction to confident co-learning at home.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Part IV of IV &nbsp;&middot;&nbsp; The Toolkit</span>
+        </div>
+
+        <p>Rebuilding civilizational literacy in a busy modern household does not require quitting your job, mastering Sanskrit grammar, or turning weekends into rigid religious lectures. Working physicians, engineers, entrepreneurs, and educators already have the analytical habits required; they simply need a practical framework for applying them at home. Here is a four-part playbook designed for time-pressed parents raising critical thinkers.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Who Is Educating the Parents?</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Before the habits, one uncomfortable question. We invest considerable time and money in our children’s education in mathematics, science, music, sports, and technology, researching school districts, arranging tutoring, and tracking progress. Yet how much time do we invest in understanding the religion and civilization we expect them to inherit? We would hesitate to teach mathematics without understanding it ourselves, so it is fair to ask why we assume we can transmit a tradition as profound as Sanātana Dharma without a conscious effort to understand it.</p>
+
+        <p>Co-learning is a good beginning, but on its own it can let parents stay passive until a child asks a question, and many children never ask. The greater danger is silence, not skepticism. Parents therefore need to take the initiative themselves, even with twenty or thirty minutes a week, before the questions arrive.</p>
+
+        <div class="callout-box">
+            <p>Our children cannot inherit knowledge we have never acquired. The responsibility for preserving Sanātana Dharma begins with the education of the parents.</p>
+        </div>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Replace Lecturing with Co-Learning</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Stop feeling pressured to act as an all-knowing authority on every scripture or custom. When your child asks a tough question about caste, idol worship (mūrti pūjā), karma, or gender in ancient texts, treat it as a shared research project. Say openly: “Our generation inherited the outward practice without studying the primary texts. Let’s look up what the Upaniṣads or Gītā actually say about this together.” Children respect intellectual honesty far more than memorized platitudes.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Practice One Ritual, One Why</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Never ask a child to participate in a festival, fast, or daily observance without pairing it with one clear, truthful explanation of its underlying principle. Lighting a dīpa can be understood as a visual reminder that clarity and knowledge (jñāna) dispel ignorance, and that one flame can light many others without diminishing itself. Namaste and touching elders’ feet can be understood not as blind hierarchy but as a deliberate practice in humility, recognizing the shared divine spark (Ātman) in another person and honoring accumulated life experience. Fasting (upavāsa), from upa (near) and vāsa (dwelling), is traditionally understood as drawing near to the divine, and in practice it uses voluntary restraint over sensory impulses to build mental discipline and gratitude for sustenance. Families and traditions explain these practices in different ways, so offer the explanation your own tradition gives.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Anchor Ethical Conversations in Itihāsa</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Children disengage from abstract moralizing, but they remember stories of complex human choices. Use the Rāmāyaṇa and Mahābhārata not as simplistic tales of flawless heroes versus cartoons of evil, but as nuanced case studies in competing duties (dharma-saṅkaṭa). Ask dinner-table questions: Was Yudhiṣṭhira right to honor his vow at the dice game when it harmed his family? Why did Rāma prioritize public trust over personal comfort? When young people see that Hindu texts wrestle honestly with moral ambiguity, they recognize their sophistication.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Celebrate Questioning as a Dharmic Virtue</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Reframe your child’s skepticism from a threat into a badge of continuity. Point out that the Upaniṣads are structured as dialogues between questioning students and teachers, that the Nāsadīya Sūkta of the Ṛg Veda openly ponders the mystery of creation with intellectual humility, and that Hindu philosophy evolved through centuries of structured public debate (śāstrārtha). When children realize they do not have to turn off their brains to embrace their heritage, curiosity becomes the bridge back to belonging.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Begin Your Own Journey</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>If this article has encouraged you to examine your own understanding of Hinduism, I invite you to begin with my exploration of its religious, philosophical, and spiritual foundations. It is written for parents, young adults, and anyone seeking to understand the civilization they have inherited. Reading it together as a family can be a natural first use of the twenty or thirty minutes a week suggested above.</p>
+
+        <div>
+            <a href="https://anandsinhausa.com/signal/understanding-sanatana-dharma.html" class="author-note-btn">Read Understanding Sanātana Dharma &rarr;</a>
+        </div>
+
+        <div class="next-tab-nav">
+            <p class="next-tab-teaser">Need help? Learning is easier with someone to ask. The next tab is open to every reader, whatever the question and whatever your child’s age.</p>
+            <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Ask Anand</strong> below.</p>
+            <button class="next-tab-btn" onclick="switchToTab('ask')">Ask Anand &rarr;</button>
+        </div>
+    </article>
+
+    <!-- ══ ASK A QUESTION ══ -->
+    <article id="ask" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>You Have Questions. I Have the Time.</h2>
+        <p class="subtitle"><em>No question about Sanātana Dharma is too basic, too difficult, or too uncomfortable.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Ask Anand</span>
+        </div>
+
+        <p>I recognize that many parents genuinely want to learn more about their religion but are constrained by demanding careers, family responsibilities, and the sheer volume of information available, often with conflicting interpretations. Having retired from my professional career, I am fortunate to have the time, knowledge, research experience, and resources to help, and a personal commitment to keeping the richness of Sanātana Dharma accessible to future generations. If there is a question you have always wanted to ask, a ritual whose significance you have never understood, a practice whose relevance you question, or a question from your child that you are struggling to answer, please write to me.</p>
+
+        <p>I may not have every answer readily available, but I am willing to invest the time to research your question, consult credible sources, examine different interpretations where appropriate, and craft a response that you can understand and share with your children. If the question comes from your child, please mention their age so that I can tailor the explanation. Some questions may need considerable research, so please allow me the time to do them justice.</p>
+
+        <p>There is no charge for this. I consider it my small contribution towards preserving and transmitting Sanātana Dharma to future generations. With your permission, I may publish your question and my researched response anonymously so that other families can benefit, and in answering you I will undoubtedly keep learning myself. Let us learn together, so that our children and grandchildren have something meaningful to inherit.</p>
+
+        <p class="ask-privacy" style="margin-bottom:0">Your question and my response will remain private unless you expressly authorize their anonymous publication.</p>
+
+        <div class="ask-form">
+            <div class="modal-field"><label>Your question *</label><textarea id="ask-question" placeholder="What would you like to understand?"></textarea></div>
+            <div class="modal-field"><label>Your email address (so I can respond personally) *</label><input type="email" id="ask-email" placeholder="your@email.com"></div>
+            <div class="modal-field"><label>Name (optional)</label><input type="text" id="ask-name" placeholder="Your name"></div>
+            <div class="modal-field"><label>Who is the answer for?</label>
+                <select id="ask-for"><option>Myself</option><option>My child</option><option>My family</option><option>Others</option></select>
+            </div>
+            <div class="modal-field"><label>Child’s age (optional)</label><input type="text" id="ask-age" placeholder="For example, 8"></div>
+            <div class="modal-field"><label><input type="checkbox" id="ask-publish" style="width:auto;margin-right:8px">You may publish my question and the answer anonymously to help other families</label></div>
+            <p class="ask-privacy">Please leave out your children’s names and other identifying details.</p>
+            <button class="modal-submit" id="ask-submit" onclick="submitQuestion()">Send My Question to Anand</button>
+            <div class="modal-status" id="ask-status"></div>
+            <button class="modal-submit" id="ask-again" type="button" style="display:none;margin-top:12px" onclick="resetQuestion()">Ask Another Question</button>
+        </div>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Questions from Hindu Families</span>
+            <div class="section-rule-line"></div>
+        </div>
+
+        <p>Researched answers will appear here as they are published, each with the sources it was checked against. Where Hindu traditions or philosophical schools interpret something differently, the answer will say so. With your permission, your question and my answer may help other families facing the same question.</p>
+
+        <!-- ENGAGEMENT BOX — exactly one per article, last content tab only -->
+        <div class="engagement-box">
+            <h3>What Did You Think?</h3>
+            <p>Have you experienced similar challenges in passing Sanātana Dharma on to your children or grandchildren? I would welcome your experiences, suggestions and feedback. Your perspective may help another Hindu family.</p>
+            <div class="engagement-buttons">
+                <button class="engagement-btn primary" onclick="openModal('subscribeModal')">Subscribe</button>
+                <button class="engagement-btn secondary" onclick="openModal('feedbackModal')">Send Feedback</button>
+                <button class="engagement-btn tertiary" onclick="openModal('rateModal')">Rate This Article</button>
+            </div>
+        </div>
+
+        <div class="author-note">
+            <div class="author-note-label">A Note from the Author</div>
+            <p class="author-note-text">As a father and grandfather, I often think about the inheritance we will leave behind, and I have come to believe the most important part of it is the knowledge of who we are. We cannot expect our children to preserve what we have never helped them understand, or to teach their children what we never taught them. If I can devote part of my retirement to helping even a few families rediscover the richness of this inheritance, I will consider that time well spent. The responsibility of transmitting Sanātana Dharma belongs to every generation, and today it belongs to us.</p>
+            <div class="author-note-sig">&mdash; Anand Sinha &nbsp;&middot;&nbsp; anandsinhausa.com/signal</div>
+            <div>
+                <a href="https://anandsinhausa.com/signal/" class="author-note-btn">Explore Other Articles &rarr;</a>
+            </div>
+        </div>
+
+        <div class="about-author">
+            <div class="about-author-rule">
+                <div class="about-author-tag">About the Author</div>
+                <div class="about-author-line"></div>
+            </div>
+            <div class="about-author-name">Anand Sinha</div>
+            <div class="about-author-title">Writer &middot; Independent Analyst &middot; Founder, The Signal</div>
+            <p class="about-author-bio">Anand Sinha is an independent writer and analyst based in Metro Detroit. He publishes <strong>The Signal</strong>, exploring geopolitics, economics, technology, elections, and civilizational history for readers who want to go beyond the headlines &mdash; examining the evidence, questioning conventional narratives, and connecting ideas across disciplines.</p>
+            <p class="about-author-bio">His work draws on a career spanning technology, business, and leadership, along with a continuing interest in public policy, history, and the forces shaping America, India, and the wider world.</p>
+            <div class="about-author-links">
+                <a href="https://anandsinhausa.com/signal/" class="about-author-link">The Signal Archive</a>
+                <a href="#" class="about-author-link" onclick="openModal('feedbackModal'); return false;">Write to the Author</a>
+            </div>
+        </div>
+    </article>
+
+    <!-- ══ SOURCES & EVIDENCE ══ -->
+    <article id="sources" class="tab-content">
+        <p class="article-parent-title">The Architecture of Amnesia</p>
+        <h2>Sources &amp; Evidence</h2>
+        <p class="subtitle"><em>Primary sources, data, and scholarship, in order of evidentiary weight.</em></p>
+        <div class="article-meta">
+            <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
+            <span>December 2026</span>&nbsp;&middot;&nbsp;
+            <span>Sources &amp; Evidence</span>
+        </div>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Primary Sources</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Thomas Babington Macaulay, <em>Minute on Indian Education</em> (2 February 1835), in Bureau of Education, <em>Selections from Educational Records, Part I (1781–1839)</em>, ed. H. Sharp (Calcutta: Superintendent Government Printing, 1920). Documents the case for redirecting state patronage from Sanskrit and indigenous institutions toward English-medium instruction.</p>
+        <p><a href="https://www.pewresearch.org/religion/2025/03/26/religious-switching-into-and-out-of-hinduism/" target="_blank" rel="noopener">Religious Switching Into and Out of Hinduism</a>, Pew Research Center (26 March 2025), part of “Around the World, Many People Are Leaving Their Childhood Religions.” U.S. figures draw on the 2023–24 Religious Landscape Study of 36,908 adults. Reports retention among adults raised Hindu at 99% in India and about eight in ten in the United States, and measures religious affiliation, not religious knowledge.</p>
+        <p>The Bhagavad Gītā, chapters 2, 3, and 18.63. Illustrates the integration of ethical action (Karma Yoga), discernment (Viveka), and intellectual freedom (yathecchasi tathā kuru: reflect on this fully, then act as you choose).</p>
+        <p>The principal Upaniṣads (Kaṭha, Kena, Praśna, and Chāndogya). Dialogue-driven philosophical texts that treat inquiry (jijñāsā) and questioning as the foundation of knowledge.</p>
+        <p>Itihāsa literature (Vālmīki Rāmāyaṇa and Vyāsa Mahābhārata). Narrative frameworks exploring competing duties (dharma-saṅkaṭa), ethical consequences, and human agency.</p>
+
+        <div class="section-rule">
+            <span class="section-rule-tag">Data &amp; Research</span>
+            <div class="section-rule-line"></div>
+        </div>
+        <p>Dharampal, <em>The Beautiful Tree: Indigenous Indian Education in the Eighteenth Century</em> (Biblia Impex, 1983). A compilation of nineteenth-century British surveys of Madras, Bombay, Bengal, and Punjab on pāṭhaśālā and vernacular schooling.</p>
+        <p>S. N. Balagangadhara, <em>‘The Heathen in His Blindness…’: Asia, the West and the Dynamic of Religion</em> (Brill, 1994). Analyzes how Western Christian theological categories shaped colonial and modern academic descriptions of Indian traditions.</p>
+
+        <div class="cite-this-page">
+            <div class="cite-label">Cite This Article</div>
+            <p class="cite-text" id="citation-text">Sinha, Anand. “The Architecture of Amnesia.” <em>The Signal</em>. anandsinhausa.com/signal/the-architecture-of-amnesia.html. December 2026.</p>
+            <button class="cite-copy-btn" onclick="copyCitation()">Copy Citation</button>
+            <span class="cite-confirm" id="cite-confirm" style="display:none">&#10003; Copied</span>
+        </div>
+    </article>
+
+</main>
+
+<footer>
+    <p class="footer-copy">&copy; 2026 The Signal by Anand Sinha &nbsp;&middot;&nbsp;
+        <a href="https://anandsinhausa.com">anandsinhausa.com</a></p>
+    <!-- Topic tags — stored as spans now, activated as links when topic pages exist.
+         Use canonical tag vocabulary from the v6 spec. -->
+    <p class="footer-tags">
+        <span class="topic-tag">history</span>
+        <span class="topic-tag">india</span>
+        <span class="topic-tag">indic-thought</span>
+        <span class="topic-tag">society</span>
+    </p>
+</footer>
+
+<!-- ENGAGEMENT BAR v2 — Feedback · Rate · Share · WhatsApp · All Issues | Subscribe -->
+<div class="eng-bar">
+    <div class="eng-bar-left">
+        <button class="eng-chip" onclick="openModal('feedbackModal')">&#10022; Feedback</button>
+        <button class="eng-chip" onclick="openModal('rateModal')">&#9733; Rate</button>
+        <button class="eng-chip" onclick="handleShare()">&#8599; Share</button>
+        <!-- WhatsApp chip — href set by JS from hardcoded constants -->
+        <a href="#" class="eng-chip" id="whatsapp-share" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="https://anandsinhausa.com/signal/" class="eng-chip">&#9776; All Issues</a>
+    </div>
+    <button class="eng-subscribe" onclick="openModal('subscribeModal')">Subscribe</button>
+</div>
+
+<div id="shareToast">Link copied to clipboard</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="subscribeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('subscribeModal')">&times;</button>
+        <div class="modal-title">Subscribe to The Signal</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="sub-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email *</label><input type="email" id="sub-email" placeholder="your@email.com"></div>
+        <button class="modal-submit" onclick="submitSubscribe()">Subscribe</button>
+        <div class="modal-status" id="sub-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="feedbackModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('feedbackModal')">&times;</button>
+        <div class="modal-title">Send Feedback</div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="feedback-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email (optional)</label><input type="email" id="feedback-email" placeholder="your@email.com"></div>
+        <div class="modal-field"><label>Your feedback *</label><textarea id="feedback-message" placeholder="What did you think?"></textarea></div>
+        <button class="modal-submit" onclick="submitFeedback()">Send Feedback</button>
+        <div class="modal-status" id="feedback-status"></div>
+    </div>
+</div>
+<div class="modal-overlay" id="rateModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('rateModal')">&times;</button>
+        <div class="modal-title">Rate This Article</div>
+        <div class="star-row">
+            <button class="star-btn" onclick="setStars(1)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(2)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(3)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(4)">&#9733;</button>
+            <button class="star-btn" onclick="setStars(5)">&#9733;</button>
+        </div>
+        <div class="modal-field"><label>Name (optional)</label><input type="text" id="rate-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Comment (optional)</label><textarea id="rate-comment" placeholder="Any thoughts?"></textarea></div>
+        <button class="modal-submit" id="rate-submit" onclick="submitRating()" disabled>Submit Rating</button>
+        <div class="modal-status" id="rate-status"></div>
+    </div>
+</div>
+
+<script>
+    /* ══ CONSTANTS — hardcoded string literals, never runtime-derived ══ */
+    const ENGAGEMENT_API_URL = 'https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+    const EDITIONS_API_URL   = ENGAGEMENT_API_URL;
+    /* V6 RULE: CURRENT_FILENAME is a hardcoded string literal, never derived at runtime. */
+    const CURRENT_FILENAME   = 'the-architecture-of-amnesia.html';   // hardcoded
+    const ARTICLE_NAME       = 'The Architecture of Amnesia — Edition 33'; // hardcoded
+    const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
+    const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
+
+    /* WhatsApp URL — constructed from hardcoded constants, never inline */
+    document.getElementById('whatsapp-share').href =
+        'https://wa.me/?text=' + encodeURIComponent(ARTICLE_NAME + ' ' + ARTICLE_URL);
+
+    /* ══ TAB SWITCHING ══ */
+    function switchToTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const tab     = document.querySelector('[data-tab="' + tabId + '"]');
+        const content = document.getElementById(tabId);
+        if (tab)     tab.classList.add('active');
+        if (content) content.classList.add('active');
+        if (tabId === 'overview') {
+            document.body.classList.add('overview-active');
+        } else {
+            document.body.classList.remove('overview-active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        syncShareLinks();
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() { switchToTab(this.getAttribute('data-tab')); });
+    });
+
+    /* Set overview-active on initial load */
+    document.body.classList.add('overview-active');
+
+    /* ══ HASH ROUTING ══ */
+    (function() {
+        const valid = ['overview','quickread','part1','part2','part3','part4','ask','sources'];
+        const hash  = window.location.hash.replace('#','');
+        if (valid.includes(hash)) switchToTab(hash);
+    })();
+
+    /* ══ EDITION NUMBER SYNC ══ */
+    async function syncEditionNumber() {
+        const edEl = document.getElementById('edition-number');
+        if (!edEl) return;
+        try {
+            const res  = await fetch(EDITIONS_API_URL + '?action=editions');
+            if (!res.ok) return;
+            const data = await res.json();
+            const eds  = data.editions || data;
+            const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
+            if (cur) edEl.textContent = cur.Edition;
+        } catch(e) {}
+    }
+    document.addEventListener('DOMContentLoaded', syncEditionNumber);
+
+    /* ══ CITE THIS PAGE ══ */
+    function copyCitation() {
+        const text = document.getElementById('citation-text').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const confirm = document.getElementById('cite-confirm');
+            confirm.style.display = 'inline';
+            setTimeout(() => { confirm.style.display = 'none'; }, 2000);
+        }).catch(() => {});
+    }
+
+
+    /* Context-sensitive sharing: Ask Anand tab shares the direct help-line link */
+    function currentShare() {
+        const a = document.getElementById('ask');
+        if (a && a.classList.contains('active')) {
+            return { title: 'Ask Anand — Questions about Sanātana Dharma', url: ARTICLE_URL + '#ask' };
+        }
+        return { title: ARTICLE_NAME, url: ARTICLE_URL };
+    }
+    function syncShareLinks() {
+        const c = currentShare();
+        document.getElementById('whatsapp-share').href = 'https://wa.me/?text=' + encodeURIComponent(c.title + ' ' + c.url);
+    }
+
+    /* ══ SHARE ══ */
+    async function handleShare() {
+        const cs = currentShare();
+        const shareData = { title: cs.title, url: cs.url };
+        if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+            try { await navigator.share(shareData); return; } catch(e) {}
+        }
+        try {
+            await navigator.clipboard.writeText(cs.url);
+            const t = document.getElementById('shareToast');
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2200);
+        } catch(e) {}
+    }
+
+    /* ══ MODALS ══ */
+    function openModal(id)  { document.getElementById(id).style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = ''; }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+
+    /* ══ SUBSCRIBE ══ */
+    async function submitSubscribe() {
+        const email  = document.getElementById('sub-email').value.trim();
+        const name   = document.getElementById('sub-name').value.trim();
+        const status = document.getElementById('sub-status');
+        if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Subscribed. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ FEEDBACK ══ */
+    async function submitFeedback() {
+        const message = document.getElementById('feedback-message').value.trim();
+        const name    = document.getElementById('feedback-name').value.trim();
+        const email   = document.getElementById('feedback-email').value.trim();
+        const status  = document.getElementById('feedback-status');
+        if (!message) { status.textContent = 'Please enter your feedback.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'feedback', article: ARTICLE_NAME, name, email, message }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Feedback received. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    /* ══ RATING ══ */
+    let selectedStars = 0;
+    function setStars(n) {
+        selectedStars = n;
+        document.querySelectorAll('.star-btn').forEach((s,i) => { s.classList.toggle('active', i < n); });
+        document.getElementById('rate-submit').disabled = false;
+    }
+    async function submitRating() {
+        const comment = document.getElementById('rate-comment').value.trim();
+        const name    = document.getElementById('rate-name').value.trim();
+        const status  = document.getElementById('rate-status');
+        if (!selectedStars) { status.textContent = 'Please select a rating.'; status.style.color = '#c00'; return; }
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        try {
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'rate', article: ARTICLE_NAME, stars: selectedStars, comment, name }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Rating submitted. Thank you.'; status.style.color = '#2a7a2a'; }
+            else throw new Error(data.error);
+        } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+
+    /* ══ ASK A QUESTION (sent through the feedback endpoint) ══ */
+    async function submitQuestion() {
+        const q = document.getElementById('ask-question').value.trim();
+        const email = document.getElementById('ask-email').value.trim();
+        const name = document.getElementById('ask-name').value.trim();
+        const forWhom = document.getElementById('ask-for').value;
+        const age = document.getElementById('ask-age').value.trim();
+        const pub = document.getElementById('ask-publish').checked ? 'Yes' : 'No';
+        const status = document.getElementById('ask-status');
+        const btn = document.getElementById('ask-submit');
+        if (!q) { status.textContent = 'Please enter your question.'; status.style.color = '#c00'; return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Please enter a valid email so I can reply.'; status.style.color = '#c00'; return; }
+        btn.disabled = true;
+        status.textContent = 'Submitting…'; status.style.color = '#666';
+        const message = '[QUESTION] ' + q + ' | For: ' + forWhom + ' | Child age: ' + (age || 'n/a') + ' | OK to publish anonymously: ' + pub;
+        try {
+            const res = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'feedback', article: ARTICLE_NAME, name, email, message }) });
+            const data = await res.json();
+            if (data.ok) { status.textContent = 'Thank you. I have received your question and will respond by email. — Anand'; status.style.color = '#2a7a2a'; document.getElementById('ask-again').style.display = 'inline-block'; }
+            else throw new Error(data.error);
+        } catch(e) { btn.disabled = false; status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; }
+    }
+
+    function resetQuestion() {
+        ['ask-question','ask-email','ask-name','ask-age'].forEach(function(id){ document.getElementById(id).value = ''; });
+        document.getElementById('ask-for').selectedIndex = 0;
+        document.getElementById('ask-publish').checked = false;
+        document.getElementById('ask-status').textContent = '';
+        document.getElementById('ask-submit').disabled = false;
+        document.getElementById('ask-again').style.display = 'none';
+    }
+
+    /* ══ ACCORDION (for sources) ══ */
+    function toggleAcc(trigger) {
+        var body = trigger.nextElementSibling;
+        body.classList.toggle('open');
+        trigger.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', trigger.classList.contains('open') ? 'true' : 'false');
+    }
+</script>
+</body>
+</html>
