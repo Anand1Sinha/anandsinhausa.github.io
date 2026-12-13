@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Edition 33 · built from signal-article-shell-v7.html -->
+<!-- Edition 35 · built from signal-article-shell-v7.html -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -398,7 +398,7 @@
         <div class="article-meta">
             <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
             <span>December 2026</span>&nbsp;&middot;&nbsp;
-            <span>Edition <span id="edition-number">33</span></span>&nbsp;&middot;&nbsp;
+            <span>Edition <span id="edition-number">35</span></span>&nbsp;&middot;&nbsp;
             <span>10 min read</span>
         </div>
 
@@ -738,17 +738,6 @@
 
         <p>Reframe your child’s skepticism from a threat into a badge of continuity. Point out that the Upaniṣads are structured as dialogues between questioning students and teachers, that the Nāsadīya Sūkta of the Ṛg Veda openly ponders the mystery of creation with intellectual humility, and that Hindu philosophy evolved through centuries of structured public debate (śāstrārtha). When children realize they do not have to turn off their brains to embrace their heritage, curiosity becomes the bridge back to belonging.</p>
 
-        <div class="section-rule">
-            <span class="section-rule-tag">Begin Your Own Journey</span>
-            <div class="section-rule-line"></div>
-        </div>
-
-        <p>If this article has encouraged you to examine your own understanding of Hinduism, I invite you to begin with my exploration of its religious, philosophical, and spiritual foundations. It is written for parents, young adults, and anyone seeking to understand the civilization they have inherited. Reading it together as a family can be a natural first use of the twenty or thirty minutes a week suggested above.</p>
-
-        <div>
-            <a href="https://anandsinhausa.com/signal/understanding-sanatana-dharma.html" class="author-note-btn">Read Understanding Sanātana Dharma &rarr;</a>
-        </div>
-
         <div class="next-tab-nav">
             <p class="next-tab-teaser">Need help? Learning is easier with someone to ask. The next tab is open to every reader, whatever the question and whatever your child’s age.</p>
             <p class="next-tab-prompt"><strong>Continue reading:</strong> Tap <strong>Ask Anand</strong> below.</p>
@@ -945,7 +934,9 @@
     const EDITIONS_API_URL   = ENGAGEMENT_API_URL;
     /* V6 RULE: CURRENT_FILENAME is a hardcoded string literal, never derived at runtime. */
     const CURRENT_FILENAME   = 'the-architecture-of-amnesia.html';   // hardcoded
-    const ARTICLE_NAME       = 'The Architecture of Amnesia — Edition 33'; // hardcoded
+    const ARTICLE_TITLE      = 'The Architecture of Amnesia';   // hardcoded: title only, no edition number
+    const EDITION_FALLBACK   = 35;   // fallback only; the live edition is synced from the master sheet
+    let   ARTICLE_NAME       = ARTICLE_TITLE + ' — Edition ' + EDITION_FALLBACK;   // rebuilt after sync
     const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
     const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
 
@@ -993,7 +984,11 @@
             const data = await res.json();
             const eds  = data.editions || data;
             const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
-            if (cur) edEl.textContent = cur.Edition;
+            if (cur) {
+                edEl.textContent = cur.Edition;
+                ARTICLE_NAME = ARTICLE_TITLE + ' — Edition ' + cur.Edition;
+                if (typeof syncShareLinks === 'function') syncShareLinks();
+            }
         } catch(e) {}
     }
     document.addEventListener('DOMContentLoaded', syncEditionNumber);
