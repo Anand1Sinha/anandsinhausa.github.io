@@ -92,6 +92,8 @@ a { color: inherit; text-decoration: none; }
 .contact-form textarea { min-height: 110px; resize: vertical; }
 .btn-send { width: 100%; padding: 14px; background: var(--ink); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.15s; margin-top: 4px; }
 .btn-send:hover { background: var(--navy); }
+.contact-error { display: none; color: #b3261e; font-size: 12.5px; }
+.contact-error.show { display: block; }
 .contact-success { display: none; text-align: center; padding: 32px 20px; }
 .contact-success-icon { font-size: 40px; margin-bottom: 16px; }
 .contact-success-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
@@ -146,14 +148,14 @@ a { color: inherit; text-decoration: none; }
         <div class="hero-stat-detail">Global consulting &amp; IT leadership across four continents</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-num" id="signal-edition-count">30</div>
         <div class="hero-stat-label">Signal Editions</div>
         <div class="hero-stat-detail">Long-form analysis on geopolitics, finance &amp; identity</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-num">5</div>
         <div class="hero-stat-label">Active Desks</div>
-        <div class="hero-stat-detail">The Signal · UPAD Times · Americans for Hindus</div>
+        <div class="hero-stat-detail">The Signal · Voter Guide · UPAD Times · Americans4Hindus · Family</div>
       </div>
     </div>
   </div>
@@ -168,8 +170,8 @@ a { color: inherit; text-decoration: none; }
     </div>
     <p class="bio-para">Anand Sinha is a technology executive, strategist, writer, and community leader who writes about the forces shaping our world — from artificial intelligence and geopolitics to economics, elections, and Indian civilization. His work emphasizes <strong>evidence over ideology</strong>, historical context over headlines, and long-term trends over daily news cycles.</p>
     <p class="bio-para">Following more than four decades in global technology and consulting leadership — spanning roles at Ciber Global, Tech Mahindra, Cognizant, and NTT DATA — Anand now focuses on <strong>independent research, public affairs, digital strategy, and community initiatives</strong>. He serves in leadership roles across A4H, UPAD, and his local community in Troy, Michigan.</p>
-    <div class="bio-quote">"Be at the table — or be on the menu."</div>
-    <p class="bio-para">As <strong>CIO and Chair of Social Media</strong> for Americans for Hindus Advocacy (A4H), he works to awaken Hindu Americans to the urgency of civic participation and political representation. He conceived and built entirely on his own the <strong>A4H Elections Hub 2026</strong> — a fifty-state voter guide and candidate tracking system designed to give Hindu Americans a seat at the table in American political life.</p>
+    <div class="bio-quote">"Be at the table, not on the menu."</div>
+    <p class="bio-para">As <strong>CIO and Chair of Social Media</strong> for Americans4Hindus (A4H), he works to awaken Hindu Americans to the urgency of civic participation and political representation. He conceived and built entirely on his own the <strong>A4H Hindu Voters Guide</strong> — a fifty-state voter guide and candidate tracking system whose data he researches and maintains, designed to give Hindu Americans a seat at the table in American political life.</p>
     <p class="bio-para">As <strong>Chairperson of the UP Association of Detroit (UPAD)</strong>, he oversees the community's cultural programming, civic outreach, and the UPAD Times — a digital magazine covering culture, food, history, and diaspora life from Uttar Pradesh and Metro Detroit.</p>
 
     <div class="section-rule" style="margin-top: 48px;">
@@ -180,7 +182,7 @@ a { color: inherit; text-decoration: none; }
       <a class="writing-card" href="https://anandsinhausa.com/signal/">
         <div class="writing-card-eyebrow">Analysis · Est. 2025</div>
         <div class="writing-card-title">The Signal</div>
-        <div class="writing-card-desc">Independent long-form analysis covering geopolitics, finance, Indian identity, elections, and civilizational history. 12 editions published.</div>
+        <div class="writing-card-desc">Independent long-form analysis covering geopolitics, finance, Indian identity, elections, and civilizational history. <span id="signal-edition-count-card">30</span> editions published.</div>
         <span class="writing-card-link">Read the editions →</span>
       </a>
       <a class="writing-card" href="https://upaddetroit.github.io/times/issues/2026-07-july/upad-team.html" target="_blank" rel="noopener">
@@ -189,11 +191,11 @@ a { color: inherit; text-decoration: none; }
         <div class="writing-card-desc">Digital magazine of the UP Association of Detroit — culture, food, history, and the community that carries it forward in Metro Detroit.</div>
         <span class="writing-card-link">Read the latest issue →</span>
       </a>
-      <a class="writing-card" href="https://anandsinhausa.com/a4h/" target="_blank" rel="noopener">
+      <a class="writing-card" href="https://americans4hindus.org/#/services/hindu-voters-guide" target="_blank" rel="noopener">
         <div class="writing-card-eyebrow">Civic · Advocacy</div>
-        <div class="writing-card-title">A4H Elections Hub 2026</div>
-        <div class="writing-card-desc">Fifty-state voter guide and candidate tracking system for Hindu American civic participation. Conceived, researched, and built independently.</div>
-        <span class="writing-card-link">Visit the desk →</span>
+        <div class="writing-card-title">A4H Hindu Voters Guide</div>
+        <div class="writing-card-desc">The official A4H fifty-state voter guide for Hindu American civic participation. Data researched and maintained by Anand.</div>
+        <span class="writing-card-link">Open the guide →</span>
       </a>
       <a class="writing-card" href="https://anandsinhausa.com/signal/borrowed-mirror.html">
         <div class="writing-card-eyebrow">Featured Essay · Edition 07</div>
@@ -210,8 +212,8 @@ a { color: inherit; text-decoration: none; }
       <div class="cv-block-body">
         <div class="cv-item">
           <div class="cv-role">CIO &amp; Chair of Social Media</div>
-          <div class="cv-org">Americans for Hindus Advocacy (A4H)</div>
-          <div class="cv-detail">Michigan PAC · Hindu American civic participation</div>
+          <div class="cv-org">Americans4Hindus (A4H)</div>
+          <div class="cv-detail">National PAC · Hindu American civic participation</div>
         </div>
         <div class="cv-item">
           <div class="cv-role">Chairperson</div>
@@ -320,12 +322,13 @@ a { color: inherit; text-decoration: none; }
           <option value="">Which desk brought you here?</option>
           <option value="The Signal">The Signal</option>
           <option value="UPAD Times">UPAD Times</option>
-          <option value="A4H">Americans for Hindus (A4H)</option>
+          <option value="A4H">Americans4Hindus (A4H)</option>
           <option value="About page">About page</option>
           <option value="General">General / Just browsing</option>
         </select>
         <textarea id="c-message" placeholder="Your message…"></textarea>
-        <button class="btn-send" onclick="submitContact()">Send Message →</button>
+        <p class="contact-error" id="contact-error"></p>
+        <button class="btn-send" id="contact-send" onclick="submitContact()">Send Message →</button>
       </div>
     </div>
     <div class="contact-success" id="contact-success">
@@ -347,10 +350,29 @@ async function submitContact() {
   const desk = document.getElementById('c-desk').value;
   const message = document.getElementById('c-message').value.trim();
   if (!message) { document.getElementById('c-message').focus(); return; }
-  try { await fetch(APPS_URL, { method: 'POST', body: JSON.stringify({ action: 'contact', name, email, desk, message }) }); } catch(e) {}
-  document.getElementById('contact-form-wrap').style.display = 'none';
-  document.getElementById('contact-success').style.display = 'block';
+  const err = document.getElementById('contact-error'), btn = document.getElementById('contact-send');
+  err.classList.remove('show'); btn.disabled = true;
+  try {
+    const res = await fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'contact', name, email, desk, message }) });
+    const data = await res.json();
+    if (!res.ok || !data || data.ok !== true) throw new Error('rejected');
+    document.getElementById('contact-form-wrap').style.display = 'none';
+    document.getElementById('contact-success').style.display = 'block';
+  } catch (e) {
+    err.textContent = 'Message could not be sent. Please try again, or email sinha.anand@gmail.com.';
+    err.classList.add('show');
+  } finally { btn.disabled = false; }
 }
+// Signal edition count: live from the master sheet (Active=TRUE rows); static 30 is the fallback
+(async function () {
+  try {
+    const res = await fetch(APPS_URL + '?action=editions');
+    if (!res.ok) return;
+    const data = await res.json();
+    const n = data && data.ok && Array.isArray(data.editions) ? data.editions.length : 0;
+    if (n > 0) ['signal-edition-count', 'signal-edition-count-card'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = n; });
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
