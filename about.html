@@ -148,7 +148,7 @@ a { color: inherit; text-decoration: none; }
         <div class="hero-stat-detail">Global consulting &amp; IT leadership across four continents</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num" id="signal-edition-count">30</div>
+        <div class="hero-stat-num" id="signal-edition-count">35</div>
         <div class="hero-stat-label">Signal Editions</div>
         <div class="hero-stat-detail">Long-form analysis on geopolitics, finance &amp; identity</div>
       </div>
@@ -182,7 +182,7 @@ a { color: inherit; text-decoration: none; }
       <a class="writing-card" href="https://anandsinhausa.com/signal/">
         <div class="writing-card-eyebrow">Analysis · Est. 2025</div>
         <div class="writing-card-title">The Signal</div>
-        <div class="writing-card-desc">Independent long-form analysis covering geopolitics, finance, Indian identity, elections, and civilizational history. <span id="signal-edition-count-card">30</span> editions published.</div>
+        <div class="writing-card-desc">Independent long-form analysis covering geopolitics, finance, Indian identity, elections, and civilizational history. <span id="signal-edition-count-card">35</span> editions published.</div>
         <span class="writing-card-link">Read the editions →</span>
       </a>
       <a class="writing-card" href="https://upaddetroit.github.io/times/issues/2026-07-july/upad-team.html" target="_blank" rel="noopener">
@@ -191,16 +191,16 @@ a { color: inherit; text-decoration: none; }
         <div class="writing-card-desc">Digital magazine of the UP Association of Detroit — culture, food, history, and the community that carries it forward in Metro Detroit.</div>
         <span class="writing-card-link">Read the latest issue →</span>
       </a>
-      <a class="writing-card" href="https://americans4hindus.org/#/services/hindu-voters-guide" target="_blank" rel="noopener">
+      <a class="writing-card" href="https://www.americans4hindus.org/a4h-voter-guide" target="_blank" rel="noopener">
         <div class="writing-card-eyebrow">Civic · Advocacy</div>
         <div class="writing-card-title">A4H Hindu Voters Guide</div>
         <div class="writing-card-desc">The official A4H fifty-state voter guide for Hindu American civic participation. Data researched and maintained by Anand.</div>
         <span class="writing-card-link">Open the guide →</span>
       </a>
-      <a class="writing-card" href="https://anandsinhausa.com/signal/borrowed-mirror.html">
-        <div class="writing-card-eyebrow">Featured Essay · Edition 07</div>
-        <div class="writing-card-title">The Borrowed Mirror</div>
-        <div class="writing-card-desc">Most Indians can name the conquerors. Very few can name the builders. A civilizational reckoning in four parts.</div>
+      <a class="writing-card" id="featured-card" href="https://anandsinhausa.com/signal/borrowed-mirror.html">
+        <div class="writing-card-eyebrow" id="featured-eyebrow">Featured Essay · Edition 07</div>
+        <div class="writing-card-title" id="featured-title">The Borrowed Mirror</div>
+        <div class="writing-card-desc" id="featured-desc">Most Indians can name the conquerors. Very few can name the builders. A civilizational reckoning in four parts.</div>
         <span class="writing-card-link">Read the essay →</span>
       </a>
     </div>
@@ -239,6 +239,10 @@ a { color: inherit; text-decoration: none; }
           <div class="cv-role">President</div>
           <div class="cv-org">UP Association of Detroit</div>
         </div>
+        <div class="cv-item">
+          <div class="cv-role">Chairperson</div>
+          <div class="cv-org">UP Association of Detroit</div>
+        </div>
       </div>
     </div>
     <div class="cv-block">
@@ -250,7 +254,7 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div class="cv-item">
           <div class="cv-role">Vice President — Automotive</div>
-          <div class="cv-org">Tech Mahindra Business Services</div>
+          <div class="cv-org">Tech Mahindra</div>
         </div>
         <div class="cv-item">
           <div class="cv-role">Director, Client Partner &amp; Sector Head</div>
@@ -259,6 +263,10 @@ a { color: inherit; text-decoration: none; }
         <div class="cv-item">
           <div class="cv-role">Vice President</div>
           <div class="cv-org">NTT DATA</div>
+        </div>
+        <div class="cv-item">
+          <div class="cv-role">Director &amp; Head, Public Sector Business Unit</div>
+          <div class="cv-org">TCS</div>
         </div>
       </div>
     </div>
@@ -363,14 +371,25 @@ async function submitContact() {
     err.classList.add('show');
   } finally { btn.disabled = false; }
 }
-// Signal edition count: live from the master sheet (Active=TRUE rows); static 30 is the fallback
+// Signal edition count: live from the master sheet (Active=TRUE rows); static 35 is the fallback
 (async function () {
   try {
     const res = await fetch(APPS_URL + '?action=editions');
     if (!res.ok) return;
     const data = await res.json();
-    const n = data && data.ok && Array.isArray(data.editions) ? data.editions.length : 0;
+    const eds = data && data.ok && Array.isArray(data.editions) ? data.editions : [];
+    const n = eds.length;
     if (n > 0) ['signal-edition-count', 'signal-edition-count-card'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = n; });
+    // Featured essay: the TheSignal row with Featured = Y (first one wins). Static card is the fallback.
+    const isY = v => ['Y', 'YES', 'TRUE'].indexOf(String(v == null ? '' : v).trim().toUpperCase()) !== -1;
+    const f = eds.find(e => isY(e.Featured));
+    if (f && f.Filename && f.Title) {
+      const set = (id, txt) => { const el = document.getElementById(id); if (el && txt) el.textContent = txt; };
+      document.getElementById('featured-card').href = 'https://anandsinhausa.com/signal/' + encodeURIComponent(String(f.Filename).trim());
+      set('featured-eyebrow', 'Featured Essay \u00b7 Edition ' + String(f.Edition).trim());
+      set('featured-title', String(f.Title).trim());
+      set('featured-desc', String(f.Deck || f.Subtitle || '').trim());
+    }
   } catch (e) {}
 })();
 </script>
