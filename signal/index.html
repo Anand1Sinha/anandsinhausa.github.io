@@ -332,6 +332,27 @@
             border-color: #2b3e50;
         }
 
+
+        /* ── ENGAGEMENT DIALOG ── */
+        .eng-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(20,28,38,.66); align-items: center; justify-content: center; padding: 20px; }
+        .eng-overlay.open { display: flex; }
+        .eng-panel { position: relative; width: 100%; max-width: 480px; max-height: 92vh; overflow: auto; background: #fff; border-top: 4px solid #D4AF37; padding: 34px 30px 28px; box-shadow: 0 24px 64px rgba(0,0,0,.28); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        .eng-close { position: absolute; top: 10px; right: 14px; background: none; border: 0; font-size: 26px; line-height: 1; color: #888; cursor: pointer; }
+        .eng-close:hover { color: #000; }
+        .eng-panel h3 { font-size: 20px; color: #000; margin-bottom: 6px; }
+        .eng-sub { font-family: Georgia, serif; font-size: 15px; color: #666; margin-bottom: 18px; line-height: 1.5; }
+        .eng-panel input, .eng-panel textarea { display: block; width: 100%; margin-bottom: 10px; padding: 11px 12px; border: 1px solid #cfcfcf; font: 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #222; background: #fafafa; }
+        .eng-panel textarea { min-height: 110px; resize: vertical; }
+        .eng-panel input:focus, .eng-panel textarea:focus { outline: 2px solid #2b3e50; outline-offset: 0; background: #fff; }
+        .eng-error { display: none; color: #b3261e; font-size: 13px; margin: 0 0 10px; }
+        .eng-error.show { display: block; }
+        .eng-send { width: 100%; padding: 13px; border: 0; cursor: pointer; background: #2b3e50; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .eng-send:hover { background: #D4AF37; color: #000; }
+        .eng-send[disabled] { opacity: .6; cursor: wait; }
+        .eng-done { display: none; text-align: center; padding: 18px 0 6px; }
+        .eng-done .tick { font-size: 38px; color: #D4AF37; }
+        .eng-done p { font-family: Georgia, serif; color: #555; margin-top: 6px; }
+
         /* ── SUBSCRIBE ── */
         .subscribe-box {
             background-color: #f8f6f0;
@@ -444,7 +465,7 @@
             <div class="about-links">
                 <a href="https://anandsinhausa.com/signal" class="about-link">All Editions</a>
                 <a href="https://www.anandsinhausa.com/a4hVoterGuide.html" class="about-link">A4H Voter Guide</a>
-                <a href="mailto:sinha.anand@gmail.com" class="about-link">Write to the Author</a>
+                <a href="mailto:sinha.anand@gmail.com" class="about-link" data-modal="contact">Write to the Author</a>
             </div>
         </div>
     </div>
@@ -453,8 +474,8 @@
     <div class="subscribe-box">
         <h3>Stay Updated</h3>
         <p>Get notified when new Signal articles are published.</p>
-        <a href="mailto:sinha.anand@gmail.com?subject=Subscribe to The Signal">Subscribe</a>
-        <a href="mailto:sinha.anand@gmail.com?subject=Feedback on The Signal">Send Feedback</a>
+        <a href="mailto:sinha.anand@gmail.com?subject=Subscribe%20to%20The%20Signal" data-modal="subscribe">Subscribe</a>
+        <a href="mailto:sinha.anand@gmail.com?subject=Feedback%20on%20The%20Signal" data-modal="feedback">Send Feedback</a>
     </div>
 
 </div>
@@ -464,6 +485,91 @@
     <p>&copy; 2026 The Signal by Anand Sinha &nbsp;·&nbsp; Published at <a href="https://anandsinhausa.com">anandsinhausa.com</a></p>
     <p>Civilization Analysis &nbsp;·&nbsp; Technology &nbsp;·&nbsp; Finance &nbsp;·&nbsp; Elections &nbsp;·&nbsp; Geopolitics</p>
 </footer>
+
+<!-- ENGAGEMENT DIALOG (Write to the Author / Subscribe / Send Feedback) -->
+<div class="eng-overlay" id="eng-overlay" aria-hidden="true">
+    <div class="eng-panel" role="dialog" aria-modal="true" aria-labelledby="eng-title">
+        <button class="eng-close" type="button" id="eng-close" aria-label="Close">&times;</button>
+        <div id="eng-form">
+            <h3 id="eng-title"></h3>
+            <p class="eng-sub" id="eng-sub"></p>
+            <input type="text" id="eng-name" placeholder="Your name" autocomplete="name">
+            <input type="email" id="eng-email" placeholder="Your email" autocomplete="email">
+            <textarea id="eng-message" placeholder="Your message&hellip;"></textarea>
+            <p class="eng-error" id="eng-error" role="alert"></p>
+            <button class="eng-send" type="button" id="eng-send">Send</button>
+        </div>
+        <div class="eng-done" id="eng-done">
+            <div class="tick">&check;</div>
+            <h3 id="eng-done-title"></h3>
+            <p id="eng-done-msg"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Write to the Author / Subscribe / Send Feedback: post to the unified backend
+    // (same URL and actions as the home page). The mailto links stay as a no-JS fallback.
+    (function () {
+        const APPS_URL = 'https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+        const MODES = {
+            contact:   { title: 'Write to the Author', sub: 'Read personally. Replies within a few days when possible.', msg: true,  email: 'optional', send: 'Send Message', done: 'Message sent.', doneMsg: 'Thank you for writing. Anand reads every message personally.' },
+            subscribe: { title: 'Stay Updated', sub: 'Get notified when new Signal articles are published.', msg: false, email: 'required', send: 'Subscribe', done: 'You are subscribed.', doneMsg: 'You will hear from The Signal when the next article is published.' },
+            feedback:  { title: 'Send Feedback', sub: 'Tell Anand what worked, what did not, or what you would like to read next.', msg: true, email: 'optional', send: 'Send Feedback', done: 'Thank you.', doneMsg: 'Your feedback has been received.' }
+        };
+        const $ = id => document.getElementById(id);
+        const overlay = $('eng-overlay');
+        let mode = null, opener = null;
+
+        function open(key, trigger) {
+            mode = key; opener = trigger; const m = MODES[key];
+            $('eng-title').textContent = m.title; $('eng-sub').textContent = m.sub;
+            ['eng-name','eng-email','eng-message'].forEach(id => { $(id).value = ''; });
+            $('eng-message').style.display = m.msg ? 'block' : 'none';
+            $('eng-email').placeholder = m.email === 'required' ? 'Your email (required)' : 'Your email (for a reply, optional)';
+            $('eng-send').textContent = m.send; $('eng-send').disabled = false;
+            $('eng-error').className = 'eng-error'; $('eng-error').textContent = '';
+            $('eng-form').style.display = 'block'; $('eng-done').style.display = 'none';
+            overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
+            setTimeout(() => $(key === 'subscribe' ? 'eng-email' : 'eng-name').focus(), 50);
+        }
+        function close() {
+            overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true');
+            if (opener) opener.focus();
+        }
+        function fail(msg) { const e = $('eng-error'); e.textContent = msg; e.classList.add('show'); }
+
+        async function send() {
+            const m = MODES[mode];
+            const name = $('eng-name').value.trim(), email = $('eng-email').value.trim(), message = $('eng-message').value.trim();
+            $('eng-error').className = 'eng-error';
+            if (m.msg && !message) { fail('Please enter a message.'); return; }
+            if (m.email === 'required' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { fail('Please enter a valid email address.'); return; }
+            const payload = mode === 'contact'
+                ? { action: 'contact', name, email, desk: 'The Signal', message }
+                : mode === 'subscribe'
+                ? { action: 'subscribe', article: 'Signal landing page', name, email }
+                : { action: 'feedback', article: 'Signal landing page', name, email, message };
+            $('eng-send').disabled = true;
+            try {
+                const res = await fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+                const data = await res.json();
+                if (!res.ok || !data || data.ok !== true) throw new Error('rejected');
+                $('eng-done-title').textContent = m.done; $('eng-done-msg').textContent = m.doneMsg;
+                $('eng-form').style.display = 'none'; $('eng-done').style.display = 'block';
+            } catch (e) {
+                fail('Could not send right now. Please try again, or email sinha.anand@gmail.com.');
+                $('eng-send').disabled = false;
+            }
+        }
+
+        document.querySelectorAll('[data-modal]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); open(a.getAttribute('data-modal'), a); }));
+        $('eng-send').addEventListener('click', send);
+        $('eng-close').addEventListener('click', close);
+        overlay.addEventListener('click', ev => { if (ev.target === overlay) close(); });
+        document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && overlay.classList.contains('open')) close(); });
+    })();
+</script>
 
 <script>
     // Repointed 2026-08-15: uses the unified "Anand Sinha — Site" script's
