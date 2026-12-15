@@ -148,7 +148,7 @@ a { color: inherit; text-decoration: none; }
         <div class="hero-stat-detail">Global consulting &amp; IT leadership across four continents</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num" id="signal-edition-count">35</div>
+        <div class="hero-stat-num" id="signal-edition-count">34</div>
         <div class="hero-stat-label">Signal Editions</div>
         <div class="hero-stat-detail">Long-form analysis on geopolitics, finance &amp; identity</div>
       </div>
@@ -182,7 +182,7 @@ a { color: inherit; text-decoration: none; }
       <a class="writing-card" href="https://anandsinhausa.com/signal/">
         <div class="writing-card-eyebrow">Analysis · Est. 2025</div>
         <div class="writing-card-title">The Signal</div>
-        <div class="writing-card-desc">Independent long-form analysis covering geopolitics, finance, Indian identity, elections, and civilizational history. <span id="signal-edition-count-card">35</span> editions published.</div>
+        <div class="writing-card-desc">Independent long-form analysis covering geopolitics, finance, Indian identity, elections, and civilizational history. <span id="signal-edition-count-card">34</span> editions published.</div>
         <span class="writing-card-link">Read the editions →</span>
       </a>
       <a class="writing-card" href="https://upaddetroit.github.io/times/issues/2026-07-july/upad-team.html" target="_blank" rel="noopener">
@@ -371,7 +371,7 @@ async function submitContact() {
     err.classList.add('show');
   } finally { btn.disabled = false; }
 }
-// Signal edition count: live from the master sheet (Active=TRUE rows); static 35 is the fallback
+// Signal edition count: live from the master sheet (Active=TRUE rows); static 34 is the fallback
 (async function () {
   try {
     const res = await fetch(APPS_URL + '?action=editions');
