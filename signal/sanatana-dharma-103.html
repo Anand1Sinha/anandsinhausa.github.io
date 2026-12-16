@@ -466,6 +466,8 @@ body.view-picture .primer{background:#fbf8ee;border:1px solid #e7dcc0;border-lef
 .parts .pn{display:block;font:700 15px Arial;margin-bottom:6px}
 .parts .pq{display:block;font:400 12.5px/1.4 Georgia,serif;opacity:.85}
 .pic-start{margin:6px 0 34px}
+#map .tree a.picked{outline:3px solid #1f6f5c;outline-offset:2px;position:relative}
+#map .tree a.picked:not(.here):after{content:"YOU CLICKED THIS";display:block;margin-top:4px;font:700 10px Arial;letter-spacing:1px;color:#1f6f5c}
 /* tables: never break words mid-word; wide tables scroll inside their frame */
 article td,article th,.primer td,.primer th,article td .word label,article th .word label,.primer td .word label{overflow-wrap:normal;word-break:normal;hyphens:manual}
 .tab{white-space:nowrap}
@@ -1725,7 +1727,7 @@ We pass on <span class="word"><input type="checkbox" id="w131" aria-label="Dharm
 
     /* ══ TAB SWITCHING ══ */
 const byId=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel)), mapBox=byId('map'), backBtn=byId('return'), picker=byId('pick');
-let part='1',mode='picture',origin=null,sourcePoint=null;
+let part='1',mode='picture',origin=null,sourcePoint=null,sourceRoot=false;
 document.body.classList.add('overview-active');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function point(){return {part,mode,y:window.scrollY,hash:location.hash}}
@@ -1739,7 +1741,7 @@ function displayPart(p,m){
  all('.tab-content').forEach(e=>e.classList.toggle('active',(mode==='picture'&&e.id==='overview')||(mode==='overview'&&(e.id==='overview'||e.id==='analysis'))||(mode==='sources'&&e.id==='sources')));
  document.body.classList.remove('overview-active');
  document.body.classList.toggle('view-picture',mode==='picture');document.body.classList.toggle('view-part',mode==='overview');
- backBtn.hidden=!origin;
+ backBtn.hidden=!origin;backBtn.textContent=origin&&origin.via==='map'?'↶ Return to map':'↶ Return';
  const tc=document.querySelector('.tab-container'),at=document.querySelector('.tab.active');if(tc&&at)tc.scrollLeft=Math.max(0,at.offsetLeft-24);
 }
 function current(){
@@ -1768,7 +1770,7 @@ function hideMap(){
  mapBox.classList.remove('on');document.body.style.overflow='';byId('open').focus({preventScroll:true});
 }
 function openChart(root){
- sourcePoint=point();const n=current();
+ sourcePoint=point();sourceRoot=!!root;all('.picked').forEach(x=>x.classList.remove('picked'));const n=current();
  mapBox.classList.add('on');document.body.style.overflow='hidden';
  all('.here').forEach(e=>e.classList.remove('here'));
  const branches=all('.tree>.fork'),branch=branches[Number(part)-1];
@@ -1788,7 +1790,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')byId('close').click();
  if(e.key==='Tab'){let items=all('#map a,#map button').filter(a=>a.offsetWidth);let first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
 });
-backBtn.onclick=()=>{if(!origin)return;let o=origin;origin=null;navigate(o.part,o.mode,null,o.y);mark(o.hash==='#map'?'#part-1':o.hash,true)};
+backBtn.onclick=()=>{if(!origin)return;let o=origin;origin=null;navigate(o.part,o.mode,null,o.y);mark(o.hash==='#map'?'#big-picture':o.hash,true);
+ if(o.via==='map'){openChart(o.root);all('.fork').forEach((f,i)=>{if(o.open&&i<o.open.length)expand(f,o.open[i])});mapBox.scrollTop=o.mapTop;const n=all('#map a')[o.node];if(n)n.classList.add('picked')}};
 picker.onchange=()=>go(picker.value,'overview');
 all('.tab,.read-choice').forEach(e=>{e.setAttribute('role','button');e.tabIndex=0;if(e.dataset.go)e.onclick=()=>{const g=e.dataset.go;g==='picture'?go('1','picture'):g==='sources'?go(part,'sources'):go(g,'overview')};e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}}});
 document.addEventListener('click',e=>{
@@ -1796,7 +1799,7 @@ document.addEventListener('click',e=>{
  let id=a.hash.slice(1);if(!id)return;
  if(id==='map'){e.preventDefault();openChart(mode==="picture")}
  if(/^part-[1-4]$/.test(id)){e.preventDefault();go(id[5],'overview')}
- if(id.startsWith('section-')&&byId(id)){e.preventDefault();if(!origin)origin=mapBox.contains(a)?sourcePoint:point();go(id[8],'analysis',id)}
+ if(id.startsWith('section-')&&byId(id)){e.preventDefault();if(mapBox.contains(a))origin=Object.assign({},sourcePoint,{via:'map',root:sourceRoot,node:all('#map a').indexOf(a),mapTop:mapBox.scrollTop,open:all('.fork').map(f=>!f.lastElementChild.hidden)});else if(!origin)origin=point();go(id[8],'analysis',id)}
 });
 function route(state){
  let id=location.hash.slice(1),match=id.match(/^part-([1-4])(?:-(analysis|sources|quickread))?$/);
