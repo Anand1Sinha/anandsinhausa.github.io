@@ -359,6 +359,15 @@
         .acc-body .note-close{margin:4px 0 14px}
         .data-note{font-size:.92em;border-left:3px solid #C9A227;padding:6px 0 6px 14px;opacity:.9}
 .modal-submit:disabled{opacity:.6;cursor:default}
+                /* ══ SERIES BOX (dynamic — filled by loadSeriesBox, removed if not a series) ══ */
+        .series-box{background:#f8f6f0;border-left:3px solid #D4AF37;padding:20px 25px;
+                    margin:0 0 30px;font-family:Georgia,'Times New Roman',serif;font-style:italic}
+        .series-box p{margin-bottom:10px;font-size:16px;color:#444;font-weight:400}
+        .series-box p:last-child{margin-bottom:0}
+        .series-box strong{font-style:normal;color:#1a1a1a}
+        .series-box a{color:#326891;border-bottom:1px solid #326891;font-style:italic;text-decoration:none}
+        .series-box a:hover{color:#1a4d6d}
+        .series-box:empty{display:none}
         </style>
 </head>
 <body>
@@ -433,6 +442,8 @@
                 <div class="read-choice-arrow">&rarr;</div>
             </div>
         </div>
+
+        <div class="series-box" id="series-box-container"></div>
     </article>
 
     <!-- ══ QUICK READ ══ -->
@@ -992,6 +1003,48 @@
         } catch(e) {}
     }
     document.addEventListener('DOMContentLoaded', syncEditionNumber);
+
+    /* ══ DYNAMIC SERIES BOX — reads Series / SeriesOrder / Subtitle from the sheet; renders nothing unless 2+ rows share a Series ══ */
+    async function loadSeriesBox() {
+        const container = document.getElementById('series-box-container');
+        if (!container) return;
+        try {
+            const res = await fetch(EDITIONS_API_URL + '?action=editions');
+            if (!res.ok) { container.remove(); return; }
+            const data     = await res.json();
+            const editions = data.editions || data;
+            const current  = editions.find(ed => ed.Filename === CURRENT_FILENAME);
+            if (!current || !current.Series) { container.remove(); return; }
+
+            const seriesName = current.Series;
+            const parts = editions
+                .filter(ed => ed.Series === seriesName)
+                .sort((a, b) => (Number(a.SeriesOrder) || 0) - (Number(b.SeriesOrder) || 0));
+            if (parts.length < 2) { container.remove(); return; }
+
+            const currentIndex = parts.findIndex(ed => ed.Filename === CURRENT_FILENAME);
+            let html = '<p><strong>\ud83d\udcda ' + seriesEscape(seriesName) + ' \u2014 Part ' +
+                       (currentIndex + 1) + ' of ' + parts.length + '</strong></p>';
+            parts.forEach((p, i) => {
+                if (p.Filename === CURRENT_FILENAME) {
+                    html += '<p><strong>Part ' + (i + 1) + ' (this article):</strong> ' + seriesEscape(p.Title) + '</p>';
+                } else {
+                    const sub = p.Subtitle ? ' \u2014 ' + seriesEscape(p.Subtitle) : '';
+                    html += '<p><strong>Part ' + (i + 1) + ':</strong> <a href="' + SIGNAL_BASE_URL +
+                            seriesEscape(p.Filename) + '">' + seriesEscape(p.Title) + '</a>' + sub + '</p>';
+                }
+            });
+            container.innerHTML = html;
+        } catch (err) {
+            container.remove();   // fail silently — never show a broken or empty box
+        }
+    }
+    function seriesEscape(str) {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : String(str);
+        return div.innerHTML;
+    }
+    document.addEventListener('DOMContentLoaded', loadSeriesBox);
 
     /* ══ CITE THIS PAGE ══ */
     function copyCitation() {
