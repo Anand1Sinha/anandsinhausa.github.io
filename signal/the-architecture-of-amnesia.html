@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Edition 35 · built from signal-article-shell-v7.html -->
+<!-- Built from signal-article-shell-v7.html · edition number comes only from the master sheet -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -407,7 +407,7 @@
         <div class="article-meta">
             <span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;
             <span>December 2026</span>&nbsp;&middot;&nbsp;
-            <span>Edition <span id="edition-number">35</span></span>&nbsp;&middot;&nbsp;
+            <span id="edition-wrap" hidden>Edition <span id="edition-number"></span>&nbsp;&middot;&nbsp;</span>
             <span>10 min read</span>
         </div>
 
@@ -946,8 +946,7 @@
     /* V6 RULE: CURRENT_FILENAME is a hardcoded string literal, never derived at runtime. */
     const CURRENT_FILENAME   = 'the-architecture-of-amnesia.html';   // hardcoded
     const ARTICLE_TITLE      = 'The Architecture of Amnesia';   // hardcoded: title only, no edition number
-    const EDITION_FALLBACK   = 35;   // fallback only; the live edition is synced from the master sheet
-    let   ARTICLE_NAME       = ARTICLE_TITLE + ' — Edition ' + EDITION_FALLBACK;   // rebuilt after sync
+    let   ARTICLE_NAME       = ARTICLE_TITLE;   // edition number is added only once the master sheet supplies it
     const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
     const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
 
@@ -988,16 +987,19 @@
     /* ══ EDITION NUMBER SYNC ══ */
     async function syncEditionNumber() {
         const edEl = document.getElementById('edition-number');
+        const wrap = document.getElementById('edition-wrap');
         if (!edEl) return;
         try {
-            const res  = await fetch(EDITIONS_API_URL + '?action=editions');
+            const res  = await fetch(EDITIONS_API_URL + '?action=editions', { cache: 'no-store' });
             if (!res.ok) return;
             const data = await res.json();
             const eds  = data.editions || data;
-            const cur  = eds.find(ed => ed.Filename === CURRENT_FILENAME);
-            if (cur) {
-                edEl.textContent = cur.Edition;
-                ARTICLE_NAME = ARTICLE_TITLE + ' — Edition ' + cur.Edition;
+            const cur  = eds.find(ed => String(ed.Filename || '').trim() === CURRENT_FILENAME);
+            const n    = cur && cur.Edition != null ? String(cur.Edition).trim() : '';
+            if (/^[1-9][0-9]*$/.test(n)) {   // otherwise leave the edition out
+                edEl.textContent = n;
+                if (wrap) wrap.hidden = false;
+                ARTICLE_NAME = ARTICLE_TITLE + ' \u2014 Edition ' + n;
                 if (typeof syncShareLinks === 'function') syncShareLinks();
             }
         } catch(e) {}
