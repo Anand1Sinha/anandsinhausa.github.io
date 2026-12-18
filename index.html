@@ -544,8 +544,8 @@
           <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
         </div>
         <input type="text" id="r-name" placeholder="Your name (optional)">
-        <input type="email" id="r-email" placeholder="Your email (optional)">
-        <p class="rate-hint">Your email will not be displayed.</p>
+        <input type="email" id="r-email" placeholder="Your email (required)" required>
+        <p class="rate-hint">Your email will not be displayed. It is used only to count one rating per reader. You may rate again with a different rating.</p>
         <textarea id="r-comment" placeholder="A quick comment (optional)…" style="min-height:70px;"></textarea>
         <label class="rate-check"><input type="checkbox" id="r-subscribe"> Notify me when the next article is published</label>
         <button class="btn-send" onclick="submitRate()">Submit Rating →</button>
@@ -708,8 +708,8 @@ async function submitRate() {
   const name = document.getElementById('r-name').value.trim();
   const email = document.getElementById('r-email').value.trim();
   const notify = document.getElementById('r-subscribe').checked;
-  if (notify && !email) { showModalError('rate', 'Please enter your email to be notified.'); return; }
-  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showModalError('rate', 'Please enter a valid email address.'); return; }
+  if (!email) { showModalError('rate', 'Please enter your email.'); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showModalError('rate', 'Please enter a valid email address.'); return; }
   try {
     await postEngagement({ action: 'rate', article: 'Homepage', stars: selectedStars, comment, name, email });
     if (notify && email) { postEngagement({ action: 'subscribe', article: 'Homepage', name, email }).catch(function () {}); }
