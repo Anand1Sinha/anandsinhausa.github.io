@@ -259,6 +259,9 @@
 .contact-overlay { display: none; position: fixed; inset: 0; background: rgba(26,26,26,0.65); z-index: 500; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(2px); }.contact-overlay.open { display: flex; }.contact-panel { background: #fff; max-width: 520px; width: 100%; padding: 40px 36px; position: relative; border-top: 4px solid var(--gold); box-shadow: 0 24px 64px rgba(0,0,0,0.2); }.contact-close { position: absolute; top: 16px; right: 20px; font-size: 22px; color: #999; cursor: pointer; background: none; border: none; line-height: 1; transition: color 0.15s; }.contact-close:hover { color: #1a1a1a; }.contact-eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); background: #1a1a1a; display: inline-block; padding: 5px 12px; margin-bottom: 14px; }.contact-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }.contact-sub { font-size: 14px; color: #666; margin-bottom: 24px; line-height: 1.6; }.contact-form { display: flex; flex-direction: column; gap: 12px; }.contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 12px 14px; border: 1px solid #d8d3c6; background: #f7f5f0; font-family: 'Inter', sans-serif; font-size: 14px; color: #1a1a1a; outline: none; transition: border-color 0.15s; -webkit-appearance: none; }.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: #2b3e50; }.contact-form input::placeholder, .contact-form textarea::placeholder { color: #aaa; }.contact-form textarea { min-height: 110px; resize: vertical; }.btn-send { width: 100%; padding: 14px; background: #1a1a1a; color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.15s; margin-top: 4px; }.btn-send:hover { background: #2b3e50; }.contact-success { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 360px; margin: -4px; padding: 36px 32px; border: 1px solid #e3dccb; outline: 1px solid #efe9d8; outline-offset: -8px; background: #fff; }.contact-success-brand { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: #1a1a1a; padding-bottom: 12px; margin-bottom: 26px; border-bottom: 2px solid var(--gold); }.contact-success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: #1a1a1a; font-size: 32px; line-height: 64px; font-weight: 700; margin-bottom: 20px; }.contact-success-title { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px; line-height: 1.2; }.contact-success-msg { font-size: 17px; color: #444; line-height: 1.65; max-width: 360px; margin: 0 auto; }.contact-success-close { margin-top: 26px; padding: 11px 28px; background: #1a1a1a; color: #fff; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; }.contact-success-close:hover { background: #2b3e50; }
 /* Rate / Subscribe / Feedback additions */
 .star-row { display: flex; gap: 6px; font-size: 30px; line-height: 1; margin-bottom: 2px; }.star { color: #d8d3c6; cursor: pointer; transition: color 0.15s; user-select: none; }.star.active { color: var(--gold-dk, #c49a20); }.modal-error { display: none; color: #b3261e; font-size: 12.5px; margin-top: 2px; }.modal-error.show { display: block; }
+.rate-hint{font-size:12px;color:#888;margin:-4px 0 10px;text-align:left}
+.rate-check{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:14px;line-height:1.4;cursor:pointer;text-align:left;color:#333}
+.contact-form .rate-check input[type=checkbox]{width:18px;height:18px;min-width:18px;padding:0;margin:0;flex:none;accent-color:#D4AF37}
 /* About section buttons — theme-specific */
 [data-theme="B"] .about-contact-btn { border-color: #1a1a1a !important; color: #1a1a1a !important; background: transparent !important; }[data-theme="B"] .about-contact-btn:hover { background: #1a1a1a !important; color: #fff !important; }[data-theme="C"] .about-contact-btn { border-color: var(--gold) !important; color: var(--gold) !important; background: transparent !important; }[data-theme="C"] .about-contact-btn:hover { background: var(--gold) !important; color: #000 !important; }
 /* btn-about also needs theme B fix */
@@ -541,7 +544,10 @@
           <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
         </div>
         <input type="text" id="r-name" placeholder="Your name (optional)">
+        <input type="email" id="r-email" placeholder="Your email (optional)">
+        <p class="rate-hint">Your email will not be displayed.</p>
         <textarea id="r-comment" placeholder="A quick comment (optional)…" style="min-height:70px;"></textarea>
+        <label class="rate-check"><input type="checkbox" id="r-subscribe"> Notify me when the next article is published</label>
         <button class="btn-send" onclick="submitRate()">Submit Rating →</button>
         <p class="modal-error" id="rate-error"></p>
       </div>
@@ -700,8 +706,13 @@ async function submitRate() {
   if (!selectedStars) { showModalError('rate', 'Please select a star rating.'); return; }
   const comment = document.getElementById('r-comment').value.trim();
   const name = document.getElementById('r-name').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const notify = document.getElementById('r-subscribe').checked;
+  if (notify && !email) { showModalError('rate', 'Please enter your email to be notified.'); return; }
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showModalError('rate', 'Please enter a valid email address.'); return; }
   try {
-    await postEngagement({ action: 'rate', article: 'Homepage', stars: selectedStars, comment, name });
+    await postEngagement({ action: 'rate', article: 'Homepage', stars: selectedStars, comment, name, email });
+    if (notify && email) { postEngagement({ action: 'subscribe', article: 'Homepage', name, email }).catch(function () {}); }
     document.getElementById('rate-form-wrap').style.display = 'none';
     document.getElementById('rate-success').style.display = 'flex';
   } catch (err) {
