@@ -3,7 +3,7 @@
      Chrome (header, engagement bar, modals, backend script) is copied from the v8.2 shell.
      The tab bar, Overview and Quick Read tabs are intentionally dropped: this article is one page with accordions.
      v5 article CSS is scoped under #rv so it cannot affect shell components.
-     Build: 20261221-0155 -->
+     Build: 20261221-1232 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -413,6 +413,10 @@
         #rv .series-box a{color:#326891}
         #rv .series-box a:hover{color:#1a4d6d}
 
+        #rv .series-strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:18px 0 22px;padding:10px 14px;background:#f8f6f0;border-left:4px solid #D4AF37;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#444}
+        #rv .series-strip .ss-label{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#b8860b}
+        #rv .series-strip a{color:#2b3e50;font-weight:700;border-bottom:1px solid #2b3e50}
+
     </style>
 </head>
 <body>
@@ -449,13 +453,10 @@
         <p class="sub">Reclaiming Civilizational Confidence</p>
         <div class="article-meta"><span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;<span>December 2026</span>&nbsp;&middot;&nbsp;<span>Edition <span id="edition-number">[N]</span></span>&nbsp;&middot;&nbsp;<span>41 min read</span></div>
         <p class="dek">What happens when the children of a civilization know more about those who conquered it than those who created its wealth and knowledge? What happens when an inherited account of the past becomes the standard against which they measure their own culture? This is the question behind the revival of Bharat: not simply what we lost, but what we can recover when we understand our inheritance and recognize the abilities of the people who built it.</p>
+        <div class="series-strip"><span class="ss-label">You may also want to read</span><span class="ss-text"><a href="https://anandsinhausa.com/signal/borrowed-mirror.html?from=revival">The Borrowed Mirror</a> &mdash; the same question from the cultural side: what the textbooks left out, how that shaped what we call great, and where the names India and Hindu came from.</span></div>
         <!-- SERIES BOX — empty container; removes itself unless the sheet gives this article a Series shared by 2+ rows. -->
         <div class="series-box" id="series-box-container"></div>
         <div class="intro"><p>Political independence restored India&#x27;s authority over its own affairs in 1947. Intellectual independence requires something more: the ability to examine the narratives we inherited, identify how they took hold, and correct them where the evidence demands. The Borrowed Mirror examined how those narratives entered our cultural imagination; this essay asks how they were established, what they left us, what is being done to change them, and what the next generation can do with the opportunities before it.</p><p>The answer is not to withdraw from the world or to substitute one unquestioned assertion for another. It is to engage with the world as people who know where they come from, who can test what they are told, and who have the confidence to contribute something of their own.</p></div>
-        <div class="related-signal-inline">
-            <span class="rsi-label">Related Signal</span>
-            <a href="https://anandsinhausa.com/signal/borrowed-mirror.html" class="rsi-link">The Borrowed Mirror<span class="rsi-desc"> &mdash; how these inherited narratives entered our cultural imagination</span></a>
-        </div>
         <div class="roadmap-label">What the five chapters cover</div>
         <div class="roadmap">
             <div class="road"><span class="road-n">1</span><span class="road-t"><b>Inheritance.</b> Bharat was among the world’s advanced civilizations millennia before British rule.</span></div>
@@ -480,7 +481,7 @@
 <p>Economic scale is another measure of that capacity. Angus Maddison estimated India&#x27;s share of global output at about 33 percent in the first century CE and approximately 24 percent in 1700; by 1950 it stood at 4.2 percent and by 1973 at 3.1 percent. The archaeological remains, the surviving knowledge traditions and the estimates of economic output together reveal the breadth of the civilization that was already here before the colonial powers arrived. Sanātana Dharma, among the world&#x27;s oldest living religious traditions, is part of this extraordinary inheritance. <a class="cite" href="#source-20" data-source="20" title="Sources 20–22,61">[20–22,61]</a></p>
 <p>Ask yourself how much of this your parents learned at school, and how much they discovered for themselves much later. If their education gave them an incomplete picture, how could they pass the full story on to you? Before we can understand why external validation has become so important to some of us, we must examine who shaped what we were taught.</p>
 </div>
-        <p class="lead-in">Bharat&#x27;s inheritance is recorded in its cities, universities, mathematics, medicine, temples and trade. Tap any line below to see the evidence.</p><div class="accordion">
+        <p class="lead-in">Most of us were taught very little of this. Here is some of what the classroom left out. Tap any line below to see the evidence.</p><div class="accordion">
 <details class="item" id="evidence-1-1"><summary>Harappan engineering: what was happening elsewhere 5,000 years ago?</summary><div class="detail-body">
 <p>At Harappa archaeological deposits dated to approximately 3300 BCE establish the depth of the settlement&#x27;s roots. Dholavira&#x27;s occupation from around 3000 BCE to 1500 BCE reveals planned urban sectors, elaborate water reservoirs, drains and trade connections. At Mohenjo-daro the surviving ruins likewise testify to urban planning on a substantial scale.</p>
 <p>For perspective, English Heritage dates Stonehenge&#x27;s earlier earthwork to around 3000 BCE and its principal stone settings to around 2500 BCE, in the late Neolithic. While ancient Britons accomplished their own impressive feats of monument construction, the Harappan settlements demonstrate engineering applied to organized urban life. This comparison establishes an important contemporary difference in the documented types of achievement; it is not a ranking of the worth of entire peoples. The Harappan script has not been deciphered, so none of these finds by itself establishes the date or exact beliefs of Sanātana Dharma.</p>

@@ -890,6 +890,79 @@ body {
             max-width: 1200px;
             margin: 0 auto;
         }
+
+        /* SEQUEL LINK: Revival of Bharat */
+        .back-to-revival {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin: -10px 0 26px;
+            padding: 12px 16px;
+            background-color: #f8f6f0;
+            border-left: 4px solid #D4AF37;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .back-to-revival.show { display: flex; }
+        .back-to-revival a {
+            font-weight: 700;
+            color: #2b3e50;
+            border-bottom: none;
+            text-decoration: none;
+        }
+        .back-to-revival a:hover { color: #000; border-bottom: none; }
+        .series-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px 12px;
+            margin: 0 0 22px;
+            padding: 10px 14px;
+            background-color: #f8f6f0;
+            border-left: 4px solid #D4AF37;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            color: #444;
+        }
+        .series-strip .ss-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #b8860b;
+        }
+        .series-strip a { color: #2b3e50; font-weight: 700; border-bottom: 1px solid #2b3e50; }
+        .series-strip a:hover { color: #000; border-bottom-color: #000; }
+        .sequel-box {
+            background-color: #f8f6f0;
+            border-left: 4px solid #D4AF37;
+            padding: 26px 28px;
+            margin: 40px 0 10px;
+        }
+        .sequel-label {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #b8860b;
+            margin-bottom: 10px;
+        }
+        .sequel-box p { margin-bottom: 16px; font-size: 17px; color: #333; }
+        .sequel-btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background-color: #2b3e50;
+            color: #fff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 4px;
+            border-bottom: none;
+            text-decoration: none;
+        }
+        .sequel-btn:hover { color: #D4AF37; border-bottom: none; opacity: 0.95; }
         </style>
 </head>
 <body>
@@ -915,8 +988,12 @@ body {
 
 <main class="container">
 
+    <div class="back-to-revival" id="back-to-revival"><span aria-hidden="true">&larr;</span> <a href="https://anandsinhausa.com/signal/revival-of-bharat.html">Back to Revival of Bharat</a></div>
+
     <!-- TAB 1: THE GAP -->
     <article id="gap" class="tab-content active">
+
+        <div class="series-strip"><span class="ss-label">You may also want to read</span><span class="ss-text"><a href="https://anandsinhausa.com/signal/revival-of-bharat.html">Revival of Bharat</a> &mdash; it takes this argument forward: what Bharat built, why so little of it was taught, and a road map to becoming Vishwa Guru again.</span></div>
 
         <div class="article-category">CIVILIZATION · HISTORY · IDENTITY · JUNE 2026</div>
 
@@ -1112,6 +1189,12 @@ body {
         <p>The borrowed mirror problem has many layers. The textbooks were one layer. The cinema was another. The cultural hierarchies were another. The city names were another. The name of the country itself, and the name of the tradition itself, are the deepest layer — the most intimate, because they are the words used every day without thinking about where they came from or what they replaced. A civilization that knows its own name is not the same as one that answers to someone else's. The name Bharata carries within it the Mahabharata, the Vishnu Purana, and the full inheritance of what this article has spent four sections trying to describe. The name Sanatana Dharma carries within it a tradition that predates the categories used to describe it, a way of being in the world that was never a religion in the sense that word implies and never needed to be. Recovering these names is not nostalgia. It is precision. It is the simple act of calling things what they were always called — by the people who built them, named them, and passed them on.</p>
 
         <p class="closing-line">Because the story we tell about our ancestors eventually becomes the story we tell about ourselves. And the name we use for ourselves is where every story begins.</p>
+
+        <div class="sequel-box">
+            <div class="sequel-label">The sequel</div>
+            <p>This series ends by asking what a civilization does once it sees its own record clearly. <strong>Revival of Bharat</strong> takes that question forward: a road map to becoming Vishwa Guru again.</p>
+            <a class="sequel-btn" href="https://anandsinhausa.com/signal/revival-of-bharat.html">Read: Revival of Bharat &rarr;</a>
+        </div>
 
         <p class="disclaimer">Sources: Comparative philology of the Sindhu/Hindu/India etymology is documented in standard Indo-European linguistic scholarship. Vishnu Purana, Book II, Chapter 3 on Bharatavarsha. Constitution of India, Article 1. The coinage of "Hinduism" as a term is discussed in Will Durant, <em>The Story of Civilization</em>, and in Brian Pennington, <em>Was Hinduism Invented?</em> (2005). City renaming chronology sourced from state government records and historical records of the respective municipalities.</p>
 
@@ -1520,6 +1603,18 @@ body {
             return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
         } catch(e) { return String(raw); }
     }
+    // Back link to Revival of Bharat: shown only when the reader arrived from it
+    (function () {
+        try {
+            var fromParam = new URLSearchParams(window.location.search).get('from') === 'revival';
+            var fromRef = (document.referrer || '').indexOf('revival-of-bharat') !== -1;
+            if (fromParam || fromRef) {
+                var bar = document.getElementById('back-to-revival');
+                if (bar) bar.classList.add('show');
+            }
+        } catch (e) { /* leave hidden */ }
+    })();
+
     document.addEventListener('DOMContentLoaded', loadEditions);
 
 </script>
