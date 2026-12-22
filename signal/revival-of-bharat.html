@@ -3,7 +3,7 @@
      Chrome (header, engagement bar, modals, backend script) is copied from the v8.2 shell.
      The tab bar, Overview and Quick Read tabs are intentionally dropped: this article is one page with accordions.
      v5 article CSS is scoped under #rv so it cannot affect shell components.
-     Build: 20261221-2257 -->
+     Build: 20261221-2353 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -459,7 +459,7 @@
         <div class="article-category">History &amp; Civilization</div>
         <h2 class="rv-title">Revival of Bharat</h2>
         <p class="sub">Reclaiming Civilizational Confidence</p>
-        <div class="article-meta"><span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;<span>December 2026</span>&nbsp;&middot;&nbsp;<span>Edition <span id="edition-number">[N]</span></span>&nbsp;&middot;&nbsp;<span>41 min read</span></div>
+        <div class="article-meta"><span class="author">Anand Sinha</span>&nbsp;&middot;&nbsp;<span>December 2026</span>&nbsp;&middot;&nbsp;<span>Edition <span id="edition-number">38</span></span>&nbsp;&middot;&nbsp;<span>41 min read</span></div>
         <p class="dek">What happens when the children of a civilization know more about those who conquered it than those who created its wealth and knowledge? What happens when an inherited account of the past becomes the standard against which they measure their own culture? This is the question behind the revival of Bharat: not simply what we lost, but what we can recover when we understand our inheritance and recognize the abilities of the people who built it.</p>
         <div class="series-strip"><span class="ss-label">You may also want to read</span><span class="ss-text"><a href="https://anandsinhausa.com/signal/borrowed-mirror.html?from=revival">The Borrowed Mirror</a> &mdash; the same question from the cultural side: what the textbooks left out, how that shaped what we call great, and where the names India and Hindu came from.</span></div>
         <!-- SERIES BOX — empty container; removes itself unless the sheet gives this article a Series shared by 2+ rows. -->
@@ -994,6 +994,14 @@
         <div class="modal-title">Subscribe to The Signal</div>
         <div class="modal-field"><label>Name (optional)</label><input type="text" id="sub-name" placeholder="Your name"></div>
         <div class="modal-field"><label>Email *</label><input type="email" id="sub-email" placeholder="your@email.com"></div>
+        <div class="modal-field sub-areas"><label>What would you like to receive?</label>
+            <label class="modal-check"><input type="checkbox" id="sub-all" checked> <b>All areas</b></label>
+            <label class="modal-check"><input type="checkbox" class="sub-area" value="Geopolitics"> Geopolitics</label>
+            <label class="modal-check"><input type="checkbox" class="sub-area" value="Finance and Technology"> Finance and Technology</label>
+            <label class="modal-check"><input type="checkbox" class="sub-area" value="Politics and Elections"> Politics and Elections</label>
+            <label class="modal-check"><input type="checkbox" class="sub-area" value="Bharat Civilizational History"> Bharat Civilizational History</label>
+            <label class="modal-check"><input type="checkbox" class="sub-area" value="Sanatana Dharma and Indic Thought"> Sanatana Dharma and Indic Thought</label>
+        </div>
         <button class="modal-submit" onclick="submitSubscribe()">Subscribe</button>
         <div class="modal-status" id="sub-status"></div>
     </div>
@@ -1037,7 +1045,7 @@
        NEVER use window.location.pathname, location.href, or any runtime URL derivation. */
     const CURRENT_FILENAME   = 'revival-of-bharat.html';   // hardcoded — change per article
     const ARTICLE_TITLE      = 'Revival of Bharat';   // hardcoded: title only, no edition number
-    const EDITION_FALLBACK   = 0;   // [N] fallback only (set to this article's edition); live edition syncs from the master sheet
+    const EDITION_FALLBACK   = 38;   // [N] fallback only (set to this article's edition); live edition syncs from the master sheet
     let   ARTICLE_NAME       = ARTICLE_TITLE + ' — Edition ' + EDITION_FALLBACK;   // rebuilt after sync, used for share, feedback, ratings, subscribe
     const SIGNAL_BASE_URL    = 'https://anandsinhausa.com/signal/';
     const ARTICLE_URL        = SIGNAL_BASE_URL + CURRENT_FILENAME;
@@ -1111,6 +1119,14 @@
     }
 
     /* ══ SUBSCRIBE ══ */
+    /* Subject choice: "All areas" is the default. Ticking a subject clears "All areas"; clearing every subject returns to "All areas". */
+    (function () {
+        const all = document.getElementById('sub-all'); const boxes = Array.from(document.querySelectorAll('.sub-area'));
+        if (!all) return;
+        all.addEventListener('change', () => { if (all.checked) boxes.forEach(b => b.checked = false); else if (!boxes.some(b => b.checked)) all.checked = true; });
+        boxes.forEach(b => b.addEventListener('change', () => { if (b.checked) all.checked = false; else if (!boxes.some(x => x.checked)) all.checked = true; }));
+    })();
+    function chosenAreas() { const all = document.getElementById('sub-all'); if (!all || all.checked) return 'ALL'; const v = Array.from(document.querySelectorAll('.sub-area:checked')).map(b => b.value); return v.length ? v : 'ALL'; }
     async function submitSubscribe() {
         const email  = document.getElementById('sub-email').value.trim();
         const name   = document.getElementById('sub-name').value.trim();
@@ -1118,9 +1134,9 @@
         if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#c00'; return; }
         status.textContent = 'Submitting…'; status.style.color = '#666'; busy('subscribeModal', true);
         try {
-            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email }) });
+            const res  = await fetch(ENGAGEMENT_API_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', article: ARTICLE_NAME, name, email, areas: chosenAreas() }) });
             const data = await res.json();
-            if (data.ok) finishModal('subscribeModal', status, 'Subscribed. Thank you.', ['sub-email', 'sub-name']);
+            if (data.ok) finishModal('subscribeModal', status, 'Subscribed. Thank you.', ['sub-email', 'sub-name'], () => { const al = document.getElementById('sub-all'); if (al) { al.checked = true; document.querySelectorAll('.sub-area').forEach(b => b.checked = false); } });
             else throw new Error(data.error);
         } catch(e) { status.textContent = 'Something went wrong. Please try again.'; status.style.color = '#c00'; busy('subscribeModal', false); }
     }
