@@ -3,7 +3,7 @@
      Chrome (header, engagement bar, modals, backend script) is copied from the v8.2 shell.
      The tab bar, Overview and Quick Read tabs are intentionally dropped: this article is one page with accordions.
      v5 article CSS is scoped under #rv so it cannot affect shell components.
-     Build: 20261221-2209 -->
+     Build: 20261221-2257 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -635,11 +635,12 @@
 <span class="evidence">Sources: <a href="#source-92" data-source="92">[92]</a>, <a href="#source-93" data-source="93">[93]</a>, <a href="#source-94" data-source="94">[94]</a>, <a href="#source-78" data-source="78">[78]</a>, <a href="#source-71" data-source="71">[71]</a>, <a href="#source-72" data-source="72">[72]</a></span>
 </div></details>
 <details class="item" id="evidence-2-12"><summary>Was the colonial interpretation simply retained in independent India?</summary><div class="detail-body">
-<div class="contested"><div class="c-label">Position</div><p>Some critics argue that independent India never systematically undid the colonial picture. Macaulay&#x27;s premise, that European learning outranked Indian learning, was rejected in speeches but, they say, not replaced in the classroom. Generations of students still met pre-British India mainly through conquest and social failings, and British rule mainly through what it brought, such as railways and a common administration, with little on India&#x27;s own science, institutions and achievements.</p></div>
+<div class="contested"><div class="c-label">Position</div><p>The question is what the generations schooled after 1947 actually learned. Some critics argue that independent India never systematically undid the colonial picture. Macaulay&#x27;s premise, that European learning outranked Indian learning, was rejected in speeches but, they say, not replaced in the classroom. Generations of students still met pre-British India mainly through conquest and social failings, and British rule mainly through what it brought, such as railways and a common administration, with little on India&#x27;s own science, institutions and achievements. On this view, a whole generation grew up knowing less of what Bharat built than the record supports.</p></div>
 <div class="contested"><div class="c-label">Evidence</div><p>Macaulay&#x27;s 1835 Minute ranks European learning above Indian learning in so many words. Published textbooks show how such judgments, and later revisions, reach students. Any specific claim can be checked against the textbook edition itself and against inscriptions, surviving texts and contemporary records.</p></div>
 <div class="contested"><div class="c-label">Critics&#x27; answer</div><p>Defenders of the post-independence curriculum point to documented counter-examples. NCERT&#x27;s earlier Class VIII Our Pasts – III rejects James Mill&#x27;s portrait of pre-British India as backward, the earlier Class VII text discusses regional temple architecture, and the 2005 teaching guidance endorses multiple perspectives. They argue that no single colonial view was simply copied. What these examples establish is that individual corrections existed. They do not show how much of the whole curriculum they covered, or what most students took away.</p></div>
-<div class="contested"><div class="c-label">Status</div><p>Documented: Macaulay&#x27;s ranking, and individual textbook choices and corrections on both sides. Not yet established: how much of the curriculum, edition by edition, kept the older picture, and what students actually learned from it. That comparison has not been done, so the question stays open. Until it is, the claim that the colonial view was retained and the claim that it was corrected need the same standard of evidence.</p></div>
-<span class="evidence">Sources: <a href="#source-24" data-source="24">[24]</a>, <a href="#source-31" data-source="31">[31]</a>, <a href="#source-32" data-source="32">[32]</a>, <a href="#source-33" data-source="33">[33]</a>, <a href="#source-35" data-source="35">[35]</a>, <a href="#source-60" data-source="60">[60]</a>, <a href="#source-77" data-source="77">[77]</a></span>
+<div class="contested"><div class="c-label">Today</div><p>Since 2025 NCERT&#x27;s new textbooks, written under the 2023 curriculum framework, bring more of this material to students: ancient dynasties and cultural heritage, regional kingdoms, the Bhakti tradition, and India&#x27;s ancient science, medicine and trade (see Chapter 4). A generation is now meeting more of what Bharat built. How far this shapes what children come away believing will also depend on the teachers and parents who pass it on, many of whom learned from the earlier books.</p></div>
+<div class="contested"><div class="c-label">Status</div><p>Documented: Macaulay&#x27;s ranking, individual textbook choices and corrections on both sides, and the 2025 change of textbooks. Not yet established: how much of the curriculum since 1947 kept the older picture, and what students took away from it. Until that comparison is done, the same standard of evidence applies to every claim, whichever way it falls. The curriculum remains the one input every student in a system shares, though it works alongside teachers and parents.</p></div>
+<span class="evidence">Sources: <a href="#source-24" data-source="24">[24]</a>, <a href="#source-31" data-source="31">[31]</a>, <a href="#source-32" data-source="32">[32]</a>, <a href="#source-33" data-source="33">[33]</a>, <a href="#source-35" data-source="35">[35]</a>, <a href="#source-60" data-source="60">[60]</a>, <a href="#source-77" data-source="77">[77]</a>, <a href="#source-69" data-source="69">[69]</a>, <a href="#source-76" data-source="76">[76]</a>, <a href="#source-103" data-source="103">[103]</a></span>
 </div></details>
 <details class="item" id="evidence-2-13"><summary>Cinema: why financing and on-screen representation must be separated</summary><div class="detail-body">
 <div class="contested"><div class="c-label">Position</div><p>Viewers have questioned whether recurrent depictions of Hindu temple priests as exploitative or superstitious reflect a broader hierarchy of cultural esteem, and whether the film industry&#x27;s financial structure contributed to those depictions.</p></div>
@@ -1261,6 +1262,16 @@
         });
         row.appendChild(btn); body.appendChild(row);
     });
+
+    /* Sources list: same Close button at the end of the list */
+    (function(){
+        const det = document.getElementById('source-details'); if (!det) return;
+        const row = document.createElement('div'); row.className = 'close-row';
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'close-btn';
+        btn.innerHTML = 'Close &times;';
+        btn.addEventListener('click', () => { det.open = false; setTimeout(() => det.scrollIntoView({ block: 'start', behavior: 'auto' }), 40); });
+        row.appendChild(btn); det.appendChild(row);
+    })();
 
     /* ══ SOURCES live at the end of Chapter 5: citation links switch tab, open the list, scroll to the entry ══ */
     function goSource(hash){
