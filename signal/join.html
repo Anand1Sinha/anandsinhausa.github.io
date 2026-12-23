@@ -71,7 +71,6 @@ else if(!E||!X||!T){fail('This link is not valid.');}else{
       var h='Welcome to The Signal'+(r.first?', '+r.first:'')+'.';
       try{sessionStorage.setItem('sigjoined',h);sessionStorage.removeItem('sigq');}catch(e){}
       main.innerHTML='<h1>'+esc(h)+'</h1><p>You are now subscribed, and a welcome message is on its way to your inbox.</p>'+home;
-      openDlg(h,r.message||'Thank you for subscribing.','',null);
     } else { fail((r&&(r.message||r.error))||'Something went wrong. Please tap the button in the email once more.'); }
   }).catch(function(){fail('Something went wrong. Please tap the button in the email once more.');});
 }
