@@ -48,7 +48,8 @@ input:focus{outline:2px solid #D4AF37;outline-offset:1px}
 <script>
 
 var API='https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
-function qp(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return ''}}
+var Q=(function(){var s=location.search;try{if(s&&s.length>1){sessionStorage.setItem('sigq',s);history.replaceState(null,'',location.pathname);return s;}return sessionStorage.getItem('sigq')||'';}catch(e){return s;}})();
+function qp(n){try{return new URLSearchParams(Q).get(n)||''}catch(e){return ''}}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 var ov=document.getElementById('ov'),lastFocus=null,onClose=null;
 function openDlg(title,msg,extra,cb){lastFocus=document.activeElement;onClose=cb||null;document.getElementById('dt').textContent=title;document.getElementById('dm').textContent=msg;document.getElementById('dx').innerHTML=extra||'';ov.classList.add('on');document.getElementById('dc').focus();}
