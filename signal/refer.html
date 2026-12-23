@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Refer a friend &middot; The Signal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9E4D8;color:#222;font-family:Georgia,'Times New Roman',Times,serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:24px 12px 48px}
+.card{background:#FBF9F4;border:1px solid #e0d8cc}
+.mast{background:#F4F1EB;text-align:center;padding:24px 32px 0}
+.pres{display:flex;align-items:center;gap:10px;font:11px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#8a6d12}
+.pres:before,.pres:after{content:"";flex:1;height:1px;background:#D4AF37}
+.mast img{display:block;margin:10px auto 0;width:300px;max-width:100%;height:auto}
+.tag{font:10px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#1a1a1a;padding:2px 0 16px}
+.bar{background:#F4F1EB;padding:0 32px 12px}
+.bar div{border-top:1px solid #D4AF37;padding-top:10px;display:flex;justify-content:space-between;font:11px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a}
+.body{padding:26px 32px 30px;font-size:17px;line-height:1.75}
+h1{margin:0 0 14px;font-size:28px;line-height:1.2;color:#000}
+p{margin:0 0 14px}
+.small{font:14px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#6b6b6b}
+blockquote{margin:6px 0 20px;padding:10px 16px;border-left:3px solid #D4AF37;background:#F4F1EB;font-style:italic}
+label{display:block;font:11px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8a6d12;margin:0 0 4px}
+input{display:block;width:100%;padding:11px 12px;margin:0 0 16px;font:17px Georgia,serif;border:1px solid #c9bfae;background:#fff;border-radius:2px}
+input:focus{outline:2px solid #D4AF37;outline-offset:1px}
+.btn{display:inline-block;padding:14px 34px;background:#1a1a1a;color:#F4F1EB;border:0;border-radius:3px;font:700 13px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:#000}.btn[disabled]{opacity:.6;cursor:wait}
+.btn.gold{background:#D4AF37;color:#000}
+.err{margin:14px 0 0;color:#8a1f11;font:14px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;min-height:1em}
+.foot{padding:16px 32px 22px;border-top:3px solid #D4AF37;font:12px/1.7 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#6b6b6b}
+.foot a{color:#6b6b6b}
+.ov{position:fixed;inset:0;background:rgba(17,17,17,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.dlg{position:relative;background:#FBF9F4;border-top:4px solid #D4AF37;max-width:460px;width:100%;padding:30px 30px 26px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dlg h2{margin:0 0 10px;font-size:23px;line-height:1.25;color:#000}
+.dlg p{font-size:16px;line-height:1.7}
+.x{position:absolute;top:8px;right:12px;border:0;background:none;font:30px/1 Arial,sans-serif;color:#6b6b6b;cursor:pointer;padding:4px 8px}
+.x:hover{color:#000}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:520px){.mast,.bar,.body,.foot{padding-left:20px;padding-right:20px}h1{font-size:24px}.dlg{padding:26px 22px 22px}}
+</style></head><body>
+<div class="wrap"><div class="card">
+<div class="mast"><div class="pres">Anand Sinha presents</div><img src="https://anandsinhausa.com/assets/email/signal-masthead-plate-960.png" alt="The Signal" width="300"><div class="tag">Perspectives &bull; Analysis &bull; Insight</div></div>
+<div class="bar"><div><span>Refer a friend</span><span>The Signal</span></div></div>
+<div class="body" id="main"><p class="small">One moment, please.</p></div>
+<div class="foot"><strong style="color:#000;font-family:Georgia,serif;font-size:15px">Anand Sinha</strong><br><em style="font-family:Georgia,serif;font-size:14px">Author &amp; Editor, The Signal &middot; <a href="https://anandsinhausa.com/signal/">anandsinhausa.com/signal</a></em></div>
+</div></div>
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><button class="x" id="dc" aria-label="Close">&times;</button><h2 id="dt"></h2><p id="dm"></p><div id="dx"></div><div class="row"><button class="btn" id="dc2" type="button">Close</button></div></div></div>
+<script>
+
+var API='https://script.google.com/macros/s/AKfycbwtVwCmtQI2QmYW47rzQUrm1kgghpcqGgaYHdfUWXFv9EglpJ8UgS_XJPj2i1xLxzLa5w/exec';
+function qp(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return ''}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var ov=document.getElementById('ov'),lastFocus=null,onClose=null;
+function openDlg(title,msg,extra,cb){lastFocus=document.activeElement;onClose=cb||null;document.getElementById('dt').textContent=title;document.getElementById('dm').textContent=msg;document.getElementById('dx').innerHTML=extra||'';ov.classList.add('on');document.getElementById('dc').focus();}
+function closeDlg(){ov.classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus();if(onClose){var f=onClose;onClose=null;f();}}
+document.getElementById('dc').addEventListener('click',closeDlg);
+document.getElementById('dc2').addEventListener('click',closeDlg);
+ov.addEventListener('click',function(e){if(e.target===ov)closeDlg();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))closeDlg();});
+function post(obj){return fetch(API,{method:'POST',body:JSON.stringify(obj)}).then(function(r){return r.json();});}
+
+var E=qp('email'),T=qp('t'),A=qp('a'),left=0,week=10;
+var main=document.getElementById('main');
+function bad(m){main.innerHTML='<h1>This link is not valid.</h1><p>'+esc(m||'Please use the Refer button in a recent email from The Signal.')+'</p><p><a class="btn" href="https://anandsinhausa.com/signal/">Visit The Signal</a></p>';}
+function leftLine(){return 'You may invite up to <strong>'+week+'</strong> friends a week. You have <strong id="lf">'+left+'</strong> invitation'+(left===1?'':'s')+' left this week.';}
+function draw(d){
+  week=d.week;left=d.left;
+  main.innerHTML='<h1>Refer a friend</h1>'+
+  '<p>Invite someone who would value The Signal. Your friend will receive a single email from me, with a button to accept. They join the list <strong>only if they tap it</strong>; if they ignore it, nothing further happens and I will not write to them again.</p>'+
+  '<p class="small" id="ll">'+leftLine()+'</p>'+
+  '<p class="small" style="margin-bottom:4px">Your friend will read this note, signed with your first name:</p><blockquote>'+esc(d.note)+'</blockquote>'+
+  '<label for="fn">Your friend&rsquo;s name</label><input id="fn" maxlength="60" autocomplete="off">'+
+  '<label for="fe">Your friend&rsquo;s email</label><input id="fe" type="email" maxlength="120" autocomplete="off">'+
+  '<button class="btn" id="sv" type="button">Send invitation</button><div class="err" id="er" role="alert"></div>';
+  document.getElementById('sv').addEventListener('click',send);
+}
+function send(){
+  var b=document.getElementById('sv'),er=document.getElementById('er'),n=document.getElementById('fn'),f=document.getElementById('fe');
+  er.textContent='';b.disabled=true;b.textContent='Sending…';
+  post({action:'refer-send',email:E,t:T,friendName:n.value,friendEmail:f.value,a:A}).then(function(r){
+    b.disabled=false;b.textContent='Send invitation';
+    if(r&&r.ok){ n.value='';f.value='';if(left>0)left--;document.getElementById('ll').innerHTML=leftLine();openDlg('Thank you',r.message||'Your invitation is on its way.','',function(){n.focus();}); }
+    else{ er.textContent=(r&&(r.message||r.error))||'Something went wrong. Please try again.'; }
+  }).catch(function(){b.disabled=false;b.textContent='Send invitation';er.textContent='Something went wrong. Please check your connection and try again.';});
+}
+if(!E||!T){bad();}else{
+  fetch(API+'?action=refer-info&email='+encodeURIComponent(E)+'&t='+encodeURIComponent(T)).then(function(r){return r.json();}).then(function(d){ if(d&&d.ok)draw(d);else bad(d&&d.message); }).catch(function(){bad('The page could not be loaded. Please try again in a moment.');});
+}
+</script></body></html>
