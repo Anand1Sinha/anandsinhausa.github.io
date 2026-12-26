@@ -259,15 +259,67 @@ function hotelCard(h, n) {
   ]);
 }
 
+const SHORT = { 'Avg per night (USD)': 'Per night', 'Total, 5 nights (USD)': '5 nights', 'Google rating': 'Google',
+  'Room quoted': 'Room', 'Opened / renovated': 'Opened', 'Number of rooms': 'Rooms', 'Air conditioning': 'AC', '24-hour front desk': '24-hr desk',
+  Cleanliness: 'Clean', Cancellation: 'Cancel', 'Room size': 'Size (sq ft)', 'Taxes included': 'taxes included' };
+
+// Splits a cell into a main value and a smaller second line.
+function parts(label, v) {
+  let m;
+  if (label === 'Room size') v = v.replace(/ sq ft/i, '');
+  if (/^not available$/i.test(v)) return ['–', ''];
+  if (/^not confirmed/i.test(v)) return ['Unknown', v.split('; ')[1] || ''];
+  if ((m = /^([^;]+) pending$/i.exec(v))) return ['Pending', m[1]];
+  if ((m = /^Free (through .+)$/i.exec(v))) return ['Free', m[1]];
+  if (/USD/.test(label) && (m = /\$([\d,.]+)/.exec(v))) return ['$' + Math.round(+m[1].replace(/,/g, '')).toLocaleString('en-US'), ''];
+  if ((m = /^([\d.]+\/\d+) \(([\d,]+), ([^)]+)\)$/.exec(v))) return [m[1], m[3] + ' · ' + m[2]];
+  if ((m = /^(.*?)\s*\bAbout (.+)$/i.exec(v))) return ['~' + m[2].split(' (')[0], [m[1], (/\((.+)\)/.exec(m[2]) || [])[1]].filter(Boolean).join(' · ')];
+  if ((m = /^(.*) (non-refundable)$/i.exec(v))) return ['Non-refundable', m[1]];
+  if ((m = /^Terms (.+)$/i.exec(v))) return [m[1][0].toUpperCase() + m[1].slice(1), ''];
+  if ((m = /^(.+?)(?: · | \(|; |, | (?=for ))(.+?)\)?$/.exec(v))) return [m[1], m[2].replace(/\) \(/g, ' · ').replace(' (', ' · ')];
+  return [v, ''];
+}
+
+// How good a value is: higher wins. null means the row has no "best".
+function rank(label, v) {
+  const nums = (v.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(x => +x.replace(/,/g, ''));
+  if (/USD/.test(label)) return nums.length ? -nums[0] : null;
+  if (/^To /.test(label)) return /on site/i.test(v) ? 0 : nums.length ? -nums[0] : null;
+  if (/^(Guest score|Cleanliness|Comfort|Location)$/.test(label)) return /\/10/.test(v) ? nums[0] : null; // 5-point scores are not comparable
+  if (label === 'Google rating') return nums.length ? nums[0] : null;
+  if (label === 'Room size') return nums.length ? Math.max(...nums) : null;
+  if (label === 'Opened / renovated') return nums.length ? Math.max(...nums.filter(n => n > 1900)) : null;
+  if (label === 'Elevator') return /^yes/i.test(v) ? 1 : 0;
+  if (label === 'Breakfast') return /^included/i.test(v) ? 1 : 0;
+  if (label === 'Cancellation') return /^free/i.test(v) ? 1 : 0;
+  return null;
+}
+
+// Bookable hotels side by side, best value in each row in green.
 function compareBox(data) {
-  const skip = /^(Night:|Good$|Watch-outs$|Included$|Not included|Terms$)/;
-  return acc('compareAll', 'day', el('span', { class: 'what' }, el('strong', {}, 'Compare all side by side')), [
-    el('p', { class: 'muted' }, 'Swipe sideways to see every hotel.'),
-    el('div', { class: 'compare scroll' }, el('table', {},
-      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, ''), data.hotels.map(h => el('th', { scope: 'col' }, h.name)))),
-      el('tbody', {}, data.labels.filter(l => !skip.test(l)).map(l => el('tr', {},
-        el('th', { scope: 'row' }, l), data.hotels.map(h => el('td', {}, h.get(l))))))))
-  ]);
+  const hotels = data.hotels.filter(h => !/sold out/i.test(h.get('Status')));
+  const gone = data.hotels.filter(h => !hotels.includes(h));
+  const skip = /^(Status$|Night:|Good$|Watch-outs$|Included$|Not included|Terms$)/;
+  const labels = data.labels.filter(l => !skip.test(l));
+  const same = labels.filter(l => hotels.length > 1 && hotels.every(h => /^yes$/i.test(h.get(l))));
+  const name = l => SHORT[l] || (/^To /.test(l) ? 'To ' + l.slice(3).split(',')[0] : l);
+  const row = l => {
+    const ranks = hotels.map(h => rank(l, h.get(l)));
+    const real = ranks.filter(x => x !== null);
+    const best = real.length > 1 && real.some(x => x !== real[0]) ? Math.max(...real) : null;
+    return el('tr', {}, el('th', { scope: 'row' }, name(l)), hotels.map((h, n) => {
+      const [main, small] = parts(l, h.get(l));
+      return el('td', { class: best !== null && ranks[n] === best ? 'best' : null }, el('b', {}, main), small && el('small', {}, small));
+    }));
+  };
+  return el('div', { class: 'compare' },
+    el('table', {},
+      el('thead', {}, el('tr', {}, el('td', {}), hotels.map(h => el('th', { scope: 'col' }, h.name,
+        el('small', {}, h.get('Status').split(' · ')[0]))))),
+      el('tbody', {}, labels.filter(l => !same.includes(l)).map(row))),
+    el('p', { class: 'key' }, el('span', {}, ''), 'Best in row'),
+    same.length ? el('p', { class: 'key' }, 'All ' + hotels.length + ' have: ' + same.map(name).join(', ') + '.') : null,
+    gone.map(h => el('p', { class: 'key' }, h.name + ': ' + h.get('Status').toLowerCase() + '.')));
 }
 
 // "Sunshine and Spice | Haldi" shows as "Haldi".
@@ -413,9 +465,9 @@ const VIEWS = {
     const data = hotelData();
     return [
     data ? [
+      compareBox(data),
       el('p', { class: 'muted center' }, 'Tap a hotel for details'),
       data.hotels.map(hotelCard),
-      compareBox(data),
       data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
         [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
     ] : trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n)),
