@@ -110,3 +110,8 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .when{font-size:.85rem;font-weight:600}
 .signout{display:block;margin:32px auto 0;font-size:.9rem}
 .from label{margin:0}
+
+.tip{background:#fffaf4;border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px;margin:14px 0}
+.tip h4{margin:10px 0 2px;font-size:.9rem}
+.tip ol{margin:4px 0;padding-left:20px}
+.tip p{margin:4px 0}

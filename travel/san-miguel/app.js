@@ -116,7 +116,7 @@ function kind(i) {
   if (c === 'transport') return 'Transport';
   if (/check.?(in|out)/i.test(i.title)) return 'Hotels';
   if (/transfer|travel to|return to|shuttle|taxi|driver/i.test(i.title)) return 'Transport';
-  if (/proposed|optional/i.test(i.status) || /\btour\b|excursion|museum|sightsee/i.test(i.title)) return 'Tours';
+  if (/\btour\b|excursion|museum|sightsee/i.test(i.title)) return 'Tours';
   return '';
 }
 
@@ -250,8 +250,6 @@ function hotelCard(h, n) {
   const score = h.get('Guest score').split(' (')[0];
   const wedding = h.get('To wedding, May 1');
   const block = label => h.get(label) && el('div', { class: 'fact' }, el('h4', {}, label), el('p', {}, h.get(label)));
-  const line = (label, value) => el('p', { class: 'line' }, el('span', {}, label), el('b', {}, value));
-  const nights = ['Tue Apr 27', 'Wed Apr 28', 'Thu Apr 29', 'Fri Apr 30', 'Sat May 1'].filter(d => h.get('Night: ' + d));
   const out = (label, href) => el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, label);
   return acc('hotel' + n, 'hotel', el('span', { class: 'what' },
     el('span', { class: 'top' }, el('strong', {}, h.name), el('span', { class: 'pill' + tone(h.get('Status')) }, h.get('Status'))),
@@ -263,15 +261,16 @@ function hotelCard(h, n) {
     el('div', { class: 'actions' },
       phone && out('WhatsApp', 'https://wa.me/' + phone.replace('+', '')),
       phone && el('a', { href: 'tel:' + phone }, 'Call'),
-      match && match.to && out('Directions', maps(match.to))),
-    ['Good', 'Watch-outs', 'Included', 'Not included / unknown', 'Terms'].map(block),
-    nights.length ? el('div', { class: 'fact' }, el('h4', {}, 'Night by night'), nights.map(d => line(d, h.get('Night: ' + d)))) : null
+      match && match.to && out('Directions', maps(match.to)),
+      ['Website', 'Booking.com'].map(label => /^https:\/\//i.test(h.get(label)) &&
+        out(label === 'Website' ? 'Hotel website' : label, h.get(label)))),
+    ['Good', 'Watch-outs', 'Included', 'Terms'].map(block)
   ]);
 }
 
 const SHORT = { 'Avg per night (USD)': 'Per night', 'Total, 5 nights (USD)': '5 nights', 'Google rating': 'Google',
   'Room quoted': 'Room', 'Opened / renovated': 'Opened', 'Number of rooms': 'Rooms', 'Air conditioning': 'AC', '24-hour front desk': '24-hr desk',
-  Cleanliness: 'Clean', Cancellation: 'Cancel', 'Room size': 'Size (sq ft)', 'Taxes included': 'taxes included' };
+  Cancellation: 'Cancel', 'Refundable, 5 nights (USD)': 'Refundable', 'Biggest concern': 'Concern', 'Room size': 'Size (sq ft)', 'Taxes included': 'taxes included' };
 
 // Splits a cell into a main value and a smaller second line.
 function parts(label, v) {
@@ -296,7 +295,7 @@ function rank(label, v) {
   if (/USD/.test(label)) return nums.length ? -nums[0] : null;
   if (/^To /.test(label)) return /on site/i.test(v) ? 0 : nums.length ? -nums[0] : null;
   if (/^(Guest score|Cleanliness|Comfort|Location)$/.test(label)) return /\/10/.test(v) ? nums[0] : null; // 5-point scores are not comparable
-  if (label === 'Google rating') return nums.length ? nums[0] : null;
+  if (label === 'Google rating' || label === 'Tripadvisor') return nums.length ? nums[0] : null;
   if (label === 'Room size') return nums.length ? Math.max(...nums) : null;
   if (label === 'Opened / renovated') return nums.length ? Math.max(...nums.filter(n => n > 1900)) : null;
   if (label === 'Elevator') return /^yes/i.test(v) ? 1 : 0;
@@ -305,12 +304,16 @@ function rank(label, v) {
   return null;
 }
 
+// Only what helps choose, most important first.
+const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Refundable, 5 nights (USD)', 'Cancellation', 'Breakfast',
+  'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Haldi, Apr 29',
+  'Elevator', 'Air conditioning', 'Room size', 'Opened / renovated'];
+
 // Bookable hotels side by side, best value in each row in green.
 function compareBox(data) {
   const hotels = data.hotels.filter(h => !/sold out/i.test(h.get('Status')));
   const gone = data.hotels.filter(h => !hotels.includes(h));
-  const skip = /^(Status$|Night:|Good$|Watch-outs$|Included$|Not included|Terms$)/;
-  const labels = data.labels.filter(l => !skip.test(l));
+  const labels = DECIDE.filter(l => data.labels.includes(l));
   const same = labels.filter(l => hotels.length > 1 && hotels.every(h => /^yes$/i.test(h.get(l))));
   const name = l => SHORT[l] || (/^To /.test(l) ? 'To ' + l.slice(3).split(',')[0] : l);
   const row = l => {
@@ -544,9 +547,35 @@ function closeAll() {
   window.scrollTo(0, 0);
 }
 
+// How to put the site on a phone's home screen. Closed once, it stays closed on that device.
+let tipAsked = false;
+const installed = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+function tipClosed() { try { return !!localStorage.getItem(KEY + ':tip'); } catch (e) { return false; } }
+
+function installTip() {
+  if (!tipAsked && (installed() || tipClosed())) return null;
+  const box = el('div', { class: 'tip' },
+    el('div', { class: 'bar' }, el('h2', {}, 'Add to your phone'),
+      el('button', { type: 'button', onclick: () => {
+        tipAsked = false;
+        try { localStorage.setItem(KEY + ':tip', '1'); } catch (e) {}
+        box.remove();
+      } }, 'Close')),
+    el('h4', {}, 'iPhone (Safari)'),
+    el('ol', {},
+      el('li', {}, 'Tap Share, the square with an arrow. You may need to tap ••• first.'),
+      el('li', {}, 'Tap Add to Home Screen. You may need to scroll down or tap View More.'),
+      el('li', {}, 'Tap Add.')),
+    el('h4', {}, 'Android (Chrome)'),
+    el('p', {}, 'Tap ⋮, then Add to Home screen.'),
+    el('p', { class: 'muted' }, 'Opening it from the icon may ask you to sign in once more. Tick “Remember this device”.'));
+  return box;
+}
+
 const VIEWS = {
   Home() {
     return [
+      installTip(),
       el('p', { class: 'route' }, trip.route),
       toBook(),
       el('div', { class: 'bar days' },
@@ -570,13 +599,7 @@ const VIEWS = {
       data.hotels.map(hotelCard),
       data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
         [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
-    ] : trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n)),
-    el('h2', {}, 'Your stay'),
-    trip.stays.map((s, n) => acc('stay' + n, 'item',
-      [el('span', { class: 'lead' }, s.dates), el('strong', {}, s.hotel)],
-      [s.address && row('pin', s.address),
-        el('div', { class: 'actions' }, s.address && ext('Directions', maps(s.address)), s.link && ext('Reservation', s.link.url))])),
-    entries().filter(x => kind(x.i) === 'Hotels').map((x, n) => card(x.d, x.i, 'Hotels' + n, x.d.label))
+    ] : trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n))
     ];
   },
   Tours: () => cards('Tours'),
@@ -593,6 +616,12 @@ function draw() {
     el('div', { class: 'view' },
       tab !== 'Home' && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
       VIEWS[tab](),
+      !installed() && el('button', { class: 'link signout', type: 'button', onclick: () => {
+        tipAsked = true;
+        homeY = 0;
+        if (tab === 'Home') draw(); else go('Home');
+        window.scrollTo(0, 0);
+      } }, 'Add to Home Screen'),
       el('button', { class: 'link signout', type: 'button', onclick: () => {
         tab = 'Home'; opened.clear(); routes = null; routesState = ''; signOut();
       } }, 'Sign out')));
