@@ -309,7 +309,7 @@ const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Refundable, 5 n
   'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Haldi, Apr 29',
   'Elevator', 'Air conditioning', 'Room size', 'Opened / renovated'];
 
-// A hotel with a "Refundable terms" cell gets a rate dropdown in the table.
+// A hotel with a "Refundable terms" cell gets a one-button rate toggle in the table.
 const refundableFor = new Set();
 function atRate(h) {
   if (!refundableFor.has(h.name) || !h.get('Refundable terms')) return h;
@@ -319,14 +319,14 @@ function atRate(h) {
   return { name: h.name, get: label => swap[label] || h.get(label) };
 }
 
-function rateSelect(h) {
-  return el('select', { class: 'rate', 'aria-label': h.name + ' rate', onchange: e => {
-    if (e.target.value) refundableFor.add(h.name); else refundableFor.delete(h.name);
+function rateToggle(h) {
+  const flex = refundableFor.has(h.name);
+  return el('button', { class: 'rate', type: 'button', 'aria-label': h.name + ' rate: ' + (flex ? 'Flexible' : 'No refund') + '. Tap to switch.', onclick: () => {
+    if (flex) refundableFor.delete(h.name); else refundableFor.add(h.name);
     const y = window.scrollY;
     draw();
     window.scrollTo(0, y);
-  } }, [['', 'No refund'], ['yes', 'Flexible']].map(([value, label]) =>
-    el('option', { value, selected: (value === 'yes') === refundableFor.has(h.name) }, label)));
+  } }, (flex ? 'Flexible' : 'No refund') + ' ⇄');
 }
 
 // Web addresses become short buttons, never long text.
@@ -356,7 +356,7 @@ function compareBox(data) {
     el('table', {},
       el('thead', {}, el('tr', {}, el('td', {}), hotels.map(h => el('th', { scope: 'col' }, h.name,
         el('small', {}, h.get('Status').split(' · ')[0]),
-        h.get('Refundable terms') && rateSelect(h))))),
+        h.get('Refundable terms') && rateToggle(h))))),
       el('tbody', {}, labels.filter(l => !same.includes(l)).map(row), linkRow(hotels))),
     el('p', { class: 'key' }, el('span', {}, ''), 'Best in row'),
     hotels.map(h => h.get('Refundable terms') && el('p', { class: 'key' }, h.name + ' refundable: ' + h.get('Refundable terms'))),
