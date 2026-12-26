@@ -279,7 +279,7 @@ function parts(label, v) {
   if (/^not available$/i.test(v)) return ['–', ''];
   if (/^not confirmed/i.test(v)) return ['Unknown', v.split('; ')[1] || ''];
   if ((m = /^([^;]+) pending$/i.exec(v))) return ['Pending', m[1]];
-  if ((m = /^Free (through .+)$/i.exec(v))) return ['Free', m[1]];
+  if ((m = /^Free ((?:through|before) .+)$/i.exec(v))) return ['Free', m[1]];
   if (/USD/.test(label) && (m = /\$([\d,.]+)/.exec(v))) return ['$' + Math.round(+m[1].replace(/,/g, '')).toLocaleString('en-US'), ''];
   if ((m = /^([\d.]+\/\d+) \(([\d,]+), ([^)]+)\)$/.exec(v))) return [m[1], m[3] + ' · ' + m[2]];
   if ((m = /^(.*?)\s*\bAbout (.+)$/i.exec(v))) return ['~' + m[2].split(' (')[0], [m[1], (/\((.+)\)/.exec(m[2]) || [])[1]].filter(Boolean).join(' · ')];
@@ -309,10 +309,37 @@ const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Refundable, 5 n
   'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Haldi, Apr 29',
   'Elevator', 'Air conditioning', 'Room size', 'Opened / renovated'];
 
+// A hotel with a "Refundable terms" cell gets a rate dropdown in the table.
+const refundableFor = new Set();
+function atRate(h) {
+  if (!refundableFor.has(h.name) || !h.get('Refundable terms')) return h;
+  const total = h.get('Refundable, 5 nights (USD)');
+  const night = '$' + (parseFloat(total.replace(/[^\d.]/g, '')) / 5).toFixed(2);
+  const swap = { 'Avg per night (USD)': night, 'Total, 5 nights (USD)': total, Cancellation: h.get('Refundable cancel') };
+  return { name: h.name, get: label => swap[label] || h.get(label) };
+}
+
+function rateSelect(h) {
+  return el('select', { class: 'rate', 'aria-label': h.name + ' rate', onchange: e => {
+    if (e.target.value) refundableFor.add(h.name); else refundableFor.delete(h.name);
+    const y = window.scrollY;
+    draw();
+    window.scrollTo(0, y);
+  } }, [['', 'No refund'], ['yes', 'Flexible']].map(([value, label]) =>
+    el('option', { value, selected: (value === 'yes') === refundableFor.has(h.name) }, label)));
+}
+
+// Web addresses become short buttons, never long text.
+function linkRow(hotels) {
+  return el('tr', {}, el('th', { scope: 'row' }, 'Links'), hotels.map(h => el('td', { class: 'links' },
+    [['Website', 'Website'], ['Booking.com', 'Booking']].map(([label, short]) => /^https:\/\//i.test(h.get(label)) &&
+      el('a', { href: h.get(label), target: '_blank', rel: 'noopener noreferrer' }, short)))));
+}
+
 // Bookable hotels side by side, best value in each row in green.
 function compareBox(data) {
-  const hotels = data.hotels.filter(h => !/sold out/i.test(h.get('Status')));
-  const gone = data.hotels.filter(h => !hotels.includes(h));
+  const hotels = data.hotels.filter(h => !/sold out/i.test(h.get('Status'))).map(atRate);
+  const gone = data.hotels.filter(h => /sold out/i.test(h.get('Status')));
   const labels = DECIDE.filter(l => data.labels.includes(l));
   const same = labels.filter(l => hotels.length > 1 && hotels.every(h => /^yes$/i.test(h.get(l))));
   const name = l => SHORT[l] || (/^To /.test(l) ? 'To ' + l.slice(3).split(',')[0] : l);
@@ -328,9 +355,11 @@ function compareBox(data) {
   return el('div', { class: 'compare' },
     el('table', {},
       el('thead', {}, el('tr', {}, el('td', {}), hotels.map(h => el('th', { scope: 'col' }, h.name,
-        el('small', {}, h.get('Status').split(' · ')[0]))))),
-      el('tbody', {}, labels.filter(l => !same.includes(l)).map(row))),
+        el('small', {}, h.get('Status').split(' · ')[0]),
+        h.get('Refundable terms') && rateSelect(h))))),
+      el('tbody', {}, labels.filter(l => !same.includes(l)).map(row), linkRow(hotels))),
     el('p', { class: 'key' }, el('span', {}, ''), 'Best in row'),
+    hotels.map(h => h.get('Refundable terms') && el('p', { class: 'key' }, h.name + ' refundable: ' + h.get('Refundable terms'))),
     same.length ? el('p', { class: 'key' }, 'All ' + hotels.length + ' have: ' + same.map(name).join(', ') + '.') : null,
     gone.map(h => el('p', { class: 'key' }, h.name + ': ' + h.get('Status').toLowerCase() + '.')));
 }
