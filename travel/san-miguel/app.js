@@ -438,7 +438,7 @@ function toBook() {
 // For checking or changing a reply. Sits at the bottom of Home.
 function rsvp() {
   const site = entries().find(x => x.i.link && /wedding website/i.test(x.i.link.label));
-  return site && el('p', { class: 'muted center' }, ext('Check or change RSVP', site.i.link.url));
+  return site && ext('RSVP', site.i.link.url);
 }
 
 /* ---------- wedding events ---------- */
@@ -631,7 +631,6 @@ const VIEWS = {
       trip.days.map(dayBlock),
       trip.notice ? acc('notice', 'day',
         el('span', { class: 'what' }, el('strong', {}, 'Trip notice')), el('p', {}, trip.notice)) : null,
-      rsvp(),
       trip.total != null && /[1-9]/.test(trip.total) ? el('p', { class: 'muted center' }, 'Trip cost so far (USD): ' + trip.total) : null
     ];
   },
@@ -664,15 +663,17 @@ function draw() {
     el('div', { class: 'view' },
       tab !== 'Home' && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
       VIEWS[tab](),
-      !installed() && el('button', { class: 'link signout', type: 'button', onclick: () => {
+      el('div', { class: 'foot' },
+      tab === 'Home' && rsvp(),
+      !installed() && el('button', { type: 'button', onclick: () => {
         tipAsked = true;
         homeY = 0;
         if (tab === 'Home') draw(); else go('Home');
         window.scrollTo(0, 0);
-      } }, 'Add to Home Screen'),
-      el('button', { class: 'link signout', type: 'button', onclick: () => {
+      } }, 'Add to phone'),
+      el('button', { type: 'button', onclick: () => {
         tab = 'Home'; opened.clear(); routes = null; routesState = ''; signOut();
-      } }, 'Sign out')));
+      } }, 'Sign out'))));
   const current = nav.querySelector('[aria-current]');
   if (current) nav.scrollLeft = current.offsetLeft - 40;
 }

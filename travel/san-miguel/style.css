@@ -119,3 +119,4 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .links a{display:block;margin:6px 0;padding:7px 2px;font-size:.78rem;color:var(--text);background:var(--pill);border:1px solid var(--line);border-radius:99px;text-decoration:none}
 
 .note{padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}.note:last-of-type{border-bottom:0}.note.done>p:first-child{text-decoration:line-through;opacity:.65}
+.foot{display:flex;gap:8px;margin-top:28px}.foot a,.foot button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;border:0;border-radius:99px;background:linear-gradient(105deg,#9c2f5c,#5b2a5e);color:#fff;font:600 .92rem/1.2 Raleway,system-ui,sans-serif;text-align:center;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px #0002}
