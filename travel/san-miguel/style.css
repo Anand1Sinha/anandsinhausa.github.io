@@ -1,4 +1,4 @@
-:root{--paper:#f4ece2;--bg:#f6efe6;--card:#ece0d3;--pill:#e2d3c4;--line:#bfa997;--text:#3b2a27;--deep:#2a1015;--accent:#74404c}
+:root{--paper:#f4ece2;--bg:#f6efe6;--card:#ece0d3;--pill:#e2d3c4;--line:#ddcdbd;--text:#3b2a27;--deep:#4d2c31;--accent:#74404c}
 *{box-sizing:border-box}
 html{scroll-padding-top:165px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Raleway,system-ui,sans-serif;font-variant-numeric:lining-nums}
@@ -16,12 +16,11 @@ nav button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:
 nav button[aria-current]{border-bottom-color:var(--text)}
 .view{padding:0 16px}
 .masthead{height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 16px 0;color:#fff;position:relative;
-  background:linear-gradient(105deg,#b0145a,#d9480f 38%,#7b2d8e 68%,#0b6e80)}
-.masthead::before{content:"";position:absolute;top:0;left:0;right:0;height:13px;
-  background:repeating-linear-gradient(90deg,#ffd23f 0 24px,#3ddbd9 24px 48px,#ff7ab6 48px 72px,#8ee36b 72px 96px);
-  -webkit-mask:radial-gradient(9px at 50% 100%,#0000 96%,#000) 0 0/24px 100%;mask:radial-gradient(9px at 50% 100%,#0000 96%,#000) 0 0/24px 100%}
-.masthead h1{color:#fff;font-size:1.9rem;font-weight:500;text-shadow:0 1px 3px #0006}
-.masthead p{margin:0;font-size:.85rem;font-weight:600;text-shadow:0 1px 3px #0006}
+  background:linear-gradient(105deg,#9c2f5c,#5b2a5e)}
+.masthead::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:#e9c9a8;
+  -webkit-mask:radial-gradient(7px at 50% 100%,#0000 96%,#000) 0 0/18px 100%;mask:radial-gradient(7px at 50% 100%,#0000 96%,#000) 0 0/18px 100%}
+.masthead h1{color:#fff;font-size:1.9rem;font-weight:500;text-shadow:0 1px 2px #0003}
+.masthead p{margin:0;font-size:.85rem;font-weight:600;text-shadow:0 1px 2px #0003}
 .route{text-align:center;font-size:.8rem;margin:10px 0 0;line-height:1.5}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:separate;border-spacing:0;font-size:.82rem;line-height:1.35}
@@ -82,7 +81,7 @@ button:disabled{opacity:.6}
 .hotel .total{display:block}
 
 .pill.ok{background:#dfeadb;color:#2f5527}
-.alert{background:#fff3df;border:2px solid #b5651d;border-radius:14px;padding:8px 14px 12px;margin:12px 0}
+.alert{background:#fcf6ec;border-left:3px solid var(--accent);border-radius:12px;padding:8px 14px 12px;margin:12px 0}
 .alert .actions{margin-top:6px}
 .view>h2,.bar.days h2{font-size:1rem;margin:22px 0 8px}
 .dayblock{margin-bottom:22px}
@@ -90,5 +89,8 @@ button:disabled{opacity:.6}
 .dayblock h3{font:500 1.55rem/1.25 "EB Garamond",Georgia,serif;color:var(--deep);margin:0 0 8px}
 .free{margin:2px 0 9px 14px;font-size:.85rem;font-style:italic;border-left:3px solid var(--line);padding-left:10px}
 .todo h2{font-size:.85rem;margin:2px 0 4px}
-.todo button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #e3c9a4;border-radius:0;padding:9px 0;font-weight:600}
+.todo button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #eadfd0;border-radius:0;padding:9px 0;font-weight:600}
 .todo small{font-size:.8rem;font-weight:500;white-space:nowrap}
+
+strong,b,.acc strong,.hotel .price b{font-weight:600;color:#5a3a3c}
+.todo button{color:#5a3a3c;font-weight:500}
