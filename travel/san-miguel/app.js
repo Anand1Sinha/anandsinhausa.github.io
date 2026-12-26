@@ -601,6 +601,24 @@ function installTip() {
   return box;
 }
 
+// Notes from the "Notes" tab, one box per topic. Finished ones go to the bottom.
+function notesView() {
+  const list = trip.notes || [];
+  if (!list.length) return el('p', { class: 'muted center' }, 'Nothing here yet.');
+  const topics = [...new Set(list.map(n => n.topic))];
+  return topics.map((topic, k) => {
+    const mine = list.filter(n => n.topic === topic).sort((a, b) => a.done - b.done);
+    const open = mine.filter(n => !n.done).length;
+    return acc('note' + k, 'day', [
+      el('span', { class: 'what' }, el('strong', {}, topic)),
+      open ? el('span', { class: 'pill due' }, open + ' open') : el('span', { class: 'pill ok' }, 'Done')
+    ], mine.map(n => el('div', { class: n.done ? 'note done' : 'note' },
+      el('p', {}, n.text),
+      el('p', { class: 'muted' }, [n.done && 'Done', n.added].filter(Boolean).join(' · ')),
+      n.link && el('div', { class: 'actions' }, ext(n.link.label, n.link.url)))));
+  });
+}
+
 const VIEWS = {
   Home() {
     return [
@@ -632,7 +650,8 @@ const VIEWS = {
     ];
   },
   Tours: () => cards('Tours'),
-  Transport: () => cards('Transport')
+  Transport: () => cards('Transport'),
+  Notes: notesView
 };
 
 function draw() {

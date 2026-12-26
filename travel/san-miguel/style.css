@@ -117,3 +117,5 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .tip p{margin:4px 0}
 .rate{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--text);background:#fffaf4;border:1px solid var(--line);border-radius:8px;padding:4px 0;font-weight:400}
 .links a{display:block;margin:6px 0;padding:7px 2px;font-size:.78rem;color:var(--text);background:var(--pill);border:1px solid var(--line);border-radius:99px;text-decoration:none}
+
+.note{padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}.note:last-of-type{border-bottom:0}.note.done>p:first-child{text-decoration:line-through;opacity:.65}
