@@ -409,6 +409,104 @@ function rsvp() {
   return site && el('p', { class: 'muted center' }, ext('Check or change RSVP', site.i.link.url));
 }
 
+/* ---------- wedding events ---------- */
+
+const isEvent = i => !!(i.to && i.link && /wedding website/i.test(i.link.label));
+const place = address => String(address).split(',')[0];
+let routes = null; // distances from the server, fetched when Events is first opened
+let routesState = '';
+let fromChoice = '';
+
+async function loadRoutes() {
+  routesState = 'loading';
+  try {
+    const r = await api({ action: 'routes', token: store.get() });
+    if (!r.ok) throw new Error(r.error);
+    routes = r.routes;
+    routesState = 'ready';
+  } catch (e) {
+    routesState = 'failed';
+  }
+  if (trip && tab === 'Events') { const y = window.scrollY; draw(); window.scrollTo(0, y); }
+}
+
+const hotelChoices = () => trip.hotelOptions.filter(h => h.to && !/sold out/i.test(h.status));
+
+// The hotel picked in the drop-down; until then the preferred one.
+function chosenHotel() {
+  const list = hotelChoices();
+  let saved = fromChoice;
+  try { saved = saved || localStorage.getItem(KEY + ':from'); } catch (e) {}
+  return list.find(h => h.title === saved) || list.find(h => /preferred/i.test(h.status)) || list[0];
+}
+
+// The venue you are coming straight from, or null if you go back to the hotel in between.
+function previousVenue(d, item) {
+  for (let k = d.items.indexOf(item) - 1; k >= 0; k--) {
+    const p = d.items[k];
+    if (/^travel to/i.test(p.title)) continue;
+    return isEvent(p) ? p : null;
+  }
+  return null;
+}
+
+function eventCard(d, item, id) {
+  const hotel = chosenHotel();
+  const before = previousVenue(d, item);
+  const origin = before ? before.to : hotel && hotel.to;
+  const originName = before ? shortTitle(before.title) : hotel && hotel.title.replace(/^Hotel /, '');
+  const same = origin && place(origin) === place(item.to);
+  const found = same ? 'Same venue' : routes && routes[origin + '|' + item.to];
+  const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
+  const about = dress ? item.notes.replace(dress[0], '').trim() : item.notes;
+  const t = times(item.time);
+  return acc(id, 'item', [
+    el('span', { class: 'lead' }, t ? clock(t[0]) : item.time),
+    el('strong', {}, shortTitle(item.title)),
+    found && el('span', { class: 'far' }, found.split(' · ')[0])
+  ], [
+    el('p', { class: 'when' }, item.time),
+    row('pin', item.to),
+    origin && row('nav', same ? 'Same venue as ' + originName
+      : 'From ' + originName + (found ? ': ' + found : routesState === 'loading' ? ': checking distance…' : '')),
+    dress && row('hanger', 'Dress code: ' + dress[1]),
+    about && el('p', { class: 'about' }, about),
+    el('div', { class: 'actions' },
+      !same && ext('Directions', maps(item.to, origin)),
+      dateOf(d) && t && [
+        ext('Google Calendar', googleCalendar(d, item)),
+        el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, 'Outlook / Apple')],
+      ext('Wedding website', item.link.url))
+  ]);
+}
+
+function eventsView() {
+  if (!routesState) loadRoutes();
+  const current = chosenHotel();
+  const days = trip.days.map((d, n) => {
+    const list = d.items.filter(isEvent);
+    if (!list.length) return null;
+    const date = dateOf(d);
+    return el('section', { class: 'dayblock' },
+      el('p', { class: 'daydate' }, date ? date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) : d.label),
+      list.map((i, k) => eventCard(d, i, 'event' + n + '-' + k)));
+  }).filter(Boolean);
+  if (!days.length) return el('p', { class: 'muted center' }, 'Nothing here yet.');
+  return [
+    current && el('div', { class: 'from' },
+      el('label', { for: 'from' }, 'Staying at'),
+      el('select', { id: 'from', onchange: e => {
+        fromChoice = e.target.value;
+        try { localStorage.setItem(KEY + ':from', fromChoice); } catch (err) {}
+        const y = window.scrollY;
+        draw();
+        window.scrollTo(0, y);
+      } }, hotelChoices().map(h => el('option', { value: h.title, selected: h === current }, h.title.replace(/^Hotel /, ''))))),
+    routesState === 'failed' && el('p', { class: 'muted' }, 'Distances are not available right now. Directions still work.'),
+    days
+  ];
+}
+
 // One activity, closed until tapped.
 function card(d, item, id, lead) {
   const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
@@ -461,6 +559,7 @@ const VIEWS = {
       trip.total != null && /[1-9]/.test(trip.total) ? el('p', { class: 'muted center' }, 'Trip cost so far (USD): ' + trip.total) : null
     ];
   },
+  Events: eventsView,
   Flights: () => cards('Flights'),
   Hotels: () => {
     const data = hotelData();
@@ -486,15 +585,17 @@ const VIEWS = {
 
 function draw() {
   const nav = el('nav', {},
-    Object.keys(VIEWS).map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)),
-    el('button', { type: 'button', onclick: () => { tab = 'Home'; opened.clear(); signOut(); } }, 'Sign out'));
+    Object.keys(VIEWS).map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)));
   const masthead = el('div', { class: 'masthead' },
     el('h1', {}, trip.name),
     el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')));
   show(el('header', {}, masthead, nav),
     el('div', { class: 'view' },
       tab !== 'Home' && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
-      VIEWS[tab]()));
+      VIEWS[tab](),
+      el('button', { class: 'link signout', type: 'button', onclick: () => {
+        tab = 'Home'; opened.clear(); routes = null; routesState = ''; signOut();
+      } }, 'Sign out')));
   const current = nav.querySelector('[aria-current]');
   if (current) nav.scrollLeft = current.offsetLeft - 40;
 }

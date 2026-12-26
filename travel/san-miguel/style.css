@@ -104,3 +104,9 @@ nav{justify-content:space-between;flex-wrap:wrap;overflow:visible;padding:0 6px}
 nav button{font-size:.86rem;padding:12px 5px 9px}
 .acc>summary>strong{flex:1}
 .acc>summary>strong~.pill{margin-left:auto}
+.from{display:flex;align-items:center;gap:12px;margin:14px 0 20px;font-weight:600}
+.from select{flex:1;min-width:0;font:inherit;color:var(--text);background:#fffaf4;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.far{font-size:.78rem;white-space:nowrap;color:#75625f}
+.when{font-size:.85rem;font-weight:600}
+.signout{display:block;margin:32px auto 0;font-size:.9rem}
+.from label{margin:0}
