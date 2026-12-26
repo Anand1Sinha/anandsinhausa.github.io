@@ -99,7 +99,7 @@ const maps = (to, from) => 'https://www.google.com/maps/dir/?api=1&destination='
   (from ? '&origin=' + encodeURIComponent(from) : '');
 
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
-const TIME_ZONE = 'America/Mexico_City'; // used by "Add to calendar"
+const UTC_OFFSET = 360; // minutes to add to San Miguel time, used by the calendar buttons
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 let tab = 'Home';
 let homeY = 0;
@@ -153,18 +153,28 @@ function times(text) {
   return [start, end];
 }
 
+function eventTimes(d, item) {
+  const date = dateOf(d);
+  return times(item.time).map(mins => {
+    const x = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, mins + UTC_OFFSET));
+    return x.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  });
+}
+
+// Only title, time and place go into the Google link; notes stay out of the web address.
+function googleCalendar(d, item) {
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE', text: item.title, dates: eventTimes(d, item).join('/'), location: item.to || '' });
+}
+
+// A calendar file, which Outlook and Apple Calendar open.
 function addToCalendar(d, item) {
-  const date = dateOf(d), t = times(item.time);
-  const stamp = mins => {
-    const x = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, mins));
-    return x.toISOString().replace(/[-:]/g, '').slice(0, 15);
-  };
+  const [start, end] = eventTimes(d, item);
   const esc = s => String(s || '').replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//My Trips//EN', 'BEGIN:VEVENT',
-    'UID:' + stamp(t[0]) + '-' + item.title.replace(/\W/g, '') + '@mytrips',
+    'UID:' + start + '-' + item.title.replace(/\W/g, '') + '@mytrips',
     'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''),
-    'DTSTART;TZID=' + TIME_ZONE + ':' + stamp(t[0]),
-    'DTEND;TZID=' + TIME_ZONE + ':' + stamp(t[1]),
+    'DTSTART:' + start, 'DTEND:' + end,
     'SUMMARY:' + esc(item.title), 'LOCATION:' + esc(item.to), 'DESCRIPTION:' + esc(item.notes),
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
@@ -393,20 +403,10 @@ function toBook() {
     }));
 }
 
-// Shown until the date in the trip notice ("RSVP due Jan 1") has passed.
+// For checking or changing a reply. Sits at the bottom of Home.
 function rsvp() {
-  const m = /RSVP (?:is )?due ([A-Za-z]{3,})\.? (\d{1,2})/i.exec(trip.notice), start = tripStart();
-  if (!m || !start) return null;
-  const month = MONTHS.findIndex(x => x.startsWith(m[1].toLowerCase().slice(0, 3)));
-  if (month < 0) return null;
-  const due = new Date(start.getFullYear() - (month > start.getMonth() ? 1 : 0), month, +m[2]);
-  const left = Math.round((due - new Date().setHours(0, 0, 0, 0)) / 86400000);
-  if (left < 0) return null;
   const site = entries().find(x => x.i.link && /wedding website/i.test(x.i.link.label));
-  return el('div', { class: 'alert' },
-    el('p', {}, el('strong', {}, 'RSVP by ' + due.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })),
-      ' · ' + (left ? plural(left, 'day') + ' left' : 'today')),
-    site && el('div', { class: 'actions' }, ext('Wedding website', site.i.link.url)));
+  return site && el('p', { class: 'muted center' }, ext('Check or change RSVP', site.i.link.url));
 }
 
 // One activity, closed until tapped.
@@ -426,8 +426,9 @@ function card(d, item, id, lead) {
     about && el('p', { class: 'about' }, about),
     item.cost && el('p', { class: 'muted' }, item.cost),
     el('div', { class: 'actions' },
-      item.category.toLowerCase() !== 'flight' && dateOf(d) && times(item.time) &&
-        el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, icon('cal'), 'Add to calendar'),
+      item.category.toLowerCase() !== 'flight' && dateOf(d) && times(item.time) && [
+        el('a', { href: googleCalendar(d, item), target: '_blank', rel: 'noopener noreferrer' }, icon('cal'), 'Google Calendar'),
+        el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, icon('cal'), 'Outlook / Apple')],
       item.to && el('a', { href: maps(item.to, item.from), target: '_blank', rel: 'noopener noreferrer' }, icon('nav'), 'Directions'),
       item.link && ext(item.link.label, item.link.url),
       item.phone && el('a', { href: 'tel:' + item.phone.replace(/[^+\d]/g, '') }, 'Call'))
@@ -449,7 +450,6 @@ const VIEWS = {
   Home() {
     return [
       el('p', { class: 'route' }, trip.route),
-      rsvp(),
       toBook(),
       el('div', { class: 'bar days' },
         el('h2', {}, 'Your days'),
@@ -457,6 +457,7 @@ const VIEWS = {
       trip.days.map(dayBlock),
       trip.notice ? acc('notice', 'day',
         el('span', { class: 'what' }, el('strong', {}, 'Trip notice')), el('p', {}, trip.notice)) : null,
+      rsvp(),
       trip.total != null && /[1-9]/.test(trip.total) ? el('p', { class: 'muted center' }, 'Trip cost so far (USD): ' + trip.total) : null
     ];
   },

@@ -99,3 +99,8 @@ button:disabled{opacity:.6}
 
 strong,b,.acc strong,.hotel .price b{font-weight:600;color:#5a3a3c}
 .todo button{color:#5a3a3c;font-weight:500}
+/* menu fits one phone row; badges line up on the right */
+nav{justify-content:space-between;flex-wrap:wrap;overflow:visible;padding:0 6px}
+nav button{font-size:.86rem;padding:12px 5px 9px}
+.acc>summary>strong{flex:1}
+.acc>summary>strong~.pill{margin-left:auto}
