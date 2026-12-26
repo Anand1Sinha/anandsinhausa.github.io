@@ -14,11 +14,26 @@ nav::-webkit-scrollbar{display:none}
 nav button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:16px 14px 12px}
 nav button[aria-current]{border-bottom-color:var(--text)}
 .view{padding:0 16px}
-.welcome{margin:0 -16px;padding:44px 16px 34px;text-align:center;background-color:var(--paper);
+.welcome{margin:0 -16px;padding:14px 16px 10px;text-align:center;background-color:var(--paper);
   background-image:radial-gradient(#b9aaa455 1px,transparent 1.6px),radial-gradient(#b9aaa43d 1px,transparent 1.4px);
   background-size:23px 29px,37px 31px;background-position:0 0,11px 17px}
-.big{font-size:1.25rem;margin-top:14px}
-.event{background:var(--card);border-radius:16px;padding:26px 22px;margin:16px 0}
+.welcome h1{font-size:2.1rem}.welcome p{margin:0;font-size:.95rem}.welcome p.muted{font-size:.8rem;line-height:1.5}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 8px}
+.bar h2{margin:0;font-size:1rem}.bar button{font-size:.8rem;padding:2px 14px}
+.acc{background:var(--card);border-radius:14px;margin-bottom:7px}
+.acc>summary{display:flex;align-items:center;gap:10px;padding:9px 14px;list-style:none;text-decoration:none;min-height:48px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";margin-left:auto;font-size:1.4rem;font-weight:400;line-height:1}
+.acc[open]>summary::after{content:"\2212"}
+.acc strong{line-height:1.35;color:var(--deep);min-width:0}
+.lead{flex:0 0 62px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+.lead:empty{display:none}
+.what{display:flex;flex-direction:column;min-width:0}.what .muted{font-size:.8rem;font-weight:400;line-height:1.4}
+.body{padding:2px 10px 10px}.body>p,.body>div,.body>.iconrow{padding:0 4px}
+.body>.acc{background:var(--bg);margin-bottom:6px;padding:0}
+.body .pill.due,summary .pill{margin:0;flex:none;font-size:.68rem;padding:1px 9px}
+.close{display:block;margin:10px 0 0 auto;font-size:.8rem;padding:2px 16px}
+.back{margin-top:12px;margin-bottom:10px}
 .pill{display:inline-block;background:var(--pill);border-radius:99px;padding:3px 16px;margin:0 8px 8px 0;font-size:.9rem;text-transform:uppercase}
 .pill.due{background:#f3e3d3;color:#8a5432}
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
@@ -29,9 +44,6 @@ summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 button,.actions a{font:inherit;cursor:pointer;color:inherit;border:1.5px solid var(--line);background:var(--pill);border-radius:99px;padding:8px 18px;text-decoration:none}
 .actions a,.actions button{display:inline-flex;align-items:center;gap:8px;font-size:.92rem}
-.glance{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-.glance span,.glance strong{display:block}.glance .kicker{margin:0}
-.notice{margin-top:30px}
 .login{max-width:400px;margin:10vh 16px 0;padding:30px 24px;background:var(--card);border-radius:18px}
 @media(min-width:440px){.login{margin-left:auto;margin-right:auto}}
 .login h1{font-size:2.4rem;text-align:center}

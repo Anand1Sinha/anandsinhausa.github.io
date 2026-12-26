@@ -101,7 +101,9 @@ const maps = (to, from) => 'https://www.google.com/maps/dir/?api=1&destination='
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 const TIME_ZONE = 'America/Mexico_City'; // used by "Add to calendar"
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-let tab = 'Welcome';
+let tab = 'Home';
+let homeY = 0;
+const opened = new Set(); // accordions left open, so Back returns to the same view
 
 const entries = () => trip.days.flatMap(d => d.items.map(i => ({ d, i })));
 
@@ -190,80 +192,125 @@ function icon(name) {
 }
 const row = (name, text) => el('p', { class: 'iconrow' }, icon(name), el('span', {}, text));
 
-function card(d, item, showDate) {
+// Tap the heading to open or close. The Close button at the bottom does the same.
+function acc(id, level, head, body) {
+  const box = el('details', { class: 'acc ' + level, id, open: opened.has(id) },
+    el('summary', {}, head),
+    el('div', { class: 'body' }, body,
+      el('button', { class: 'close', type: 'button', onclick: () => {
+        box.open = false;
+        box.querySelector('summary').scrollIntoView({ block: 'nearest' });
+      } }, 'Close')));
+  box.addEventListener('toggle', () => { if (box.open) opened.add(id); else opened.delete(id); });
+  return box;
+}
+
+// One activity, closed until tapped.
+function card(d, item, id, lead) {
   const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
   const about = dress ? item.notes.replace(dress[0], '').trim() : item.notes;
-  const more = [dress && row('hanger', 'Dress code: ' + dress[1]), about && el('p', { class: 'about' }, about)].filter(Boolean);
-  return el('article', { class: 'event' },
-    showDate && el('div', { class: 'kicker' }, longDate(d)),
-    el('h3', {}, item.title),
-    el('div', {}, item.time && el('span', { class: 'pill' }, item.time),
-      item.pending ? el('span', { class: 'pill due' }, 'To book') : item.status && el('span', { class: 'pill' }, item.status)),
+  return acc(id, 'item', [
+    el('span', { class: 'lead' }, lead || item.time),
+    el('strong', {}, item.title),
+    item.pending && el('span', { class: 'pill due' }, 'To book')
+  ], [
+    el('div', {}, lead && item.time && el('span', { class: 'pill' }, item.time),
+      !item.pending && item.status && el('span', { class: 'pill' }, item.status)),
     item.to && row('pin', item.to),
-    more.length ? el('details', {}, el('summary', {}, 'Details'), more) : null,
+    dress && row('hanger', 'Dress code: ' + dress[1]),
+    about && el('p', { class: 'about' }, about),
     item.cost && el('p', { class: 'muted' }, item.cost),
     el('div', { class: 'actions' },
       item.category.toLowerCase() !== 'flight' && dateOf(d) && times(item.time) &&
         el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, icon('cal'), 'Add to calendar'),
       item.to && el('a', { href: maps(item.to, item.from), target: '_blank', rel: 'noopener noreferrer' }, icon('nav'), 'Directions'),
       item.link && ext(item.link.label, item.link.url),
-      item.phone && el('a', { href: 'tel:' + item.phone.replace(/[^+\d]/g, '') }, 'Call')));
+      item.phone && el('a', { href: 'tel:' + item.phone.replace(/[^+\d]/g, '') }, 'Call'))
+  ]);
 }
 
 const cards = name => {
-  const list = entries().filter(x => kind(x.i) === name).map(x => card(x.d, x.i, true));
+  const list = entries().filter(x => kind(x.i) === name).map((x, n) => card(x.d, x.i, name + n, x.d.label));
   return list.length ? list : el('p', { class: 'muted center' }, 'Nothing here yet.');
 };
 
+function closeAll() {
+  opened.clear();
+  app.querySelectorAll('details').forEach(x => { x.open = false; });
+  window.scrollTo(0, 0);
+}
+
 const VIEWS = {
-  Welcome() {
+  Home() {
     const pending = entries().filter(x => x.i.pending);
     return [
       el('div', { class: 'welcome' },
         el('h1', {}, trip.name),
-        el('p', { class: 'big' }, trip.dates.split('/')[0].trim()),
-        el('p', {}, trip.route),
-        el('p', { class: 'muted' }, daysAway())),
-      el('h2', {}, 'At a glance'),
-      trip.days.map((d, n) => el('button', { class: 'glance', type: 'button', onclick: () => go('Schedule', 'day' + n) },
-        el('span', { class: 'kicker' }, d.label), el('strong', {}, d.title), el('span', { class: 'muted' }, d.subtitle))),
-      pending.length ? [el('h2', {}, 'Still to book'),
-        pending.map(x => el('button', { class: 'glance', type: 'button', onclick: () => go(kind(x.i) || 'Schedule') },
-          el('span', { class: 'kicker' }, x.d.label), el('strong', {}, x.i.title)))] : null,
-      trip.total != null ? el('p', { class: 'muted center' }, 'Trip cost so far: ' + trip.total) : null,
-      trip.notice ? el('details', { class: 'notice' }, el('summary', {}, 'Trip notice'), el('p', {}, trip.notice)) : null
+        el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')),
+        el('p', { class: 'muted' }, trip.route)),
+      el('div', { class: 'bar' },
+        el('h2', {}, 'At a glance'),
+        el('button', { type: 'button', onclick: closeAll }, 'Close all')),
+      trip.days.map((d, n) => acc('day' + n, 'day', [
+        el('span', { class: 'lead' }, d.label),
+        el('span', { class: 'what' }, el('strong', {}, d.title), el('span', { class: 'muted' }, d.subtitle))
+      ], d.items.map((i, k) => card(d, i, 'day' + n + '-' + k)))),
+      pending.length ? acc('pending', 'day',
+        el('span', { class: 'what' }, el('strong', {}, 'Still to book (' + pending.length + ')')),
+        pending.map((x, n) => card(x.d, x.i, 'pending' + n, x.d.label))) : null,
+      trip.notice ? acc('notice', 'day',
+        el('span', { class: 'what' }, el('strong', {}, 'Trip notice')), el('p', {}, trip.notice)) : null,
+      trip.total != null ? el('p', { class: 'muted center' }, 'Trip cost so far: ' + trip.total) : null
     ];
   },
-  Schedule: () => trip.days.map((d, n) => el('section', { id: 'day' + n },
-    el('h2', { class: 'date' }, longDate(d)),
-    d.items.map(i => card(d, i)))),
   Flights: () => cards('Flights'),
   Hotels: () => [
-    trip.stays.map(s => el('article', { class: 'event' },
-      el('div', { class: 'kicker' }, s.dates), el('h3', {}, s.hotel), s.address && row('pin', s.address),
-      el('div', { class: 'actions' }, s.address && ext('Directions', maps(s.address)), s.link && ext('Reservation', s.link.url)))),
-    entries().filter(x => kind(x.i) === 'Hotels').map(x => card(x.d, x.i, true)),
+    trip.stays.map((s, n) => acc('stay' + n, 'item',
+      [el('span', { class: 'lead' }, s.dates), el('strong', {}, s.hotel)],
+      [s.address && row('pin', s.address),
+        el('div', { class: 'actions' }, s.address && ext('Directions', maps(s.address)), s.link && ext('Reservation', s.link.url))])),
+    entries().filter(x => kind(x.i) === 'Hotels').map((x, n) => card(x.d, x.i, 'Hotels' + n, x.d.label)),
     trip.hotelOptions.length ? [el('h2', {}, 'Options considered'),
-      trip.hotelOptions.map(i => card({ label: '' }, { ...i, time: '' }))] : null
+      trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n))] : null
   ],
   Tours: () => cards('Tours'),
   Transport: () => cards('Transport')
 };
 
-function go(name, anchor) {
-  tab = name;
-  render();
-  const target = anchor && document.getElementById(anchor);
-  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
-}
-
-function render() {
+function draw() {
   const nav = el('nav', {},
     Object.keys(VIEWS).map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)),
-    el('button', { type: 'button', onclick: () => { tab = 'Welcome'; signOut(); } }, 'Sign out'));
-  show(nav, el('div', { class: 'view' }, VIEWS[tab]()));
+    el('button', { type: 'button', onclick: () => { tab = 'Home'; opened.clear(); signOut(); } }, 'Sign out'));
+  show(nav,
+    el('div', { class: 'view' },
+      tab !== 'Home' && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
+      VIEWS[tab]()));
   const current = nav.querySelector('[aria-current]');
   if (current) nav.scrollLeft = current.offsetLeft - 40;
+}
+
+// Home is the anchor. Each other page is one step away, so the phone's back swipe also returns here.
+function go(name) {
+  if (name === 'Home') { if (tab !== 'Home') history.back(); return; }
+  if (tab === 'Home') { homeY = window.scrollY; history.pushState({ tab: name }, ''); }
+  else history.replaceState({ tab: name }, '');
+  tab = name;
+  draw();
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('popstate', e => {
+  if (!trip) return;
+  tab = e.state && VIEWS[e.state.tab] ? e.state.tab : 'Home';
+  draw();
+  window.scrollTo(0, tab === 'Home' ? homeY : 0);
+});
+
+function render() {
+  history.scrollRestoration = 'manual';
+  history.replaceState(null, '');
+  tab = 'Home';
+  draw();
 }
 
 store.get() ? load() : login();
