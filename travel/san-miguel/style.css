@@ -1,6 +1,6 @@
-:root{--paper:#f5f2ee;--bg:#fbfbf7;--card:#e9e6e2;--pill:#dedad6;--line:#c9c4c0;--text:#75625f;--deep:#512f36;--accent:#74404c}
+:root{--paper:#f4ece2;--bg:#f6efe6;--card:#ece0d3;--pill:#e2d3c4;--line:#bfa997;--text:#3b2a27;--deep:#2a1015;--accent:#74404c}
 *{box-sizing:border-box}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:165px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Raleway,system-ui,sans-serif;font-variant-numeric:lining-nums}
 main{max-width:680px;margin:0 auto;padding:0 0 60px}
 h1,h2,h3{margin:0;line-height:1.25}
@@ -8,16 +8,28 @@ h1{font:400 3.1rem/1.1 "EB Garamond",Georgia,serif;color:var(--deep)}
 h2{font:400 1.25rem/1.5 Raleway,sans-serif;text-transform:uppercase;letter-spacing:.18em;margin:36px 0 14px}
 h3{font-size:1.4rem;font-weight:700;margin-bottom:10px}
 p{margin:8px 0}a{color:var(--deep)}
-.muted{font-size:.9rem;opacity:.85}.center{text-align:center;margin-top:28px}
-nav{position:sticky;top:0;z-index:2;display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--card);scrollbar-width:none}
+.muted{font-size:.9rem}.center{text-align:center;margin-top:28px}
+header{position:sticky;top:0;z-index:2}
+nav{display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--card);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:16px 14px 12px}
 nav button[aria-current]{border-bottom-color:var(--text)}
 .view{padding:0 16px}
-.welcome{margin:0 -16px;padding:14px 16px 10px;text-align:center;background-color:var(--paper);
-  background-image:radial-gradient(#b9aaa455 1px,transparent 1.6px),radial-gradient(#b9aaa43d 1px,transparent 1.4px);
-  background-size:23px 29px,37px 31px;background-position:0 0,11px 17px}
-.welcome h1{font-size:2.1rem}.welcome p{margin:0;font-size:.95rem}.welcome p.muted{font-size:.8rem;line-height:1.5}
+.masthead{height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 16px 0;color:#fff;position:relative;
+  background:linear-gradient(105deg,#b0145a,#d9480f 38%,#7b2d8e 68%,#0b6e80)}
+.masthead::before{content:"";position:absolute;top:0;left:0;right:0;height:13px;
+  background:repeating-linear-gradient(90deg,#ffd23f 0 24px,#3ddbd9 24px 48px,#ff7ab6 48px 72px,#8ee36b 72px 96px);
+  -webkit-mask:radial-gradient(9px at 50% 100%,#0000 96%,#000) 0 0/24px 100%;mask:radial-gradient(9px at 50% 100%,#0000 96%,#000) 0 0/24px 100%}
+.masthead h1{color:#fff;font-size:1.9rem;font-weight:500;text-shadow:0 1px 3px #0006}
+.masthead p{margin:0;font-size:.85rem;font-weight:600;text-shadow:0 1px 3px #0006}
+.route{text-align:center;font-size:.8rem;margin:10px 0 0;line-height:1.5}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;font-size:.82rem;line-height:1.35}
+th,td{padding:9px 10px;border-bottom:1px solid var(--pill);border-right:1px solid var(--pill);text-align:left;vertical-align:top}
+td,thead th{min-width:112px}
+thead th{background:var(--accent);color:#fff}
+tbody th,thead th:first-child{position:sticky;left:0;width:104px;min-width:104px;max-width:104px}
+tbody th{background:var(--card);color:var(--deep)}tbody td{background:#fffaf4}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 8px}
 .bar h2{margin:0;font-size:1rem}.bar button{font-size:.8rem;padding:2px 14px}
 .acc{background:var(--card);border-radius:14px;margin-bottom:7px}
@@ -55,3 +67,28 @@ button.link{border:0;background:none;text-decoration:underline;padding:8px 0}
 button:disabled{opacity:.6}
 .error{color:#9b2c2c}
 #app>p,#app>button{margin:24px 16px}
+
+.acc.hotel{background:#fffaf4;border:1.5px solid var(--line);margin-bottom:10px}
+.hotel>summary .what{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.hotel .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hotel .price{font-size:.95rem}.hotel .price b{font-size:1.45rem;color:var(--deep)}
+.hotel .meta{font-size:.88rem}
+.pill.out{background:#f1dcdc;color:#7d2b2b}.pill.alt{background:#e4e1dd;color:#4a4440}
+.hotel .actions{margin:4px 0 8px}
+.fact{border-top:1px solid var(--line);padding:8px 0}
+.fact h4{margin:0 0 2px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.fact p{margin:0}
+.fact .line{display:flex;justify-content:space-between;padding:2px 0}
+.hotel .total{display:block}
+
+.pill.ok{background:#dfeadb;color:#2f5527}
+.alert{background:#fff3df;border:2px solid #b5651d;border-radius:14px;padding:8px 14px 12px;margin:12px 0}
+.alert .actions{margin-top:6px}
+.view>h2,.bar.days h2{font-size:1rem;margin:22px 0 8px}
+.dayblock{margin-bottom:22px}
+.daydate{margin:0;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+.dayblock h3{font:500 1.55rem/1.25 "EB Garamond",Georgia,serif;color:var(--deep);margin:0 0 8px}
+.free{margin:2px 0 9px 14px;font-size:.85rem;font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.todo h2{font-size:.85rem;margin:2px 0 4px}
+.todo button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #e3c9a4;border-radius:0;padding:9px 0;font-weight:600}
+.todo small{font-size:.8rem;font-weight:500;white-space:nowrap}

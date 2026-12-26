@@ -59,7 +59,7 @@ function login(email, message) {
     }
     button.disabled = false;
   } },
-    el('h1', {}, 'My Trips'),
+    el('h1', {}, 'San Miguel Wedding Week'),
     el('p', { class: 'muted' }, step2 ? 'Enter the 6-digit code.' : 'Sign in with your registered email.'),
     el('label', { for: 'f' }, step2 ? 'Code' : 'Email'),
     input,
@@ -205,17 +205,170 @@ function acc(id, level, head, body) {
   return box;
 }
 
+// Show US dollars only. Peso amounts written as "MXN 1,000 (~$50)" display as "$50".
+const usd = text => String(text || '')
+  .replace(/MXN\s[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,]+)\)/g, '$2$1')
+  .replace(/MXN\s[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,]+);\s*/g, '$2$1 (');
+
+// Hotels come from the "Hotel compare" tab: labels in column A, one hotel per column.
+function hotelData() {
+  const rows = trip.compare || [];
+  if (rows.length < 2) return null;
+  const notes = rows.filter(r => r[0].trim() === 'Note').map(r => r[1]).filter(Boolean);
+  const data = rows.slice(1).filter(r => r[0].trim() !== 'Note');
+  const hotels = rows[0].slice(1).map((name, n) => {
+    const facts = new Map(data.map(r => [r[0].trim(), usd(r[n + 1] || '')]));
+    return { name, get: label => facts.get(label) || '' };
+  }).filter(h => h.name);
+  // Cheapest available first; sold out or unpriced last.
+  const price = h => {
+    const x = parseFloat(h.get('Avg per night (USD)').replace(/[^\d.]/g, ''));
+    return /sold out/i.test(h.get('Status')) || !x ? Infinity : x;
+  };
+  hotels.sort((a, b) => (price(a) > price(b)) - (price(a) < price(b)));
+  return { hotels, labels: data.map(r => r[0].trim()), checked: rows[0][0].replace(/^Feature\s*/i, ''), notes };
+}
+
+const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bhotel\b/g, '').trim();
+const tone = status => /sold out/i.test(status) ? ' out' : /expensive|backup/i.test(status) ? ' alt' : ' due';
+
+function hotelCard(h, n) {
+  // Phone and address come from the matching "Hotel option" row.
+  const match = trip.hotelOptions.find(i => plain(i.title).includes(plain(h.name)));
+  const phone = match && match.phone ? match.phone.replace(/[^+\d]/g, '') : '';
+  const priced = /\d/.test(h.get('Avg per night (USD)'));
+  const score = h.get('Guest score').split(' (')[0];
+  const wedding = h.get('To wedding, May 1');
+  const block = label => h.get(label) && el('div', { class: 'fact' }, el('h4', {}, label), el('p', {}, h.get(label)));
+  const line = (label, value) => el('p', { class: 'line' }, el('span', {}, label), el('b', {}, value));
+  const nights = ['Tue Apr 27', 'Wed Apr 28', 'Thu Apr 29', 'Fri Apr 30', 'Sat May 1'].filter(d => h.get('Night: ' + d));
+  const out = (label, href) => el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, label);
+  return acc('hotel' + n, 'hotel', el('span', { class: 'what' },
+    el('span', { class: 'top' }, el('strong', {}, h.name), el('span', { class: 'pill' + tone(h.get('Status')) }, h.get('Status'))),
+    el('span', { class: 'price' }, priced
+      ? [el('b', {}, h.get('Avg per night (USD)')), ' / night', el('span', { class: 'total' }, h.get('Total, 5 nights (USD)') + ' for 5 nights')]
+      : 'No rate quoted'),
+    el('span', { class: 'meta' }, [score && '★ ' + score, /\d/.test(wedding) && wedding.split('· ').pop() + ' to wedding'].filter(Boolean).join(' · '))
+  ), [
+    el('div', { class: 'actions' },
+      phone && out('WhatsApp', 'https://wa.me/' + phone.replace('+', '')),
+      phone && el('a', { href: 'tel:' + phone }, 'Call'),
+      match && match.to && out('Directions', maps(match.to))),
+    ['Good', 'Watch-outs', 'Included', 'Not included / unknown', 'Terms'].map(block),
+    nights.length ? el('div', { class: 'fact' }, el('h4', {}, 'Night by night'), nights.map(d => line(d, h.get('Night: ' + d)))) : null
+  ]);
+}
+
+function compareBox(data) {
+  const skip = /^(Night:|Good$|Watch-outs$|Included$|Not included|Terms$)/;
+  return acc('compareAll', 'day', el('span', { class: 'what' }, el('strong', {}, 'Compare all side by side')), [
+    el('p', { class: 'muted' }, 'Swipe sideways to see every hotel.'),
+    el('div', { class: 'compare scroll' }, el('table', {},
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, ''), data.hotels.map(h => el('th', { scope: 'col' }, h.name)))),
+      el('tbody', {}, data.labels.filter(l => !skip.test(l)).map(l => el('tr', {},
+        el('th', { scope: 'row' }, l), data.hotels.map(h => el('td', {}, h.get(l))))))))
+  ]);
+}
+
+// "Sunshine and Spice | Haldi" shows as "Haldi".
+function shortTitle(title) {
+  const s = title.split('|').pop().trim();
+  return /\bbaraat$/i.test(s) ? 'Baraat' : /\bwedding$/i.test(s) ? 'Wedding' : s;
+}
+const booked = i => /^(confirmed|reserved)$/i.test(i.status);
+const clock = m => ((Math.floor(m / 60) + 11) % 12 + 1) + ':' + String(m % 60).padStart(2, '0') + (m % 1440 < 720 ? ' AM' : ' PM');
+// Everyday filler and repeats, left off the home page.
+const ROUTINE = /breakfast|get ready|^rest\b|prepare for|return to hotel|^arrive |^historic center/i;
+
+function dayName(d, n) {
+  const flight = d.items.find(i => i.category.toLowerCase() === 'flight');
+  if (flight) return n === 0 ? 'Travel to ' + flight.to.split(', ').pop() : 'Travel home';
+  const events = d.items.filter(i => i.title.includes('|') || /baraat/i.test(i.title)).map(i => shortTitle(i.title));
+  if (events.length) return events.length > 1 ? events.slice(0, -1).join(', ') + ' & ' + events[events.length - 1] : events[0];
+  const has = c => d.items.some(i => i.category.toLowerCase() === c);
+  return has('tour') && has('dining') ? 'Tours & dinner' : d.title;
+}
+
+// Gaps of two hours or more, keyed by the row they come before.
+function freeTime(items) {
+  const out = new Map();
+  let prev = null;
+  for (const i of items) {
+    const t = times(i.time);
+    if (!t) continue;
+    const flight = i.category.toLowerCase() === 'flight';
+    if (!prev && !flight && t[0] >= 660) out.set(i, 'Free until ' + clock(t[0]));
+    else if (prev && prev.ends && t[0] - prev.end >= 120) out.set(i, 'Free ' + clock(prev.end) + ' – ' + clock(t[0]));
+    prev = { end: t[1], ends: !flight && /\d\s*(?:[AP]M)?\s*[–-]\s*\d/i.test(i.time) };
+  }
+  return out;
+}
+
+function dayBlock(d, n) {
+  const date = dateOf(d);
+  const main = d.items.filter(i => !ROUTINE.test(i.title));
+  const free = freeTime(main);
+  const one = (i, id) => {
+    const t = times(i.time);
+    return card(d, i, id, t ? clock(t[0]) : i.time || '·');
+  };
+  return el('section', { class: 'dayblock' },
+    el('p', { class: 'daydate' }, date ? date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) : d.label),
+    el('h3', {}, dayName(d, n)),
+    main.map((i, k) => [free.has(i) && el('p', { class: 'free' }, free.get(i)), one(i, 'day' + n + '-' + k)]));
+}
+
+// One line per open booking. Tapping it goes to the hotel page or opens the item in its day.
+function toBook() {
+  const open = entries().filter(x => x.i.pending);
+  if (!open.length) return null;
+  const jump = x => {
+    const n = trip.days.indexOf(x.d);
+    const k = x.d.items.filter(i => !ROUTINE.test(i.title)).indexOf(x.i);
+    const box = document.getElementById('day' + n + '-' + k);
+    if (box) { box.open = true; box.scrollIntoView({ block: 'center' }); }
+  };
+  return el('div', { class: 'alert todo' },
+    el('h2', {}, 'To book (' + open.length + ')'),
+    open.map(x => {
+      const hotel = /check.?in/i.test(x.i.title);
+      const date = dateOf(x.d);
+      const nights = /(\d+) nights/i.exec(trip.dates);
+      return el('button', { type: 'button', onclick: () => hotel ? go('Hotels') : jump(x) },
+        el('span', {}, hotel ? 'Hotel' + (nights ? ', ' + nights[1] + ' nights' : '') : shortTitle(x.i.title)),
+        el('small', {}, hotel ? 'Compare ›'
+          : date ? date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : x.d.label));
+    }));
+}
+
+// Shown until the date in the trip notice ("RSVP due Jan 1") has passed.
+function rsvp() {
+  const m = /RSVP (?:is )?due ([A-Za-z]{3,})\.? (\d{1,2})/i.exec(trip.notice), start = tripStart();
+  if (!m || !start) return null;
+  const month = MONTHS.findIndex(x => x.startsWith(m[1].toLowerCase().slice(0, 3)));
+  if (month < 0) return null;
+  const due = new Date(start.getFullYear() - (month > start.getMonth() ? 1 : 0), month, +m[2]);
+  const left = Math.round((due - new Date().setHours(0, 0, 0, 0)) / 86400000);
+  if (left < 0) return null;
+  const site = entries().find(x => x.i.link && /wedding website/i.test(x.i.link.label));
+  return el('div', { class: 'alert' },
+    el('p', {}, el('strong', {}, 'RSVP by ' + due.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })),
+      ' · ' + (left ? plural(left, 'day') + ' left' : 'today')),
+    site && el('div', { class: 'actions' }, ext('Wedding website', site.i.link.url)));
+}
+
 // One activity, closed until tapped.
 function card(d, item, id, lead) {
   const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
-  const about = dress ? item.notes.replace(dress[0], '').trim() : item.notes;
+  const about = usd(dress ? item.notes.replace(dress[0], '').trim() : item.notes);
   return acc(id, 'item', [
     el('span', { class: 'lead' }, lead || item.time),
-    el('strong', {}, item.title),
-    item.pending && el('span', { class: 'pill due' }, 'To book')
+    el('strong', {}, shortTitle(item.title)),
+    item.pending ? el('span', { class: 'pill due' }, 'To book')
+      : booked(item) && el('span', { class: 'pill ok' }, 'Booked')
   ], [
     el('div', {}, lead && item.time && el('span', { class: 'pill' }, item.time),
-      !item.pending && item.status && el('span', { class: 'pill' }, item.status)),
+      !item.pending && !booked(item) && item.status && el('span', { class: 'pill' }, item.status)),
     item.to && row('pin', item.to),
     dress && row('hanger', 'Dress code: ' + dress[1]),
     about && el('p', { class: 'about' }, about),
@@ -230,7 +383,7 @@ function card(d, item, id, lead) {
 }
 
 const cards = name => {
-  const list = entries().filter(x => kind(x.i) === name).map((x, n) => card(x.d, x.i, name + n, x.d.label));
+  const list = entries().filter(x => kind(x.i) === name && !/return to hotel/i.test(x.i.title)).map((x, n) => card(x.d, x.i, name + n, x.d.label));
   return list.length ? list : el('p', { class: 'muted center' }, 'Nothing here yet.');
 };
 
@@ -242,37 +395,38 @@ function closeAll() {
 
 const VIEWS = {
   Home() {
-    const pending = entries().filter(x => x.i.pending);
     return [
-      el('div', { class: 'welcome' },
-        el('h1', {}, trip.name),
-        el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')),
-        el('p', { class: 'muted' }, trip.route)),
-      el('div', { class: 'bar' },
-        el('h2', {}, 'At a glance'),
+      el('p', { class: 'route' }, trip.route),
+      rsvp(),
+      toBook(),
+      el('div', { class: 'bar days' },
+        el('h2', {}, 'Your days'),
         el('button', { type: 'button', onclick: closeAll }, 'Close all')),
-      trip.days.map((d, n) => acc('day' + n, 'day', [
-        el('span', { class: 'lead' }, d.label),
-        el('span', { class: 'what' }, el('strong', {}, d.title), el('span', { class: 'muted' }, d.subtitle))
-      ], d.items.map((i, k) => card(d, i, 'day' + n + '-' + k)))),
-      pending.length ? acc('pending', 'day',
-        el('span', { class: 'what' }, el('strong', {}, 'Still to book (' + pending.length + ')')),
-        pending.map((x, n) => card(x.d, x.i, 'pending' + n, x.d.label))) : null,
+      trip.days.map(dayBlock),
       trip.notice ? acc('notice', 'day',
         el('span', { class: 'what' }, el('strong', {}, 'Trip notice')), el('p', {}, trip.notice)) : null,
-      trip.total != null ? el('p', { class: 'muted center' }, 'Trip cost so far: ' + trip.total) : null
+      trip.total != null && /[1-9]/.test(trip.total) ? el('p', { class: 'muted center' }, 'Trip cost so far (USD): ' + trip.total) : null
     ];
   },
   Flights: () => cards('Flights'),
-  Hotels: () => [
+  Hotels: () => {
+    const data = hotelData();
+    return [
+    data ? [
+      el('p', { class: 'muted center' }, 'Tap a hotel for details'),
+      data.hotels.map(hotelCard),
+      compareBox(data),
+      data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
+        [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
+    ] : trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n)),
+    el('h2', {}, 'Your stay'),
     trip.stays.map((s, n) => acc('stay' + n, 'item',
       [el('span', { class: 'lead' }, s.dates), el('strong', {}, s.hotel)],
       [s.address && row('pin', s.address),
         el('div', { class: 'actions' }, s.address && ext('Directions', maps(s.address)), s.link && ext('Reservation', s.link.url))])),
-    entries().filter(x => kind(x.i) === 'Hotels').map((x, n) => card(x.d, x.i, 'Hotels' + n, x.d.label)),
-    trip.hotelOptions.length ? [el('h2', {}, 'Options considered'),
-      trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n))] : null
-  ],
+    entries().filter(x => kind(x.i) === 'Hotels').map((x, n) => card(x.d, x.i, 'Hotels' + n, x.d.label))
+    ];
+  },
   Tours: () => cards('Tours'),
   Transport: () => cards('Transport')
 };
@@ -281,7 +435,10 @@ function draw() {
   const nav = el('nav', {},
     Object.keys(VIEWS).map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)),
     el('button', { type: 'button', onclick: () => { tab = 'Home'; opened.clear(); signOut(); } }, 'Sign out'));
-  show(nav,
+  const masthead = el('div', { class: 'masthead' },
+    el('h1', {}, trip.name),
+    el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')));
+  show(el('header', {}, masthead, nav),
     el('div', { class: 'view' },
       tab !== 'Home' && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
       VIEWS[tab]()));
@@ -307,6 +464,11 @@ window.addEventListener('popstate', e => {
 });
 
 function render() {
+  // The arrival row is hidden on Home, so its airport map moves to the flight.
+  trip.days.forEach(d => d.items.forEach((i, k) => {
+    const before = d.items[k - 1];
+    if (/^arrive /i.test(i.title) && i.link && before && !before.link && before.category.toLowerCase() === 'flight') before.link = i.link;
+  }));
   history.scrollRestoration = 'manual';
   history.replaceState(null, '');
   tab = 'Home';
