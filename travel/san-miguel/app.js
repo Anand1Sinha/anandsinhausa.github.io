@@ -324,7 +324,7 @@ function rank(label, v) {
 
 // Only what helps choose, most important first.
 const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Refundable, 5 nights (USD)', 'Cancellation', 'Breakfast',
-  'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Haldi, Apr 29',
+  'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Welcome party, Apr 29', 'To Haldi, Apr 29',
   'Elevator', 'Air conditioning', 'Room size', 'Opened / renovated'];
 
 // A hotel with a "Refundable terms" cell gets a one-button rate toggle in the table.
@@ -638,6 +638,96 @@ function notesView() {
   });
 }
 
+/* ---------- choose a hotel, then where to book ---------- */
+
+let pickedHotel = '';
+function redraw() { const y = window.scrollY; draw(); window.scrollTo(0, y); }
+function skipped() {
+  try { return new Set(JSON.parse(localStorage.getItem(KEY + ':skip') || '[]')); } catch (e) { return skipMem; }
+}
+let skipMem = new Set();
+
+// Every "To <event>, <date>" row in the Sheet is one event, listed in date order.
+function events(data) {
+  const when = l => {
+    const m = /,\s*([A-Za-z]{3})[a-z]*\s+(\d+)/.exec(l);
+    return m ? MONTHS.findIndex(x => x.startsWith(m[1].toLowerCase())) * 100 + +m[2] : 9999;
+  };
+  return data.labels.filter(l => /^To /.test(l)).sort((a, b) => when(a) - when(b)).map(label => {
+    const name = label.slice(3).split(',')[0];
+    return { label, name: name === 'wedding' ? 'Wedding day' : name };
+  });
+}
+
+// "Booking option" rows: where to book | 5-night price | terms.
+function bookingOptions(name) {
+  const rows = trip.compare || [];
+  const col = rows[0].indexOf(name);
+  return rows.filter(r => r[0].trim() === 'Booking option' && (r[col] || '').trim())
+    .map(r => r[col].split('|').map(x => x.trim()));
+}
+
+function hotelActions(h) {
+  const match = trip.hotelOptions.find(i => plain(i.title).includes(plain(h.name)));
+  const phone = match && match.phone ? match.phone.replace(/[^+\d]/g, '') : '';
+  return el('div', { class: 'actions' },
+    phone && ext('WhatsApp', 'https://wa.me/' + phone.replace('+', '')),
+    phone && el('a', { href: 'tel:' + phone }, 'Call'),
+    match && match.to && ext('Directions', maps(match.to)),
+    ['Website', 'Booking.com'].map(label => /^https:\/\//i.test(h.get(label)) &&
+      ext(label === 'Website' ? 'Hotel website' : label, h.get(label))));
+}
+
+function decideView(data) {
+  const open = data.hotels.filter(h => !/sold out/i.test(h.get('Status')));
+  const top = h => /preferred/i.test(h.get('Status')) ? 0 : 1;
+  open.sort((a, b) => top(a) - top(b));
+  const chosen = open.find(h => h.name === pickedHotel) || open[0];
+  const all = events(data), skip = skipped();
+  const going = all.filter(e => !skip.has(e.name));
+  const toggle = name => {
+    const next = skipped();
+    if (next.has(name)) next.delete(name); else next.add(name);
+    skipMem = next;
+    try { localStorage.setItem(KEY + ':skip', JSON.stringify([...next])); } catch (e) {}
+    redraw();
+  };
+  const hotel = h => {
+    const walks = going.filter(e => /walk|on site/i.test(h.get(e.label))).length;
+    return el('button', { class: 'pick', type: 'button', 'aria-pressed': String(h === chosen), onclick: () => { pickedHotel = h.name; redraw(); } },
+      el('strong', {}, h.name),
+      h.get('Choose if') && el('span', {}, 'Choose if: ' + h.get('Choose if')),
+      h.get('Quick facts') && el('span', { class: 'sub' }, h.get('Quick facts')),
+      going.map(e => el('span', { class: 'line' }, el('span', {}, e.name), el('span', {}, h.get(e.label).split(' · ').pop()))),
+      going.length ? el('span', { class: 'walks' }, 'Walk to ' + walks + ' of ' + going.length) : null,
+      h.get('Biggest concern') && el('span', { class: 'watch' }, 'Watch: ' + h.get('Biggest concern')));
+  };
+  const options = chosen ? bookingOptions(chosen.name) : [];
+  const gone = data.hotels.filter(h => /sold out/i.test(h.get('Status')));
+  return [
+    all.length ? el('h2', { class: 'step' }, 'Events you will attend') : null,
+    el('div', { class: 'going' }, all.map(e => el('label', {},
+      el('input', { type: 'checkbox', checked: !skip.has(e.name), onchange: () => toggle(e.name) }), e.name))),
+    el('h2', { class: 'step' }, 'Step 1: choose your hotel'),
+    open.map(hotel),
+    gone.map(h => el('p', { class: 'muted' }, h.name + ': ' + h.get('Status').toLowerCase() + '.')),
+    chosen && [
+      el('h2', { class: 'step' }, 'Step 2: book ' + chosen.name),
+      el('p', { class: 'muted' }, 'Per room, 5 nights'),
+      options.map(([source, price, terms]) => el('div', { class: 'option' },
+        el('span', { class: 'line' }, el('strong', {}, source), el('strong', {}, price || '')),
+        terms && el('span', { class: 'sub' }, terms))),
+      hotelActions(chosen),
+      acc('more-' + chosen.name, 'day', el('span', { class: 'what' }, el('strong', {}, 'More about ' + chosen.name)),
+        ['Good', 'Watch-outs', 'Included', 'Terms'].map(label => chosen.get(label) &&
+          el('div', { class: 'fact' }, el('h4', {}, label), el('p', {}, chosen.get(label)))))
+    ],
+    acc('full', 'day', el('span', { class: 'what' }, el('strong', {}, 'Full comparison')), compareBox(data)),
+    data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
+      [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
+  ];
+}
+
 const VIEWS = {
   Home() {
     return [
@@ -657,15 +747,8 @@ const VIEWS = {
   Flights: () => cards('Flights'),
   Hotels: () => {
     const data = hotelData();
-    return [
-    data ? [
-      compareBox(data),
-      el('p', { class: 'muted center' }, 'Tap a hotel for details'),
-      data.hotels.map((h, n) => hotelCard(atRate(h), n)),
-      data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
-        [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
-    ] : trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n))
-    ];
+    if (!data) return trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n));
+    return decideView(data);
   },
   Tours: () => cards('Tours'),
   Transport: () => cards('Transport'),
