@@ -78,7 +78,8 @@ async function load() {
     const r = await api({ action: 'trip', token: store.get() });
     if (r.signedOut) { store.clear(); return login(); }
     if (!r.ok) throw new Error(r.error);
-    trip = r;
+    trip = inUsd(r);
+    if (typeof r.total === 'number') trip.total = Math.round(r.total);
     document.title = r.name;
     render();
   } catch (e) {
@@ -215,10 +216,26 @@ function acc(id, level, head, body) {
   return box;
 }
 
-// Show US dollars only. Peso amounts written as "MXN 1,000 (~$50)" display as "$50".
+// Every amount on the site is shown in whole US dollars, whatever the Sheet holds.
+const PESOS_PER_USD = 19.8465; // Wise, Dec 25, 2026
+const dollars = x => '$' + Math.round(x).toLocaleString('en-US');
+const num = s => +String(s).replace(/,/g, '');
 const usd = text => String(text || '')
-  .replace(/MXN\s[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,]+)\)/g, '$2$1')
-  .replace(/MXN\s[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,]+);\s*/g, '$2$1 (');
+  // "MXN 1,000 (~$50)" already carries its dollar figure.
+  .replace(/MXN\s?[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,.]+)\)/g, '$2$1')
+  .replace(/MXN\s?[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,.]+);\s*/g, '$2$1 (')
+  // Any other peso amount is converted: "MXN 300" or "300 MXN".
+  .replace(/(?:MXN\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?MXN\b)/g, (m, a, b) => dollars(num(a || b) / PESOS_PER_USD))
+  // No cents.
+  .replace(/\$(\d[\d,]*\.\d+)/g, (m, a) => dollars(num(a)));
+
+// Cleans all text from the server once, so no screen or calendar file can miss it.
+function inUsd(v) {
+  if (typeof v === 'string') return /^https?:\/\//i.test(v) ? v : usd(v);
+  if (Array.isArray(v)) return v.map(inUsd);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, inUsd(x)]));
+  return v;
+}
 
 // Hotels come from the "Hotel compare" tab: labels in column A, one hotel per column.
 function hotelData() {
@@ -227,7 +244,7 @@ function hotelData() {
   const notes = rows.filter(r => r[0].trim() === 'Note').map(r => r[1]).filter(Boolean);
   const data = rows.slice(1).filter(r => r[0].trim() !== 'Note');
   const hotels = rows[0].slice(1).map((name, n) => {
-    const facts = new Map(data.map(r => [r[0].trim(), usd(r[n + 1] || '')]));
+    const facts = new Map(data.map(r => [r[0].trim(), r[n + 1] || '']));
     return { name, get: label => facts.get(label) || '' };
   }).filter(h => h.name);
   // Cheapest available first; sold out or unpriced last.
@@ -254,7 +271,8 @@ function hotelCard(h, n) {
   return acc('hotel' + n, 'hotel', el('span', { class: 'what' },
     el('span', { class: 'top' }, el('strong', {}, h.name), el('span', { class: 'pill' + tone(h.get('Status')) }, h.get('Status'))),
     el('span', { class: 'price' }, priced
-      ? [el('b', {}, h.get('Avg per night (USD)')), ' / night', el('span', { class: 'total' }, h.get('Total, 5 nights (USD)') + ' for 5 nights')]
+      ? [el('b', {}, h.get('Avg per night (USD)')), ' / night', el('span', { class: 'total' }, [h.get('Total, 5 nights (USD)') + ' for 5 nights',
+        /^(free|non-refundable|refundable)/i.test(h.get('Cancellation')) && (/^free/i.test(h.get('Cancellation')) ? 'free cancellation' : h.get('Cancellation').split(' (')[0].toLowerCase())].filter(Boolean).join(' · '))]
       : 'No rate quoted'),
     el('span', { class: 'meta' }, [score && '★ ' + score, /\d/.test(wedding) && wedding.split('· ').pop() + ' to wedding'].filter(Boolean).join(' · '))
   ), [
@@ -280,7 +298,7 @@ function parts(label, v) {
   if (/^not confirmed/i.test(v)) return ['Unknown', v.split('; ')[1] || ''];
   if ((m = /^([^;]+) pending$/i.exec(v))) return ['Pending', m[1]];
   if ((m = /^Free ((?:through|before) .+)$/i.exec(v))) return ['Free', m[1]];
-  if (/USD/.test(label) && (m = /\$([\d,.]+)/.exec(v))) return ['$' + Math.round(+m[1].replace(/,/g, '')).toLocaleString('en-US'), ''];
+  if (/USD/.test(label) && (m = /\$([\d,.]+)/.exec(v))) return ['$' + Math.round(+m[1].replace(/,/g, '')).toLocaleString('en-US') + (/\*/.test(v) ? '*' : ''), ''];
   if ((m = /^([\d.]+\/\d+) \(([\d,]+), ([^)]+)\)$/.exec(v))) return [m[1], m[3] + ' · ' + m[2]];
   if ((m = /^(.*?)\s*\bAbout (.+)$/i.exec(v))) return ['~' + m[2].split(' (')[0], [m[1], (/\((.+)\)/.exec(m[2]) || [])[1]].filter(Boolean).join(' · ')];
   if ((m = /^(.*) (non-refundable)$/i.exec(v))) return ['Non-refundable', m[1]];
@@ -314,8 +332,9 @@ const refundableFor = new Set();
 function atRate(h) {
   if (!refundableFor.has(h.name) || !h.get('Refundable terms')) return h;
   const total = h.get('Refundable, 5 nights (USD)');
-  const night = '$' + (parseFloat(total.replace(/[^\d.]/g, '')) / 5).toFixed(2);
+  const night = dollars(parseFloat(total.replace(/[^\d.]/g, '')) / 5) + (/\*/.test(total) ? '*' : '');
   const swap = { 'Avg per night (USD)': night, 'Total, 5 nights (USD)': total, Cancellation: h.get('Refundable cancel') };
+  if (h.get('Refundable breakfast')) swap.Breakfast = h.get('Refundable breakfast');
   return { name: h.name, get: label => swap[label] || h.get(label) };
 }
 
@@ -542,7 +561,7 @@ function eventsView() {
 // One activity, closed until tapped.
 function card(d, item, id, lead) {
   const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
-  const about = usd(dress ? item.notes.replace(dress[0], '').trim() : item.notes);
+  const about = dress ? item.notes.replace(dress[0], '').trim() : item.notes;
   return acc(id, 'item', [
     el('span', { class: 'lead' }, lead || item.time),
     el('strong', {}, shortTitle(item.title)),
@@ -642,7 +661,7 @@ const VIEWS = {
     data ? [
       compareBox(data),
       el('p', { class: 'muted center' }, 'Tap a hotel for details'),
-      data.hotels.map(hotelCard),
+      data.hotels.map((h, n) => hotelCard(atRate(h), n)),
       data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
         [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
     ] : trip.hotelOptions.map((i, n) => card({ label: '' }, { ...i, time: '' }, 'option' + n))
