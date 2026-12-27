@@ -330,21 +330,11 @@ function rateToggle(h) {
   } }, (flex ? 'Flexible' : 'No refund') + ' ⇄');
 }
 
-// On Hotels the page heading and menu are tucked away, so the hotel names and rate buttons can stay frozen on top.
-// "+ Menu" brings them back above the frozen row.
-let menuOpen = false;
+// On Hotels the heading is slimmer, and the hotel names and rate buttons stay frozen under the menu.
 const compact = () => tab === 'Hotels' && !!hotelData();
 
 function hotelCorner() {
   return el('td', { class: 'corner' },
-    el('button', { id: 'menu', type: 'button', 'aria-expanded': String(menuOpen), onclick: () => {
-      const y = window.scrollY, before = app.querySelector('header').offsetHeight;
-      menuOpen = !menuOpen;
-      draw();
-      // Keep the same table rows in view.
-      window.scrollTo(0, y ? Math.max(0, y + app.querySelector('header').offsetHeight - before) : 0);
-      document.getElementById('menu').focus({ preventScroll: true });
-    } }, (menuOpen ? '−' : '+') + ' Menu'),
     el('button', { type: 'button', 'aria-label': 'Back to overview', onclick: () => history.back() }, '‹ Back'));
 }
 
@@ -707,22 +697,30 @@ function phoneView() {
     !iphone && [el('h4', {}, 'Android (Chrome)'), el('p', {}, 'Tap ⋮, then Add to Home screen.')]);
 }
 
-// Notes from the "Notes" tab, one box per topic. Finished ones go to the bottom.
+// Notes from the "Notes" tab, one box per topic. A topic written "Hotel / Amatte" is a box
+// named Amatte inside a box named Hotel. Finished notes go to the bottom.
 function notesView() {
   const list = trip.notes || [];
   if (!list.length) return el('p', { class: 'muted center' }, 'Nothing here yet.');
-  const topics = [...new Set(list.map(n => n.topic))];
-  return topics.map((topic, k) => {
-    const mine = list.filter(n => n.topic === topic).sort((a, b) => a.done - b.done);
+  const path = n => n.topic.split('/').map(x => x.trim()).filter(Boolean);
+  const box = (id, title, mine, depth) => {
     const open = mine.filter(n => !n.done).length;
-    return acc('note' + k, 'day', [
-      el('span', { class: 'what' }, el('strong', {}, topic)),
+    const here = mine.filter(n => path(n).length <= depth + 1).sort((a, b) => a.done - b.done);
+    const under = mine.filter(n => path(n).length > depth + 1);
+    const names = [...new Set(under.map(n => path(n)[depth + 1]))];
+    return acc(id, 'day', [
+      el('span', { class: 'what' }, el('strong', {}, title)),
       open ? el('span', { class: 'pill due' }, open + ' open') : el('span', { class: 'pill ok' }, 'Done')
-    ], mine.map(n => el('div', { class: n.done ? 'note done' : 'note' },
-      el('p', {}, n.text),
-      el('p', { class: 'muted' }, [n.done && 'Done', n.added].filter(Boolean).join(' · ')),
-      n.link && el('div', { class: 'actions' }, ext(n.link.label, n.link.url)))));
-  });
+    ], [
+      names.map((name, k) => box(id + '-' + k, name, under.filter(n => path(n)[depth + 1] === name), depth + 1)),
+      here.map(n => el('div', { class: n.done ? 'note done' : 'note' },
+        el('p', {}, n.text),
+        el('p', { class: 'muted' }, [n.done && 'Done', n.added].filter(Boolean).join(' · ')),
+        n.link && el('div', { class: 'actions' }, ext(n.link.label, n.link.url))))
+    ]);
+  };
+  const top = n => path(n)[0] || 'General';
+  return [...new Set(list.map(top))].map((name, k) => box('note' + k, name, list.filter(n => top(n) === name), 0));
 }
 
 // Every "To <event>, <date>" row in the Sheet is one event, listed in date order.
@@ -775,7 +773,7 @@ function draw() {
   const masthead = el('div', { class: 'masthead' },
     el('h1', {}, trip.name),
     el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')));
-  const header = el('header', { class: compact() ? 'slim' : null, hidden: compact() && !menuOpen }, masthead, nav);
+  const header = el('header', { class: compact() ? 'slim' : null }, masthead, nav);
   show(header,
     el('div', { class: 'view' },
       tab !== 'Home' && !compact() && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
@@ -800,7 +798,6 @@ function go(name) {
   if (tab === 'Home') { homeY = window.scrollY; history.pushState({ tab: name }, ''); }
   else history.replaceState({ tab: name }, '');
   tab = name;
-  menuOpen = false;
   draw();
   window.scrollTo(0, 0);
 }
@@ -808,7 +805,6 @@ function go(name) {
 window.addEventListener('popstate', e => {
   if (!trip) return;
   tab = e.state && VIEWS[e.state.tab] ? e.state.tab : 'Home';
-  menuOpen = false;
   draw();
   window.scrollTo(0, tab === 'Home' ? homeY : 0);
 });
