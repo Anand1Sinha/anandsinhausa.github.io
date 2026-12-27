@@ -295,7 +295,7 @@ function rank(label, v) {
 }
 
 // Only what helps choose, most important first.
-const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Refundable, 5 nights (USD)', 'Price from', 'Cancellation', 'Breakfast',
+const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Price from', 'Cancellation', 'Breakfast',
   'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Welcome party, Apr 29', 'To Haldi, Apr 29',
   'Elevator', 'Air conditioning', 'Room size', 'Opened / renovated'];
 
@@ -320,6 +320,24 @@ function rateToggle(h) {
     draw();
     window.scrollTo(0, y);
   } }, (flex ? 'Flexible' : 'No refund') + ' ⇄');
+}
+
+// On Hotels the page heading and menu are tucked away, so the hotel names and rate buttons can stay frozen on top.
+// "+ Menu" brings them back above the frozen row.
+let menuOpen = false;
+const compact = () => tab === 'Hotels' && !!hotelData();
+
+function hotelCorner() {
+  return el('td', { class: 'corner' },
+    el('button', { id: 'menu', type: 'button', 'aria-expanded': String(menuOpen), onclick: () => {
+      const y = window.scrollY, before = app.querySelector('header').offsetHeight;
+      menuOpen = !menuOpen;
+      draw();
+      // Keep the same table rows in view.
+      window.scrollTo(0, y ? Math.max(0, y + app.querySelector('header').offsetHeight - before) : 0);
+      document.getElementById('menu').focus({ preventScroll: true });
+    } }, (menuOpen ? '−' : '+') + ' Menu'),
+    el('button', { type: 'button', 'aria-label': 'Back to overview', onclick: () => history.back() }, '‹ Back'));
 }
 
 // The first button opens the site that the price on screen came from.
@@ -380,7 +398,7 @@ function compareBox(data) {
   if (cut < 0) cut = shown.indexOf('Cancellation') + 1 || shown.length;
   return el('div', { class: 'compare' },
     el('table', {},
-      el('thead', {}, el('tr', {}, el('td', {}), hotels.map(h => el('th', { scope: 'col' }, el('span', { class: 'hname' }, h.name),
+      el('thead', {}, el('tr', {}, hotelCorner(), hotels.map(h => el('th', { scope: 'col' }, el('span', { class: 'hname' }, h.name),
         el('small', {}, h.get('Status').split(' · ')[0]),
         h.get('Refundable terms') && rateToggle(h))))),
       el('tbody', {}, shown.slice(0, cut).map(row), head, far, shown.slice(cut).map(row), linkRow(hotels))),
@@ -616,12 +634,29 @@ function closeAll() {
   window.scrollTo(0, 0);
 }
 
+// Opens the phone's share sheet, or copies the link where there is none. Shares only the address, never trip data.
+async function share(e) {
+  const button = e.currentTarget;
+  const url = location.origin + location.pathname.replace(/index\.html$/, '');
+  if (navigator.share) {
+    try { return await navigator.share({ title: trip.name, url }); }
+    catch (err) { if (err.name === 'AbortError') return; } // closed without sharing
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = 'Link copied';
+    setTimeout(() => { button.textContent = 'Share'; }, 2500);
+  } catch (err) {
+    window.prompt('Copy this link:', url);
+  }
+}
+
 // How to put the site on a phone's home screen. Its own page, with only the steps for the phone in hand.
 const installed = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
 
 function phoneView() {
   const android = /android/i.test(navigator.userAgent), iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const step = (text, n) => el('li', {}, text, n && el('img', { class: 'how', src: 'step' + n + '.png?v=28', alt: '' }));
+  const step = (text, n) => el('li', {}, text, n && el('img', { class: 'how', src: 'step' + n + '.png?v=30', alt: '' }));
   return el('div', { class: 'tip' },
     el('h2', {}, 'Add to your phone'),
     !android && [el('h4', {}, 'iPhone (Safari)'),
@@ -687,22 +722,32 @@ const VIEWS = {
   Phone: phoneView // opened from the button at the bottom, not the menu
 };
 
+// The frozen hotel row sits right under the heading and menu, whatever their height.
+const freezeBelow = new ResizeObserver(([x]) => {
+  document.documentElement.style.setProperty('--top', x.target.offsetHeight + 'px');
+});
+
 function draw() {
   const nav = el('nav', {},
     Object.keys(VIEWS).filter(name => name !== 'Phone').map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)));
   const masthead = el('div', { class: 'masthead' },
     el('h1', {}, trip.name),
     el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')));
-  show(el('header', {}, masthead, nav),
+  const header = el('header', { class: compact() ? 'slim' : null, hidden: compact() && !menuOpen }, masthead, nav);
+  show(header,
     el('div', { class: 'view' },
-      tab !== 'Home' && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
+      tab !== 'Home' && !compact() && el('button', { class: 'back', type: 'button', onclick: () => history.back() }, '‹ Back to overview'),
       VIEWS[tab](),
       tab !== 'Phone' && el('div', { class: 'foot' },
       tab === 'Home' && rsvp(),
+      el('button', { type: 'button', onclick: share }, 'Share'),
       !installed() && el('button', { type: 'button', onclick: () => go('Phone') }, 'Add to phone'),
       el('button', { type: 'button', onclick: () => {
         tab = 'Home'; opened.clear(); routes = null; routesState = ''; signOut();
       } }, 'Sign out'))));
+  freezeBelow.disconnect();
+  freezeBelow.observe(header);
+  document.documentElement.style.setProperty('--top', header.offsetHeight + 'px');
   const current = nav.querySelector('[aria-current]');
   if (current) nav.scrollLeft = current.offsetLeft - 40;
 }
@@ -713,6 +758,7 @@ function go(name) {
   if (tab === 'Home') { homeY = window.scrollY; history.pushState({ tab: name }, ''); }
   else history.replaceState({ tab: name }, '');
   tab = name;
+  menuOpen = false;
   draw();
   window.scrollTo(0, 0);
 }
@@ -720,6 +766,7 @@ function go(name) {
 window.addEventListener('popstate', e => {
   if (!trip) return;
   tab = e.state && VIEWS[e.state.tab] ? e.state.tab : 'Home';
+  menuOpen = false;
   draw();
   window.scrollTo(0, tab === 'Home' ? homeY : 0);
 });

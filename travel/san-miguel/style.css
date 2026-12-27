@@ -140,3 +140,18 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .tip h2 { font-size: 1rem; margin: 8px 0; }
 .compare td.links { vertical-align: top; }
 .links a.book { display: flex; align-items: center; justify-content: center; min-height: 48px; }
+@media(max-width:480px){.foot{gap:6px}.foot a,.foot button{padding:8px 4px;font-size:.82rem}}
+
+/* Hotels: names and rate buttons stay frozen while the table scrolls */
+header[hidden] { display: none; }
+header.slim .masthead { height: 62px; padding-top: 9px; }
+header.slim .masthead h1 { font-size: 1.35rem; }
+header.slim .masthead p { font-size: .72rem; line-height: 1.4; }
+.compare thead th, .compare thead td { position: sticky; top: var(--top, 0px); z-index: 1; background: #fffdf9; border-bottom: 0; box-shadow: inset 0 -2px var(--accent), 0 3px 6px #0001; }
+#full .compare thead th, #full .compare thead td { padding-top: 6px; padding-bottom: 8px; }
+.compare .hname { min-height: 0; white-space: nowrap; font-size: min(.9rem, 3.2vw); }
+.compare thead th small { font-size: min(.7rem, 2.8vw); }
+.compare .rate { min-height: 38px; margin-top: 4px; }
+.corner button { display: block; width: 100%; min-height: 38px; padding: 4px 2px; font-size: .78rem; font-weight: 600; line-height: 1.2; }
+.corner button + button { margin-top: 6px; }
+#full .compare tr.dist th { padding: 0; }
