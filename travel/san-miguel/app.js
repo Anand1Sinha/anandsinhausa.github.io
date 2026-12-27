@@ -59,7 +59,7 @@ function login(email, message) {
     }
     button.disabled = false;
   } },
-    el('h1', {}, 'San Miguel Wedding Week'),
+    el('h1', {}, 'Our trip'),
     el('p', { class: 'muted' }, step2 ? 'Enter the 6-digit code.' : 'Sign in with your registered email.'),
     el('label', { for: 'f' }, step2 ? 'Code' : 'Email'),
     input,
@@ -78,6 +78,7 @@ async function load() {
     const r = await api({ action: 'trip', token: store.get() });
     if (r.signedOut) { store.clear(); return login(); }
     if (!r.ok) throw new Error(r.error);
+    conf = r.settings || {};
     trip = inUsd(r);
     if (typeof r.total === 'number') trip.total = Math.round(r.total);
     document.title = r.name;
@@ -100,7 +101,7 @@ const maps = (to, from) => 'https://www.google.com/maps/dir/?api=1&destination='
   (from ? '&origin=' + encodeURIComponent(from) : '');
 
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
-const UTC_OFFSET = 360; // minutes to add to San Miguel time, used by the calendar buttons
+let conf = {}; // trip settings, sent by the server after sign-in
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 let tab = 'Home';
 let homeY = 0;
@@ -121,7 +122,7 @@ function kind(i) {
   return '';
 }
 
-// First day of the trip, read from text such as "APRIL 27–MAY 2, 2027".
+// First day of the trip, read from text such as "JUNE 10–12, 2027".
 function tripStart() {
   const m = /([A-Za-z]+)\s+(\d{1,2})/.exec(trip.dates), y = /\d{4}/.exec(trip.dates);
   const month = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1;
@@ -157,7 +158,7 @@ function times(text) {
 function eventTimes(d, item) {
   const date = dateOf(d);
   return times(item.time).map(mins => {
-    const x = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, mins + UTC_OFFSET));
+    const x = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, mins + conf.utcOffset));
     return x.toISOString().replace(/[-:]|\.\d{3}/g, '');
   });
 }
@@ -218,17 +219,23 @@ function acc(id, level, head, body) {
 }
 
 // Every amount on the site is shown in whole US dollars, whatever the Sheet holds.
-const PESOS_PER_USD = 19.8465; // Wise, Dec 25, 2026
 const dollars = x => '$' + Math.round(x).toLocaleString('en-US');
 const num = s => +String(s).replace(/,/g, '');
-const usd = text => String(text || '')
-  // "MXN 1,000 (~$50)" already carries its dollar figure.
-  .replace(/MXN\s?[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,.]+)\)/g, '$2$1')
-  .replace(/MXN\s?[\d,]+(?:\.\d+)?([^();]{0,30}?)\s*\(~(\$[\d,.]+);\s*/g, '$2$1 (')
-  // Any other peso amount is converted: "MXN 300" or "300 MXN".
-  .replace(/(?:MXN\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?MXN\b)/g, (m, a, b) => dollars(num(a || b) / PESOS_PER_USD))
+const usd = text => {
+  let s = String(text || '');
+  const cur = /^[A-Z]{3}$/.test(conf.currency) && conf.currency !== 'USD' && conf.perUsd > 0 ? conf.currency : '';
+  if (cur) {
+    const re = x => new RegExp(x.replace(/CUR/g, cur), 'g');
+    s = s
+      // "CUR 1,000 (~$50)" already carries its dollar figure.
+      .replace(re('CUR\\s?[\\d,]+(?:\\.\\d+)?([^();]{0,30}?)\\s*\\(~(\\$[\\d,.]+)\\)'), '$2$1')
+      .replace(re('CUR\\s?[\\d,]+(?:\\.\\d+)?([^();]{0,30}?)\\s*\\(~(\\$[\\d,.]+);\\s*'), '$2$1 (')
+      // Any other local amount is converted.
+      .replace(re('(?:CUR\\s?(\\d[\\d,]*(?:\\.\\d+)?)|(\\d[\\d,]*(?:\\.\\d+)?)\\s?CUR\\b)'), (m, a, b) => dollars(num(a || b) / conf.perUsd));
+  }
   // No cents.
-  .replace(/\$(\d[\d,]*\.\d+)/g, (m, a) => dollars(num(a)));
+  return s.replace(/\$(\d[\d,]*\.\d+)/g, (m, a) => dollars(num(a)));
+};
 
 // Cleans all text from the server once, so no screen or calendar file can miss it.
 function inUsd(v) {
@@ -240,7 +247,8 @@ function inUsd(v) {
 
 // Hotels come from the "Hotel compare" tab: labels in column A, one hotel per column.
 function hotelData() {
-  const rows = trip.compare || [];
+  let nights = 0;
+  const rows = (trip.compare || []).map(r => [r[0].replace(/^(Total|Refundable), (\d+) nights? \(USD\)/i, (m, what, n) => { nights = +n; return what + ', stay (USD)'; }), ...r.slice(1)]);
   if (rows.length < 2) return null;
   const notes = rows.filter(r => r[0].trim() === 'Note').map(r => r[1]).filter(Boolean);
   const data = rows.slice(1).filter(r => r[0].trim() !== 'Note');
@@ -254,13 +262,13 @@ function hotelData() {
     return /sold out/i.test(h.get('Status')) || !x ? Infinity : x;
   };
   hotels.sort((a, b) => (price(a) > price(b)) - (price(a) < price(b)));
-  return { hotels, labels: data.map(r => r[0].trim()), checked: rows[0][0].replace(/^Feature\s*/i, ''), notes };
+  return { hotels, nights, labels: data.map(r => r[0].trim()), checked: rows[0][0].replace(/^Feature\s*/i, ''), notes };
 }
 
 const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bhotel\b/g, '').trim();
-const SHORT = { 'Avg per night (USD)': 'Per night', 'Total, 5 nights (USD)': '5 nights', 'Google rating': 'Google',
+const SHORT = { 'Avg per night (USD)': 'Per night', 'Total, stay (USD)': 'Total stay', 'Google rating': 'Google',
   'Room quoted': 'Room', 'Opened / renovated': 'Opened', 'Number of rooms': 'Rooms', 'Air conditioning': 'AC', '24-hour front desk': '24-hr desk',
-  Cancellation: 'Cancel', 'Refundable, 5 nights (USD)': 'Refundable', 'Biggest concern': 'Concern', 'Room size': 'Size (sq ft)', 'Taxes included': 'taxes included' };
+  Cancellation: 'Cancel', 'Refundable, stay (USD)': 'Refundable', 'Biggest concern': 'Concern', 'Room size': 'Size (sq ft)', 'Taxes included': 'taxes included' };
 
 // Splits a cell into a main value and a smaller second line.
 function parts(label, v) {
@@ -295,8 +303,8 @@ function rank(label, v) {
 }
 
 // Only what helps choose, most important first.
-const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Price from', 'Cancellation', 'Breakfast',
-  'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor', 'To wedding, May 1', 'To Sangeet, Apr 30', 'To Welcome party, Apr 29', 'To Haldi, Apr 29',
+const DECIDE = ['Avg per night (USD)', 'Total, stay (USD)', 'Price from', 'Cancellation', 'Breakfast',
+  'Biggest concern', 'Guest score', 'Google rating', 'Tripadvisor',
   'Elevator', 'Air conditioning', 'Room size', 'Opened / renovated'];
 
 // A hotel with a "Refundable terms" cell gets a one-button rate toggle in the table.
@@ -304,9 +312,9 @@ const DECIDE = ['Avg per night (USD)', 'Total, 5 nights (USD)', 'Price from', 'C
 const firmFor = new Set();
 function atRate(h) {
   if (firmFor.has(h.name) || !h.get('Refundable terms')) return h;
-  const total = h.get('Refundable, 5 nights (USD)');
-  const night = dollars(parseFloat(total.replace(/[^\d.]/g, '')) / 5) + (/\*/.test(total) ? '*' : '');
-  const swap = { 'Avg per night (USD)': night, 'Total, 5 nights (USD)': total, Cancellation: h.get('Refundable cancel'),
+  const total = h.get('Refundable, stay (USD)');
+  const night = dollars(parseFloat(total.replace(/[^\d.]/g, '')) / (hotelData().nights || 1)) + (/\*/.test(total) ? '*' : '');
+  const swap = { 'Avg per night (USD)': night, 'Total, stay (USD)': total, Cancellation: h.get('Refundable cancel'),
     'Price from': h.get('Refundable price from'), 'Booking link': h.get('Refundable booking link') };
   if (h.get('Refundable breakfast')) swap.Breakfast = h.get('Refundable breakfast');
   return { name: h.name, get: label => swap[label] || h.get(label) };
@@ -405,20 +413,22 @@ function compareBox(data) {
     el('p', { class: 'key' }, el('span', {}, ''), 'Best in row'));
 }
 
-// "Sunshine and Spice | Haldi" shows as "Haldi".
+// "Long name | Short name" shows as the short name.
 function shortTitle(title) {
   const s = title.split('|').pop().trim();
-  return /\bbaraat$/i.test(s) ? 'Baraat' : /\bwedding$/i.test(s) ? 'Wedding' : s;
+  return (conf.shortNames || []).find(w => s.toLowerCase().endsWith(w.toLowerCase())) || s;
 }
 const booked = i => /^(confirmed|reserved)$/i.test(i.status);
 const clock = m => ((Math.floor(m / 60) + 11) % 12 + 1) + ':' + String(m % 60).padStart(2, '0') + (m % 1440 < 720 ? ' AM' : ' PM');
 // Everyday filler and repeats, left off the home page.
-const ROUTINE = /breakfast|get ready|^rest\b|prepare for|return to hotel|^arrive |^historic center/i;
+// A leading ^ means "title starts with"; otherwise the words may appear anywhere.
+const routine = i => (conf.hideOnHome || []).some(w =>
+  new RegExp((w[0] === '^' ? '^' : '\\b') + w.replace(/^\^/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(i.title));
 
 function dayName(d, n) {
   const flight = d.items.find(i => i.category.toLowerCase() === 'flight');
   if (flight) return n === 0 ? 'Travel to ' + flight.to.split(', ').pop() : 'Travel home';
-  const events = d.items.filter(i => i.title.includes('|') || /baraat/i.test(i.title)).map(i => shortTitle(i.title));
+  const events = d.items.filter(i => i.title.includes('|') || (conf.shortNames || []).some(w => i.title.toLowerCase().includes(w.toLowerCase()))).map(i => shortTitle(i.title));
   if (events.length) return events.length > 1 ? events.slice(0, -1).join(', ') + ' & ' + events[events.length - 1] : events[0];
   const has = c => d.items.some(i => i.category.toLowerCase() === c);
   return has('tour') && has('dining') ? 'Tours & dinner' : d.title;
@@ -441,7 +451,7 @@ function freeTime(items) {
 
 function dayBlock(d, n) {
   const date = dateOf(d);
-  const main = d.items.filter(i => !ROUTINE.test(i.title));
+  const main = d.items.filter(i => !routine(i));
   const free = freeTime(main);
   const one = (i, id) => {
     const t = times(i.time);
@@ -459,7 +469,7 @@ function toBook() {
   if (!open.length) return null;
   const jump = x => {
     const n = trip.days.indexOf(x.d);
-    const k = x.d.items.filter(i => !ROUTINE.test(i.title)).indexOf(x.i);
+    const k = x.d.items.filter(i => !routine(i)).indexOf(x.i);
     const box = document.getElementById('day' + n + '-' + k);
     if (box) { box.open = true; box.scrollIntoView({ block: 'center' }); }
   };
@@ -478,13 +488,14 @@ function toBook() {
 
 // For checking or changing a reply. Sits at the bottom of Home.
 function rsvp() {
-  const site = entries().find(x => x.i.link && /wedding website/i.test(x.i.link.label));
+  const site = entries().find(x => x.i.link && isEventLink(x.i.link.label));
   return site && ext('RSVP', site.i.link.url);
 }
 
-/* ---------- wedding events ---------- */
+/* ---------- events ---------- */
 
-const isEvent = i => !!(i.to && i.link && /wedding website/i.test(i.link.label));
+const isEventLink = label => !!conf.eventLink && label.toLowerCase().includes(conf.eventLink.toLowerCase());
+const isEvent = i => !!(i.to && i.link && isEventLink(i.link.label));
 const place = address => String(address).split(',')[0];
 let routes = null; // distances from the server, fetched when Events is first opened
 let routesState = '';
@@ -546,10 +557,10 @@ function eventCard(d, item, id) {
     about && el('p', { class: 'about' }, about),
     el('div', { class: 'actions' },
       !same && ext('Directions', maps(item.to, origin)),
-      dateOf(d) && t && [
+      dateOf(d) && t && conf.utcOffset !== null && [
         ext('Google Calendar', googleCalendar(d, item)),
         el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, 'Outlook / Apple')],
-      ext('Wedding website', item.link.url))
+      ext(item.link.label, item.link.url))
   ]);
 }
 
@@ -614,7 +625,7 @@ function card(d, item, id, lead) {
     about && el('p', { class: 'about' }, about),
     item.cost && el('p', { class: 'muted' }, item.cost),
     el('div', { class: 'actions' },
-      item.category.toLowerCase() !== 'flight' && dateOf(d) && times(item.time) && [
+      item.category.toLowerCase() !== 'flight' && dateOf(d) && times(item.time) && conf.utcOffset !== null && [
         el('a', { href: googleCalendar(d, item), target: '_blank', rel: 'noopener noreferrer' }, icon('cal'), 'Google Calendar'),
         el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, icon('cal'), 'Outlook / Apple')],
       item.to && el('a', { href: maps(item.to, item.from), target: '_blank', rel: 'noopener noreferrer' }, icon('nav'), 'Directions'),
@@ -656,7 +667,7 @@ const installed = () => navigator.standalone === true || window.matchMedia('(dis
 
 function phoneView() {
   const android = /android/i.test(navigator.userAgent), iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const step = (text, n) => el('li', {}, text, n && el('img', { class: 'how', src: 'step' + n + '.png?v=30', alt: '' }));
+  const step = (text, n) => el('li', {}, text, n && el('img', { class: 'how', src: 'step' + n + '.png?v=31', alt: '' }));
   return el('div', { class: 'tip' },
     el('h2', {}, 'Add to your phone'),
     !android && [el('h4', {}, 'iPhone (Safari)'),
@@ -691,7 +702,7 @@ function events(data) {
   };
   return data.labels.filter(l => /^To /.test(l)).sort((a, b) => when(a) - when(b)).map(label => {
     const name = label.slice(3).split(',')[0];
-    return { label, name: name === 'wedding' ? 'Wedding day' : name };
+    return { label, name: name.charAt(0).toUpperCase() + name.slice(1) };
   });
 }
 
