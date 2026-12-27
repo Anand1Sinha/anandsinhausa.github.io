@@ -554,7 +554,7 @@ function eventCard(d, item, id) {
     origin && row('nav', same ? 'Same venue as ' + originName
       : 'From ' + originName + (found ? ': ' + found : routesState === 'loading' ? ': checking distance…' : '')),
     dress && row('hanger', 'Dress code: ' + dress[1]),
-    about && el('p', { class: 'about' }, about),
+    about && sections(about),
     el('div', { class: 'actions' },
       !same && ext('Directions', maps(item.to, origin)),
       dateOf(d) && t && conf.utcOffset !== null && [
@@ -604,6 +604,37 @@ function rideTo(d, item) {
   ];
 }
 
+// Notes from the Sheet. A short line ending in ":" is a subheading. A line such as
+// "Call desk: +1 555 0100", "WhatsApp guide: +52 ..." or "Manage booking: https://..." is a button.
+function sections(text) {
+  const out = [];
+  let lines = [], buttons = [];
+  const flush = () => {
+    if (lines.length) out.push(el('p', { class: 'about' }, lines.join('\n')));
+    if (buttons.length) out.push(el('div', { class: 'actions' }, buttons));
+    lines = []; buttons = [];
+  };
+  text.split('\n').forEach(raw => {
+    const line = raw.trim();
+    const b = /^([^:]{2,40}):\s*(\+\d[\d ()-]{6,}|https:\/\/\S+)$/.exec(line);
+    if (b) {
+      if (lines.length) flush();
+      const digits = b[2].replace(/\D/g, '');
+      buttons.push(/^https:/.test(b[2]) ? ext(b[1], b[2])
+        : /^whatsapp/i.test(b[1]) ? ext(b[1], 'https://wa.me/' + digits)
+          : el('a', { href: 'tel:+' + digits }, b[1]));
+    } else if (/^[^.:]{3,40}:$/.test(line)) {
+      flush();
+      out.push(el('p', {}, el('strong', {}, line.slice(0, -1))));
+    } else if (line) {
+      if (buttons.length) flush();
+      lines.push(line);
+    }
+  });
+  flush();
+  return out;
+}
+
 // One activity, closed until tapped.
 function card(d, item, id, lead) {
   const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
@@ -622,7 +653,7 @@ function card(d, item, id, lead) {
     item.to && row('pin', item.to),
     dress && row('hanger', 'Dress code: ' + dress[1]),
     ride,
-    about && el('p', { class: 'about' }, about),
+    about && sections(about),
     item.cost && el('p', { class: 'muted' }, item.cost),
     el('div', { class: 'actions' },
       item.category.toLowerCase() !== 'flight' && dateOf(d) && times(item.time) && conf.utcOffset !== null && [
