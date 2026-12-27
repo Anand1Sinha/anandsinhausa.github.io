@@ -55,7 +55,7 @@ nav button[aria-current]{border-bottom-color:var(--text)}
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .iconrow{display:flex;gap:10px}.iconrow svg{margin-top:4px}
-.about{font-size:1.08rem;line-height:1.6}
+.about{font-size:1.08rem;line-height:1.6;white-space:pre-line}
 summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 button,.actions a{font:inherit;cursor:pointer;color:inherit;border:1.5px solid var(--line);background:var(--pill);border-radius:99px;padding:8px 18px;text-decoration:none}
@@ -121,14 +121,6 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .note{padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}.note:last-of-type{border-bottom:0}.note.done>p:first-child{text-decoration:line-through;opacity:.65}
 .foot{display:flex;gap:8px;margin-top:28px}.foot a,.foot button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;border:0;border-radius:99px;background:linear-gradient(105deg,#9c2f5c,#5b2a5e);color:#fff;font:600 .92rem/1.2 Raleway,system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 2px 6px #0002}
 
-.step{font-size:1.05rem;margin:22px 0 8px}
-.going{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.going label{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;font-weight:500}.going input{width:20px;height:20px;margin:0}
-.pick,.option{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:13px 16px;border:2px solid var(--line);border-radius:16px;background:#fffaf4;color:var(--text);font:inherit}
-.pick[aria-pressed=true]{border-color:#9c2f5c;background:#fff}
-.pick>strong,.pick>span,.option>span{display:block}.pick>strong{font-size:1.1rem;margin-bottom:2px}
-.pick .line,.option .line{display:flex;justify-content:space-between;gap:10px}
-.sub{font-size:.85rem;color:#75625f}.pick .line{font-size:.9rem;padding:2px 0;border-top:1px solid var(--line)}
-.walks{font-weight:600;color:#9c2f5c;margin-top:4px}.watch{font-size:.85rem;color:#8a4b12}
 #full>.body{padding-left:4px;padding-right:4px}#full .compare{margin:0}#full .compare table{font-size:.88em}#full .compare th,#full .compare td{padding-left:3px;padding-right:3px}
 
 .tip img.how { display: block; width: 100%; max-width: 320px; height: auto; margin: 6px 0 12px; border: 1px solid #dccbbd; border-radius: 10px; }
@@ -143,3 +135,8 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .compare tr.dist button { padding: 7px 6px; font-size: .82rem; }
 #full .compare tr.far th, #full .compare tr.far td { padding-top: 3px; padding-bottom: 3px; font-size: .68rem; line-height: 1.2; }
 .compare tr.far b, .compare tr.far small { font-size: .68rem; line-height: 1.2; }
+
+.links a.book { background: linear-gradient(105deg,#9c2f5c,#5b2a5e); border: 0; color: #fff; font-weight: 600; }
+.tip h2 { font-size: 1rem; margin: 8px 0; }
+.compare td.links { vertical-align: top; }
+.links a.book { display: flex; align-items: center; justify-content: center; min-height: 48px; }
