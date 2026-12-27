@@ -1,6 +1,6 @@
 'use strict';
 // The only setting: your Apps Script web app URL (ends in /exec).
-const API_URL = 'https://script.google.com/macros/s/AKfycbxdvN7KHuFMpv_RncyyaNgmqpv1baFzETKZfeX5IW7Q59ZIzhesFxBoJUfFsSDrCkCuKw/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxFOfgxu2US00BT3ielBEmE8vdsWrFppm6IzjAZAgIiLfw7SiuMEp9NCGgSx7Oy8a7KMQ/exec';
 
 const app = document.getElementById('app');
 const KEY = 'mytrips-token:' + location.pathname.replace(/index\.html$/, '');
