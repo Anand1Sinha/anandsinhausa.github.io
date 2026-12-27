@@ -130,3 +130,16 @@ nav button{font-size:.86rem;padding:12px 5px 9px}
 .sub{font-size:.85rem;color:#75625f}.pick .line{font-size:.9rem;padding:2px 0;border-top:1px solid var(--line)}
 .walks{font-weight:600;color:#9c2f5c;margin-top:4px}.watch{font-size:.85rem;color:#8a4b12}
 #full>.body{padding-left:4px;padding-right:4px}#full .compare{margin:0}#full .compare table{font-size:.88em}#full .compare th,#full .compare td{padding-left:3px;padding-right:3px}
+
+.tip img.how { display: block; width: 100%; max-width: 320px; height: auto; margin: 6px 0 12px; border: 1px solid #dccbbd; border-radius: 10px; }
+
+.compare tr.dist th { padding: 0; text-align: left; }
+.compare tr.dist button { width: 100%; text-align: left; padding: 12px 6px; border: 0; border-radius: 0; background: #f3e9df; color: inherit; font: inherit; font-weight: 700; }
+.compare tr[hidden] { display: none; }
+
+.compare thead th, .compare thead td { vertical-align: top; }
+.compare .hname { display: block; min-height: 2.6em; line-height: 1.3; }
+.compare thead th small { min-height: 1.4em; white-space: nowrap; }
+.compare tr.dist button { padding: 7px 6px; font-size: .82rem; }
+#full .compare tr.far th, #full .compare tr.far td { padding-top: 3px; padding-bottom: 3px; font-size: .68rem; line-height: 1.2; }
+.compare tr.far b, .compare tr.far small { font-size: .68rem; line-height: 1.2; }

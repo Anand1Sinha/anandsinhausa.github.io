@@ -356,10 +356,14 @@ function linkRow(hotels) {
 }
 
 // Bookable hotels side by side, best value in each row in green.
+// The "Distance from events" row stays open or closed through redraws.
+let distOpen = false;
+
 function compareBox(data) {
   const hotels = data.hotels.filter(h => !/sold out/i.test(h.get('Status'))).map(atRate);
   const gone = data.hotels.filter(h => /sold out/i.test(h.get('Status')));
-  const labels = DECIDE.filter(l => data.labels.includes(l));
+  const labels = DECIDE.filter(l => !/^To /.test(l) && data.labels.includes(l));
+  const all = events(data);
   const same = labels.filter(l => hotels.length > 1 && hotels.every(h => /^yes$/i.test(h.get(l))));
   const name = l => SHORT[l] || (/^To /.test(l) ? 'To ' + l.slice(3).split(',')[0] : l);
   const row = l => {
@@ -371,12 +375,32 @@ function compareBox(data) {
       return el('td', { class: best !== null && ranks[n] === best ? 'best' : null }, el('b', {}, main), small && el('small', {}, small));
     }));
   };
+  // Four compact rows, one per event, shown under the +/- row.
+  const far = all.map(e => {
+    const tr = row(e.label);
+    tr.className = 'far';
+    tr.firstChild.textContent = e.name;
+    tr.hidden = !distOpen;
+    return tr;
+  });
+  const sign = () => (distOpen ? '−' : '+') + ' Distance from events';
+  const head = far.length ? el('tr', { class: 'dist' }, el('th', { colspan: String(hotels.length + 1) },
+    el('button', { type: 'button', 'aria-expanded': String(distOpen), onclick: e => {
+      distOpen = !distOpen;
+      far.forEach(tr => { tr.hidden = !distOpen; });
+      e.currentTarget.textContent = sign();
+      e.currentTarget.setAttribute('aria-expanded', String(distOpen));
+    } }, sign()))) : null;
+  // The distance block sits above Breakfast.
+  const shown = labels.filter(l => !same.includes(l));
+  let cut = shown.indexOf('Breakfast');
+  if (cut < 0) cut = shown.indexOf('Cancellation') + 1 || shown.length;
   return el('div', { class: 'compare' },
     el('table', {},
-      el('thead', {}, el('tr', {}, el('td', {}), hotels.map(h => el('th', { scope: 'col' }, h.name,
+      el('thead', {}, el('tr', {}, el('td', {}), hotels.map(h => el('th', { scope: 'col' }, el('span', { class: 'hname' }, h.name),
         el('small', {}, h.get('Status').split(' · ')[0]),
         h.get('Refundable terms') && rateToggle(h))))),
-      el('tbody', {}, labels.filter(l => !same.includes(l)).map(row), linkRow(hotels))),
+      el('tbody', {}, shown.slice(0, cut).map(row), head, far, shown.slice(cut).map(row), linkRow(hotels))),
     el('p', { class: 'key' }, el('span', {}, ''), 'Best in row'),
     hotels.map(h => h.get('Refundable terms') && el('p', { class: 'key' }, h.name + ' refundable: ' + h.get('Refundable terms'))),
     same.length ? el('p', { class: 'key' }, 'All ' + hotels.length + ' have: ' + same.map(name).join(', ') + '.') : null,
@@ -611,8 +635,14 @@ function installTip() {
       } }, 'Close')),
     el('h4', {}, 'iPhone (Safari)'),
     el('ol', {},
-      el('li', {}, 'Tap Share, the square with an arrow. You may need to tap ••• first.'),
-      el('li', {}, 'Tap Add to Home Screen. You may need to scroll down or tap View More.'),
+      el('li', {}, 'Tap ≡ (or •••) at the left of the address bar at the bottom.',
+        el('img', { class: 'how', src: 'step1.png?v=27', alt: '' })),
+      el('li', {}, 'Tap Share.',
+        el('img', { class: 'how', src: 'step2.png?v=27', alt: '' })),
+      el('li', {}, 'Tap View More.',
+        el('img', { class: 'how', src: 'step3.png?v=27', alt: '' })),
+      el('li', {}, 'Tap Add to Home Screen.',
+        el('img', { class: 'how', src: 'step4.png?v=27', alt: '' })),
       el('li', {}, 'Tap Add.')),
     el('h4', {}, 'Android (Chrome)'),
     el('p', {}, 'Tap ⋮, then Add to Home screen.'),
@@ -642,11 +672,6 @@ function notesView() {
 
 let pickedHotel = '';
 function redraw() { const y = window.scrollY; draw(); window.scrollTo(0, y); }
-function skipped() {
-  try { return new Set(JSON.parse(localStorage.getItem(KEY + ':skip') || '[]')); } catch (e) { return skipMem; }
-}
-let skipMem = new Set();
-
 // Every "To <event>, <date>" row in the Sheet is one event, listed in date order.
 function events(data) {
   const when = l => {
@@ -683,31 +708,20 @@ function decideView(data) {
   const top = h => /preferred/i.test(h.get('Status')) ? 0 : 1;
   open.sort((a, b) => top(a) - top(b));
   const chosen = open.find(h => h.name === pickedHotel) || open[0];
-  const all = events(data), skip = skipped();
-  const going = all.filter(e => !skip.has(e.name));
-  const toggle = name => {
-    const next = skipped();
-    if (next.has(name)) next.delete(name); else next.add(name);
-    skipMem = next;
-    try { localStorage.setItem(KEY + ':skip', JSON.stringify([...next])); } catch (e) {}
-    redraw();
-  };
+  const going = events(data);
   const hotel = h => {
     const walks = going.filter(e => /walk|on site/i.test(h.get(e.label))).length;
     return el('button', { class: 'pick', type: 'button', 'aria-pressed': String(h === chosen), onclick: () => { pickedHotel = h.name; redraw(); } },
       el('strong', {}, h.name),
       h.get('Choose if') && el('span', {}, 'Choose if: ' + h.get('Choose if')),
       h.get('Quick facts') && el('span', { class: 'sub' }, h.get('Quick facts')),
-      going.map(e => el('span', { class: 'line' }, el('span', {}, e.name), el('span', {}, h.get(e.label).split(' · ').pop()))),
       going.length ? el('span', { class: 'walks' }, 'Walk to ' + walks + ' of ' + going.length) : null,
       h.get('Biggest concern') && el('span', { class: 'watch' }, 'Watch: ' + h.get('Biggest concern')));
   };
   const options = chosen ? bookingOptions(chosen.name) : [];
   const gone = data.hotels.filter(h => /sold out/i.test(h.get('Status')));
   return [
-    all.length ? el('h2', { class: 'step' }, 'Events you will attend') : null,
-    el('div', { class: 'going' }, all.map(e => el('label', {},
-      el('input', { type: 'checkbox', checked: !skip.has(e.name), onchange: () => toggle(e.name) }), e.name))),
+    el('div', { id: 'full' }, compareBox(data)),
     el('h2', { class: 'step' }, 'Step 1: choose your hotel'),
     open.map(hotel),
     gone.map(h => el('p', { class: 'muted' }, h.name + ': ' + h.get('Status').toLowerCase() + '.')),
@@ -722,7 +736,6 @@ function decideView(data) {
         ['Good', 'Watch-outs', 'Included', 'Terms'].map(label => chosen.get(label) &&
           el('div', { class: 'fact' }, el('h4', {}, label), el('p', {}, chosen.get(label)))))
     ],
-    acc('full', 'day', el('span', { class: 'what' }, el('strong', {}, 'Full comparison')), compareBox(data)),
     data.notes.length ? acc('about', 'day', el('span', { class: 'what' }, el('strong', {}, 'About these prices')),
       [data.notes.map(t => el('p', {}, t)), el('p', { class: 'muted' }, data.checked)]) : null
   ];
