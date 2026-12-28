@@ -625,17 +625,31 @@ function sections(text) {
   return out;
 }
 
+// A tour's button: "Book" opens its page, "Booked" opens the booking itself,
+// taken from a "Manage ...: https://..." line in the row's notes.
+function tourButton(item) {
+  if (kind(item) !== 'Tours') return null;
+  const manage = /^\s*Manage[^:\n]*:\s*(https:\/\/\S+)\s*$/mi.exec(item.notes);
+  const url = item.pending ? item.link && /^https:/.test(item.link.url) && item.link.url : booked(item) && manage && manage[1];
+  if (!url) return null;
+  const via = /^https:\/\/(www\.)?viator\.com\//i.test(url);
+  const a = ext((item.pending ? 'Book' : 'Booked') + (via ? (item.pending ? ' on' : ' with') + ' Viator' : '') + ' ↗', url);
+  if (a) a.className = 'pill go ' + (item.pending ? 'due' : 'ok');
+  return a;
+}
+
 // One activity, closed until tapped.
 function card(d, item, id, lead) {
   const dress = /Dress(?: code)?:\s*([^.]+\.?)/i.exec(item.notes);
   const long = /Duration:\s*([^\n]+?)\.?(?:\n|$)/i.exec(item.notes);
   const about = [dress, long].reduce((t, m) => m ? t.replace(m[0], '') : t, item.notes).trim();
   const ride = rideTo(d, item);
+  const title = el('strong', {}, shortTitle(item.title)), button = tourButton(item);
   return acc(id, 'item', [
     el('span', { class: 'lead' }, lead || item.time),
-    el('strong', {}, shortTitle(item.title)),
-    item.pending ? el('span', { class: 'pill due' }, 'To book')
-      : booked(item) && el('span', { class: 'pill ok' }, 'Booked')
+    button ? el('span', { class: 'stack' }, title, button) : title,
+    !button && (item.pending ? el('span', { class: 'pill due' }, 'To book')
+      : booked(item) && el('span', { class: 'pill ok' }, 'Booked'))
   ], [
     el('div', {}, lead && item.time && el('span', { class: 'pill' }, item.time),
       !item.pending && !booked(item) && item.status && el('span', { class: 'pill' }, item.status)),
@@ -739,11 +753,11 @@ const VIEWS = {
   Home() {
     return [
       el('p', { class: 'route' }, trip.route),
-      toBook(),
       el('div', { class: 'bar days' },
         el('h2', {}, 'Your days'),
         el('button', { type: 'button', onclick: closeAll }, 'Close all')),
       trip.days.map(dayBlock),
+      toBook(),
       trip.notice ? acc('notice', 'day',
         el('span', { class: 'what' }, el('strong', {}, 'Trip notice')), el('p', {}, trip.notice)) : null,
       trip.total != null && /[1-9]/.test(trip.total) ? el('p', { class: 'muted center' }, 'Trip cost so far (USD): ' + trip.total) : null
