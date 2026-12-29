@@ -90,16 +90,66 @@ function card(t) {
   return el('article', { class: 'trip' }, art(t.picture), el('h2', {}, t.name), el('p', {}, when), days, open);
 }
 
-function render(trips, past) {
+// "Save to your Home Screen" card. Shown after sign-in, on phones only, until dismissed.
+const HIDE = 'vihara-home-card';
+const ua = navigator.userAgent;
+const isAndroid = /Android/.test(ua);
+const isPhone = isAndroid || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const onHomeScreen = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const canSave = () => isPhone && !onHomeScreen();
+const dismissed = () => { try { return localStorage.getItem(HIDE) === '1'; } catch (e) { return false; } };
+
+function icon(d) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', d);
+  svg.append(p);
+  return svg;
+}
+const SHARE = 'M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2';
+const PLUS = 'M4 4h16v16H4zM12 8v8M8 12h8';
+const DOTS = 'M12 5v.01M12 12v.01M12 19v.01';
+const MENU = 'M4 7h16M4 12h16M4 17h10';
+const DOWN = 'M5 9l7 7 7-7';
+const CHECK = 'M5 12l5 5 9-10';
+const CLOSE = 'M6 6l12 12M18 6L6 18';
+const BACK = 'M15 5l-7 7 7 7';
+
+function homeCard(close) {
+  const step = (d, text) => el('li', {}, el('span', { class: 'ring' }, icon(d)), el('b', {}, text));
+  const steps = isAndroid
+    ? [step(DOTS, 'Press Menu at the top right'), step(PLUS, 'Press "Add to Home screen"'), step(CHECK, 'Press "Add" or "Install"')]
+    : [step(MENU, 'Press Menu if no Share icon'), step(SHARE, 'Press Share in Navigation bar'), step(DOWN, 'Press "View More" in Share menu'), step(PLUS, 'Press "Add to Home Screen"')];
+  const box = el('dialog', { class: 'save', tabindex: '-1', autofocus: true, 'aria-label': 'Save to your Home Screen', oncancel: close },
+    el('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: close }, icon(CLOSE)),
+    el('div', { class: 'who' },
+      el('img', { src: 'art/icon-192.png', alt: '' }),
+      el('div', {}, el('h3', {}, 'Vihāra'), el('p', {}, 'Journeys at leisure'))),
+    el('p', { class: 'why' }, 'This site works like an app. Add it to your Home Screen for easy access.'),
+    el('ul', {}, steps),
+    el('p', { class: 'small' }, 'It may ask for your code once more.'),
+    el('button', { class: 'back', type: 'button', onclick: close }, icon(BACK), 'Back'));
+  return box;
+}
+
+function render(trips, past, saveOpen = !dismissed()) {
   const isPast = t => { const end = day(t.end) || day(t.start); return !!end && end < today(); };
   const list = trips.filter(t => isPast(t) === past)
     .sort((a, b) => (past ? -1 : 1) * (a.start || '9999').localeCompare(b.start || '9999'));
-  const tab = (label, value) => el('button', { type: 'button', 'aria-pressed': String(past === value), onclick: () => render(trips, value) }, label);
+  const tab = (label, value) => el('button', { type: 'button', 'aria-pressed': String(past === value), onclick: () => render(trips, value, saveOpen) }, label);
+  const closeCard = () => { try { localStorage.setItem(HIDE, '1'); } catch (e) {} render(trips, past, false); };
   show(
+    canSave() && saveOpen && homeCard(closeCard),
     el('nav', { class: 'tabs' }, tab('Upcoming', false), tab('Past travels', true)),
     list.length ? list.map(card) : el('p', { class: 'note' }, past ? 'No past travels yet.' : 'No upcoming trips yet.'),
+    canSave() && !saveOpen && el('button', { class: 'quiet', type: 'button', onclick: () => { render(trips, past, true); } }, 'Save to Home Screen'),
     el('button', { class: 'quiet', type: 'button', onclick: signOut }, 'Sign out')
   );
+  const box = app.querySelector('dialog');
+  if (box) { box.showModal(); box.scrollTop = 0; }
 }
 
 async function load() {
