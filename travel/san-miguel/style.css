@@ -169,3 +169,45 @@ svg.pinmap{display:block;width:100%;height:auto;stroke:none;background:#fffdf9;b
 .pinmap .tag{font-size:15px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:#fffdf9;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
 .pinmap .small{font-size:11px;fill:var(--text)}.pinmap .rule{stroke:var(--text);stroke-width:2}
 nav button{font-size:.8rem;padding:12px 3px 9px}
+
+/* v42: calm taupe, quieter type */
+:root{--paper:#f8f7f6;--bg:#f8f7f6;--card:#f1efed;--pill:#eeebe8;--line:#dcd6d0;--text:#3f352f;--deep:#3f352f;--accent:#65564d}
+body{font-size:15px}
+.masthead{background:#f8f7f6;color:var(--text);border-bottom:1px solid var(--line);height:86px;padding-top:4px}
+.masthead::before{display:none}
+.masthead h1{color:var(--text);font-size:1.65rem;font-weight:400;text-shadow:none}
+.masthead p{color:#6f635b;font-weight:500;font-size:.74rem;letter-spacing:.06em;text-shadow:none}
+header.slim .masthead{height:52px;padding-top:2px}header.slim .masthead h1{font-size:1.2rem}header.slim .masthead p{font-size:.66rem}
+nav button{font-size:.76rem}
+.rate,.links a.book,.foot a,.foot button{background:var(--accent);box-shadow:none;font-weight:500}
+button.primary{background:var(--accent)}
+strong,b,.acc strong,.hotel .price b,.todo button{color:var(--text)}
+.acc.hotel,.tip,.from select{background:#fff}
+.alert{background:#f1efed}
+.pill.due{background:var(--pill);color:var(--accent)}summary .pill.go.due{color:var(--accent)}
+.pill.ok{background:#e8e4e1;color:var(--text)}
+.daydate{color:var(--accent)}
+.compare table,#full .compare table{font-size:.76rem;background:#fff;line-height:1.3}
+.compare th,.compare td,#full .compare th,#full .compare td{padding:7px 2px;border-bottom:1px solid #ebe7e3}
+.compare tbody th{padding-left:6px;font-size:.72rem;color:#6f635b}
+#full .compare tbody th{padding-left:6px}
+.compare thead td{width:19%}
+.compare thead th,.compare thead td{background:#fff;box-shadow:inset 0 -1px var(--accent)}
+.compare .hname{white-space:normal;font-size:.76rem;font-weight:600}
+.compare thead th small{font-size:.64rem;font-weight:400;color:#6f635b}
+.compare small{font-size:.65rem;color:#7a6e66}
+.compare td b{font-weight:500}
+.compare td.best{background:#f1efed}
+.compare td.best b{font-weight:700;color:var(--text)}.compare td.best small{color:#6f635b}
+.key span{background:#f1efed;border-color:#c9c1ba}
+.compare .rate{min-height:30px;font-size:.66rem;border-radius:6px;padding:4px 1px}
+.compare tr.dist button{background:#f1efed;font-weight:600;font-size:.74rem}
+.corner button{min-height:30px;font-size:.72rem;background:#f1efed;font-weight:500}
+.links a{font-size:.68rem;border-radius:6px;background:#fff}
+.links a.book{background:var(--accent);color:#fff;min-height:40px;font-weight:500}
+.compare thead td{width:18%}
+.compare thead th,#full .compare thead th{padding-left:0;padding-right:0}
+.compare .hname{font-size:.7rem;letter-spacing:-.01em}
+.compare tbody td b{font-size:.72rem}
+.compare tbody td,#full .compare tbody td{padding-left:1px;padding-right:1px}
+.foot a,.foot button{border-radius:8px;font-size:.8rem;min-height:42px}

@@ -340,7 +340,7 @@ function hotelCorner() {
 
 // The first button opens the site that the price on screen came from.
 function linkRow(hotels) {
-  const seller = url => /expedia\./i.test(url) ? 'Expedia' : /marriott\./i.test(url) ? 'Marriott' : 'Hotel';
+  const seller = url => /expedia\./i.test(url) ? 'Expedia' : /marriott\./i.test(url) ? 'Marriott' : /booking\.com/i.test(url) ? 'Booking' : 'Hotel';
   return el('tr', {}, el('th', { scope: 'row' }, 'Links'), hotels.map(h => {
     const match = trip.hotelOptions.find(i => plain(i.title).includes(plain(h.name)));
     const phone = match && match.phone ? match.phone.replace(/[^+\d]/g, '') : '';
