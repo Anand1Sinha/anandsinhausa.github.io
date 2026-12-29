@@ -88,7 +88,7 @@ function login(email, message) {
           ? await api({ action: 'verifyCode', email, code: input.value, remember: remember.checked })
           : await api({ action: 'requestCode', email: input.value });
         if (r.ok && !step2) return login(input.value, r.message);
-        if (r.ok) { store.set(r.token, remember.checked); return load(); }
+        if (r.ok) { store.set(r.token, remember.checked); try { localStorage.removeItem(HIDE); } catch (e) {} return load(); }
         note.textContent = r.error;
       } catch (err) {
         note.textContent = 'Could not reach the server.';
