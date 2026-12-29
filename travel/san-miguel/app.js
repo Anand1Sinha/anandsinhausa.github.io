@@ -439,10 +439,27 @@ function freeTime(items) {
   return out;
 }
 
+// Wedding events can be folded away on Home. The choice is kept on this phone only,
+// by day and time, so no names are stored.
+const hideKey = (d, i) => d.label + '|' + i.time;
+function hiddenList() {
+  try { return JSON.parse(localStorage.getItem(KEY + ':hidden')) || []; } catch (e) { return []; }
+}
+function setHidden(key, hide) {
+  const list = hiddenList().filter(k => k !== key);
+  if (hide) list.push(key);
+  try { localStorage.setItem(KEY + ':hidden', JSON.stringify(list)); } catch (e) {}
+  const y = window.scrollY;
+  draw();
+  window.scrollTo(0, y);
+}
+
 function dayBlock(d, n) {
   const date = dateOf(d);
   const main = d.items.filter(i => !routine(i));
-  const free = freeTime(main);
+  const gone = new Set(hiddenList());
+  const hidden = i => isEvent(i) && gone.has(hideKey(d, i));
+  const free = freeTime(main.filter(i => !hidden(i)));
   const one = (i, id) => {
     const t = times(i.time);
     return card(d, i, id, t ? clock(t[0]) : i.time || '·');
@@ -450,7 +467,10 @@ function dayBlock(d, n) {
   return el('section', { class: 'dayblock' },
     el('p', { class: 'daydate' }, date ? date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) : d.label),
     el('h3', {}, dayName(d, n)),
-    main.map((i, k) => [free.has(i) && el('p', { class: 'free' }, free.get(i)), one(i, 'day' + n + '-' + k)]));
+    main.map((i, k) => hidden(i)
+      ? el('p', { class: 'hid' }, el('span', {}, shortTitle(i.title) + ' · hidden'),
+        el('button', { type: 'button', onclick: () => setHidden(hideKey(d, i), false) }, 'Show'))
+      : [free.has(i) && el('p', { class: 'free' }, free.get(i)), one(i, 'day' + n + '-' + k)]));
 }
 
 // One line per open booking. Tapping it goes to the hotel page or opens the item in its day.
@@ -665,7 +685,8 @@ function card(d, item, id, lead) {
         el('button', { type: 'button', onclick: () => addToCalendar(d, item) }, icon('cal'), 'Outlook / Apple')],
       item.to && el('a', { href: maps(item.to, item.from), target: '_blank', rel: 'noopener noreferrer' }, icon('nav'), 'Directions'),
       item.link && ext(item.link.label, item.link.url),
-      item.phone && el('a', { href: 'tel:' + item.phone.replace(/[^+\d]/g, '') }, 'Call ' + item.phone))
+      item.phone && el('a', { href: 'tel:' + item.phone.replace(/[^+\d]/g, '') }, 'Call ' + item.phone),
+      tab === 'Home' && isEvent(item) && el('button', { type: 'button', onclick: () => setHidden(hideKey(d, item), true) }, 'Hide from Home'))
   ]);
 }
 
@@ -749,6 +770,86 @@ function events(data) {
   });
 }
 
+// Map points come from the "Hotel compare" tab: a "Map position" row (one "lat,lon" per hotel)
+// and "Map event" rows (column B the name, column C "lat,lon"). No places are stored in this file.
+function mapPoints() {
+  const at = text => {
+    const m = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text || '');
+    return m ? { lat: +m[1], lon: +m[2] } : null;
+  };
+  const rows = trip.compare || [];
+  const events = rows.filter(r => r[0].trim() === 'Map event').map(r => ({ name: r[1], event: true, ...at(r[2]) }));
+  const position = rows.find(r => r[0].trim() === 'Map position');
+  const hotels = position ? rows[0].slice(1).map((name, n) => ({ name, ...at(position[n + 1]) })) : [];
+  return [...events, ...hotels].filter(p => p.name && p.lat != null);
+}
+
+function svgEl(tag, attrs, ...kids) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.append(...kids);
+  return n;
+}
+
+// A drawing to scale, without streets. Tap a dot for its name and directions.
+function mapPanel(points, small, pick) {
+  const W = 360, H = 320, pad = 34, all = [...points, ...small];
+  const k = Math.cos(all[0].lat * Math.PI / 180);
+  const xs = all.map(p => p.lon * k), ys = all.map(p => p.lat);
+  const mid = a => (Math.max(...a) + Math.min(...a)) / 2, span = a => Math.max(...a) - Math.min(...a);
+  const zoom = Math.min((W - 2 * pad) / (span(xs) || .01), (H - 2 * pad) / (span(ys) || .01));
+  const x = p => W / 2 + (p.lon * k - mid(xs)) * zoom, y = p => H / 2 - (p.lat - mid(ys)) * zoom;
+  const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'pinmap' });
+  small.forEach(p => svg.append(svgEl('circle', { cx: x(p), cy: y(p), r: 4, class: p.event ? 'pin-event' : 'pin-hotel' })));
+  const label = svgEl('text', { class: 'tag' });
+  points.forEach(p => {
+    const choose = () => {
+      const cx = x(p), side = cx < 110 ? 'start' : cx > W - 110 ? 'end' : 'middle';
+      label.textContent = p.name.split('·')[0].trim();
+      label.setAttribute('x', cx);
+      label.setAttribute('y', y(p) - 16);
+      label.setAttribute('text-anchor', side);
+      pick(p, label);
+    };
+    svg.append(svgEl('g', { tabindex: 0, role: 'button', 'aria-label': p.name },
+      svgEl('circle', { cx: x(p), cy: y(p), r: 22, class: 'hit' }),
+      svgEl('circle', { cx: x(p), cy: y(p), r: 10, class: p.event ? 'pin-event' : 'pin-hotel' })));
+    svg.lastChild.addEventListener('click', choose);
+    svg.lastChild.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+  });
+  // Scale bar: 500 m up close, 2 km when zoomed out.
+  const length = zoom / 111320 * 500 > 60 ? zoom / 111320 * 500 : zoom / 111320 * 2000;
+  const text = zoom / 111320 * 500 > 60 ? '500 m' : '2 km';
+  svg.append(svgEl('line', { x1: 12, x2: 12 + length, y1: H - 14, y2: H - 14, class: 'rule' }));
+  const caption = svgEl('text', { x: 12, y: H - 20, class: 'small' });
+  caption.textContent = text;
+  svg.append(caption, label);
+  return svg;
+}
+
+function mapsView() {
+  const points = mapPoints();
+  const info = el('div', { class: 'mapinfo', role: 'status' }, el('span', { class: 'muted' }, 'Tap a dot to see its name.'));
+  let shown = null;
+  const pick = (p, label) => {
+    if (shown && shown !== label) shown.textContent = '';
+    shown = label;
+    info.replaceChildren(el('strong', { class: p.event ? 'pin-event' : 'pin-hotel' }, p.name),
+      ext('Open in Google Maps', maps(p.lat + ',' + p.lon)));
+  };
+  // "In town" is everything within about 4 km of the middle hotel or event.
+  const middle = key => points.map(p => p[key]).sort((a, b) => a - b)[Math.floor(points.length / 2)];
+  const lat = middle('lat'), lon = middle('lon');
+  const near = points.filter(p => Math.hypot(p.lat - lat, (p.lon - lon) * .93) < .036);
+  const far = points.filter(p => !near.includes(p));
+  return el('div', {},
+    el('p', { class: 'legend' }, el('span', { class: 'pin-event' }, '● Events'), el('span', { class: 'pin-hotel' }, '● Hotels')),
+    info,
+    near.length ? [el('h4', {}, 'In town'), mapPanel(near, [], pick)] : null,
+    far.length ? [el('h4', {}, 'Farther out'), mapPanel(far, near, pick)] : null,
+    el('p', { class: 'muted center' }, 'North is up. Streets are not drawn.'));
+}
+
 const VIEWS = {
   Home() {
     return [
@@ -772,6 +873,7 @@ const VIEWS = {
   },
   Tours: () => cards('Tours'),
   Transport: () => cards('Transport'),
+  Maps: mapsView,
   Notes: notesView,
   Phone: phoneView // opened from the button at the bottom, not the menu
 };
@@ -783,7 +885,7 @@ const freezeBelow = new ResizeObserver(([x]) => {
 
 function draw() {
   const nav = el('nav', {},
-    Object.keys(VIEWS).filter(name => name !== 'Phone').map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)));
+    Object.keys(VIEWS).filter(name => name !== 'Phone' && (name !== 'Maps' || mapPoints().length)).map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)));
   const masthead = el('div', { class: 'masthead' },
     el('h1', {}, trip.name),
     el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')));

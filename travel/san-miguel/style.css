@@ -158,3 +158,14 @@ header.slim .masthead p { font-size: .72rem; line-height: 1.4; }
 .acc>summary>.stack{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;min-width:0}
 summary .stack .pill.go{margin:0;padding:5px 14px;font-size:.72rem;text-decoration:none;border:1px solid currentColor}
 summary .pill.go.due{color:#8a5432}
+.hid{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 9px;padding:4px 14px;border:1px dashed var(--line);border-radius:12px;font-size:.85rem}
+.hid button{font-size:.8rem;padding:4px 14px}
+.legend{display:flex;justify-content:center;gap:22px;font-weight:600}
+.pin-event{color:#c8202f}.pin-hotel{color:#1f5fbf}
+.mapinfo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:62px}
+svg.pinmap{display:block;width:100%;height:auto;stroke:none;background:#fffdf9;border:1px solid var(--line);border-radius:14px}
+.pinmap g{cursor:pointer;outline:none}.pinmap g:focus-visible circle.hit{stroke:var(--text);stroke-width:1}
+.pinmap circle.pin-event{fill:#c8202f}.pinmap circle.pin-hotel{fill:#1f5fbf}.pinmap circle.hit{fill:transparent}
+.pinmap .tag{font-size:15px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:#fffdf9;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.pinmap .small{font-size:11px;fill:var(--text)}.pinmap .rule{stroke:var(--text);stroke-width:2}
+nav button{font-size:.8rem;padding:12px 3px 9px}
