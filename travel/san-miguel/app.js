@@ -887,6 +887,7 @@ function draw() {
   const nav = el('nav', {},
     Object.keys(VIEWS).filter(name => name !== 'Phone' && (name !== 'Maps' || mapPoints().length)).map(name => el('button', { type: 'button', 'aria-current': name === tab ? 'page' : null, onclick: () => go(name) }, name)));
   const masthead = el('div', { class: 'masthead' },
+    el('a', { class: 'wordmark', href: '../' }, 'Vihāra'),
     el('h1', {}, trip.name),
     el('p', {}, [trip.dates.split('/')[0].trim(), daysAway()].filter(Boolean).join(' · ')));
   const header = el('header', { class: compact() ? 'slim' : null }, masthead, nav);

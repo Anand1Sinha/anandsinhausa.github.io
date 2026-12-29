@@ -211,3 +211,14 @@ strong,b,.acc strong,.hotel .price b,.todo button{color:var(--text)}
 .compare tbody td b{font-size:.72rem}
 .compare tbody td,#full .compare tbody td{padding-left:1px;padding-right:1px}
 .foot a,.foot button{border-radius:8px;font-size:.8rem;min-height:42px}
+
+/* v43: Vihāra masthead, matching the landing page */
+.masthead{height:128px}
+.masthead .wordmark{font:500 2.3rem/1.1 "EB Garamond",Georgia,serif;color:#3f352f;text-decoration:none;margin-bottom:6px}
+header.slim .masthead{height:80px}
+header.slim .masthead .wordmark{font-size:1.4rem;margin-bottom:0}
+/* v44: smaller, lighter map labels; map not oversized on a computer */
+svg.pinmap{max-width:440px;margin:0 auto}
+.pinmap .tag{font-size:11.5px;font-weight:400;stroke-width:3px}
+.pinmap .small{font-size:10px}
+.mapinfo strong{font-weight:500;font-size:.85rem}
