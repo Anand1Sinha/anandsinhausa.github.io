@@ -1,10 +1,10 @@
-/* The Signal Article Framework v9.0.0 — https://anandsinhausa.com/signal/framework/ */
+/* The Signal Article Framework v9.1.0 — https://anandsinhausa.com/signal/framework/ */
 (function () {
 "use strict";
 /* ══ CORE — namespace, config, safe-call wrapper, tiny event bus ══ */
 var SG = window.Signal = window.Signal || {};
 var CFG = window.SIGNAL_ARTICLE || {};
-var VERSION = '9.0.0';
+var VERSION = '9.1.0';
 SG.version = VERSION;
 SG.config = CFG;
 var FLAGS = Object.assign({
@@ -121,6 +121,7 @@ var CITE_MODAL_HTML =
 
 var lastFocus = null, openId = null;
 function openModal(id) {
+  if (READING && id === 'rateModal') { SG.openRate(); return; }   // v9.1 reading layout has its own Rate popup
   var m = $(id); if (!m) return;
   lastFocus = document.activeElement; openId = id;
   m.style.display = 'flex'; document.body.style.overflow = 'hidden';
@@ -307,6 +308,220 @@ function loadSeriesBox() {
   }).catch(function () { box.remove(); });   // never leave a broken or empty box
 }
 
+/* ══ READING LAYOUT (v9.1, opt-in) — pill, Rate / Comment / Like popups, accordions ══
+   Runs only when SIGNAL_ARTICLE.layout === 'reading'. Likes and comments appear only when the backend says they are switched on
+   (counts call: likesEnabled / commentsEnabled), so no per-article switch exists. */
+var READING = CFG.layout === 'reading';
+SG.reading = READING;
+var WHO_KEY = 'sigWho', DEV_KEY = 'sigKey', memKey = null;
+function getWho() { try { var w = JSON.parse(localStorage.getItem(WHO_KEY) || 'null'); return w && w.n && w.e ? w : null; } catch (e) { return null; } }
+function setWho(w) { try { localStorage.setItem(WHO_KEY, JSON.stringify(w)); } catch (e) {} }
+function clearWho() { try { localStorage.removeItem(WHO_KEY); } catch (e) {} }
+function deviceKey() {
+  var k = null; try { k = localStorage.getItem(DEV_KEY); } catch (e) {}
+  if (k && /^[0-9a-f]{32}$/.test(k)) return k;
+  if (memKey) return memKey;
+  var a = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+  k = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  memKey = k; try { localStorage.setItem(DEV_KEY, k); } catch (e) {}
+  return k;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function maskEmail(e) { var i = e.indexOf('@'); return e.charAt(0) + '***' + e.slice(i); }
+var validEmail = function (e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); };
+var STAR = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var ICON = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>'
+};
+var rd = { likes: 0, comments: 0, likesOn: false, commentsOn: false, liked: false, editMin: 60 };
+
+/* ── pill ── */
+function buildPill() {
+  var p = document.createElement('div'); p.className = 'sg-pill'; p.id = 'sgPill'; p.setAttribute('aria-label', 'Reader actions');
+  p.innerHTML =
+    '<button type="button" id="sgLike" aria-label="Like" hidden>' + ICON.heart + '<span id="sgLikeN">0</span></button>' +
+    '<button type="button" id="sgCom" aria-label="Comment" hidden>' + ICON.chat + '<span id="sgComN">0</span></button>' +
+    '<button type="button" id="sgRate" aria-label="Rate this article">' + STAR + '<span>Rate</span></button>' +
+    '<button type="button" id="sgShare" aria-label="Share">' + ICON.send + '</button>' +
+    '<span class="sep"></span>' +
+    '<button type="button" id="sgMore" aria-label="More options">' + ICON.more + '</button>';
+  document.body.appendChild(p);
+  var s = document.createElement('div'); s.className = 'sg-sheet'; s.id = 'sgSheet';
+  s.innerHTML = '<div><a id="sgWa" href="#" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="sg-sub" id="sgSub">Subscribe to The Signal</button></div>';
+  document.body.appendChild(s);
+  $('sgLike').addEventListener('click', onLike);
+  $('sgCom').addEventListener('click', function () { openPop('comment'); });
+  $('sgRate').addEventListener('click', function () { openPop('rate'); });
+  $('sgShare').addEventListener('click', handleShare);
+  $('sgMore').addEventListener('click', function () { var a = $('sgWa'); if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(articleName() + ' ' + ARTICLE_URL); s.classList.add('on'); });
+  s.addEventListener('click', function (e) { if (e.target === s) s.classList.remove('on'); });
+  $('sgWa').addEventListener('click', function () { s.classList.remove('on'); });
+  $('sgSub').addEventListener('click', function () { s.classList.remove('on'); openModal('subscribeModal'); });
+}
+function paintCounts() {
+  var l = $('sgLike'), c = $('sgCom');
+  if (l) { l.hidden = !rd.likesOn; $('sgLikeN').textContent = rd.likes; l.classList.toggle('liked', rd.liked); l.setAttribute('aria-pressed', rd.liked ? 'true' : 'false'); }
+  if (c) { c.hidden = !rd.commentsOn; $('sgComN').textContent = rd.comments; }
+}
+function loadCounts() {
+  if (!FILE || breakerOpen()) return;
+  var t = withTimeout(6000);
+  fetch(API + '?action=counts&articles=' + encodeURIComponent(FILE), t.opts).then(function (r) { t.done(); return r.json(); }).then(function (d) {
+    if (!d || d.ok === false || typeof d.likesEnabled === 'undefined') return;   // backend without comments: pill keeps only Rate, Share, More
+    var c = (d.counts && d.counts[FILE]) || {};
+    rd.likesOn = !!d.likesEnabled; rd.commentsOn = !!d.commentsEnabled;
+    rd.likes = +c.likes || 0; rd.comments = +c.comments || 0; rd.editMin = +d.editWindowMinutes || 60;
+    paintCounts(); loadLikeState();
+  }).catch(function () { t.done(); });
+}
+function loadLikeState() {
+  var w = getWho(); if (!w || !rd.likesOn) return;
+  postAction({ action: 'like-state', article: FILE, email: w.e, key: deviceKey() }).then(function (d) {
+    if (d && d.ok !== false) { rd.liked = !!d.liked; if (typeof d.count === 'number') rd.likes = d.count; paintCounts(); }
+  }).catch(function () {});
+}
+
+/* ── popup ── */
+var pop = null, popMode = '', stars = 0;
+function ensurePop() {
+  if (pop) return pop;
+  pop = document.createElement('div'); pop.className = 'sg-rm'; pop.id = 'sgPop';
+  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true');
+  pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('on')) closePop(); });
+  document.body.appendChild(pop); return pop;
+}
+function closePop() { if (pop) pop.classList.remove('on'); document.body.style.overflow = ''; popMode = ''; }
+function idBlock() {
+  var w = getWho();
+  if (w) return '<p class="as" id="sgAs">As ' + esc(w.n) + ' (' + esc(maskEmail(w.e)) + ') &middot; <a id="sgNot">Not you?</a></p>';
+  return '<div id="sgId"><div class="row"><input id="sgNm" placeholder="Name" aria-label="Name" autocomplete="name"><input id="sgEm" type="email" placeholder="Email" aria-label="Email" autocomplete="email"></div>' +
+    '<p class="why">Name and email needed. Never shown to other readers.</p></div>';
+}
+function readWho(msg) {
+  var w = getWho(); if (w) return w;
+  var n = $('sgNm').value.trim(), e = $('sgEm').value.trim();
+  if (!n || !validEmail(e)) { say(msg, 'Please add your name and a valid email.', '#ff8a80'); return null; }
+  return { n: n, e: e };
+}
+function openPop(mode, extra) {
+  var p = ensurePop(); popMode = mode; stars = 0; extra = extra || {};
+  var title = { rate: 'Rate this article', comment: 'Add a comment', like: 'Like this article', unlike: 'Your like', note: extra.title || 'Note' }[mode];
+  var h = '<div class="box"><i class="grab"></i><div class="hd"><h3 id="sgPopT">' + esc(title) + '</h3><button class="x" type="button" id="sgX" aria-label="Close">&#10005;</button></div>';
+  if (mode === 'rate') {
+    h += '<div class="stars" id="sgStars">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '">' + STAR + '</button>'; }).join('') + '</div>';
+    h += idBlock() + '<div id="sgFbW" hidden><textarea id="sgTx" placeholder="Your comment" aria-label="Your comment"></textarea></div>';
+    h += '<div class="btns"><button type="button" class="addfb" id="sgAdd">+ Add a comment</button><button class="send" id="sgGo" type="button">Send</button></div>';
+  } else if (mode === 'comment') {
+    h += '<textarea id="sgTx" class="tall" placeholder="Your comment" aria-label="Your comment" maxlength="1000"></textarea>' + idBlock();
+    h += '<input class="hp" id="sgHp" tabindex="-1" autocomplete="off" aria-hidden="true">';
+    h += '<div class="btns"><span class="why" style="margin:0">Appears on the Signal home page.</span><button class="send" id="sgGo" type="button">Post</button></div>';
+  } else if (mode === 'like') {
+    h += '<p class="say">Add your name and email to like this article. You can change your mind later.</p>' + idBlock();
+    h += '<div class="btns"><span></span><button class="send" id="sgGo" type="button">Like</button></div>';
+  } else if (mode === 'unlike') {
+    h += '<p class="say">You liked this. Remove your like?</p><div class="btns"><button class="quiet" id="sgKeep" type="button">Keep it</button><button class="send" id="sgGo" type="button">Remove like</button></div>';
+  } else {
+    h += '<p class="say">' + esc(extra.text || '') + '</p><div class="btns"><span></span><button class="send" id="sgGo" type="button">OK</button></div>';
+  }
+  h += '<div class="msg" id="sgMsg" role="status" aria-live="polite"></div></div>';
+  p.setAttribute('aria-labelledby', 'sgPopT'); p.innerHTML = h; p.classList.add('on'); document.body.style.overflow = 'hidden';
+  $('sgX').addEventListener('click', closePop);
+  var not = $('sgNot'); if (not) not.addEventListener('click', function () { clearWho(); rd.liked = false; paintCounts(); openPop(mode, extra); });
+  if (mode === 'rate') {
+    qsa('#sgStars button').forEach(function (b) { b.addEventListener('click', function () {
+      stars = +b.getAttribute('data-n'); qsa('#sgStars button').forEach(function (x) { x.classList.toggle('f', +x.getAttribute('data-n') <= stars); }); $('sgMsg').textContent = ''; }); });
+    $('sgAdd').addEventListener('click', function () { var w = $('sgFbW'), open = w.hidden; w.hidden = !open; this.textContent = open ? '\u2212 Hide comment' : '+ Add a comment'; $('sgMsg').textContent = ''; });
+    $('sgGo').addEventListener('click', submitRate);
+  } else if (mode === 'comment') $('sgGo').addEventListener('click', submitComment);
+  else if (mode === 'like') $('sgGo').addEventListener('click', function () { var m = $('sgMsg'), w = readWho(m); if (!w) return; setWho(w); setLike(true, w, true); });
+  else if (mode === 'unlike') { $('sgKeep').addEventListener('click', closePop); $('sgGo').addEventListener('click', function () { setLike(false, getWho(), true); }); }
+  else $('sgGo').addEventListener('click', closePop);
+  var first = p.querySelector('textarea,input:not(.hp),.send'); if (first && first.focus) try { first.focus(); } catch (e) {}
+  emit('modal-open', { id: 'sgPop', mode: mode });
+}
+function popBusy(on) { var b = $('sgGo'); if (b) b.disabled = on; }
+function submitRate() {
+  var m = $('sgMsg'), tx = $('sgTx').value.trim();
+  if (!stars && !tx) { say(m, 'Please tap a star.', '#ff8a80'); return; }
+  var w = readWho(m); if (!w) return;
+  say(m, 'Sending\u2026', '#ccc'); popBusy(true);
+  postAction({ action: 'rate', article: articleName(), stars: stars, comment: tx, name: w.n, email: w.e }).then(function (d) {
+    if (!d || !d.ok) throw new Error(d && d.error);
+    setWho(w); say(m, 'Thank you.', '#8fd48f'); if (stars) $('sgRate').classList.add('rated');
+    emit('submitted', { action: 'rate' }); setTimeout(closePop, 1300);
+  }).catch(function (e) { say(m, 'Something went wrong. Please try again.', '#ff8a80'); popBusy(false); });
+}
+function submitComment() {
+  var m = $('sgMsg'), tx = $('sgTx').value.trim();
+  if (!tx) { say(m, 'Please write your comment.', '#ff8a80'); return; }
+  var w = readWho(m); if (!w) return;
+  say(m, 'Sending\u2026', '#ccc'); popBusy(true);
+  postAction({ action: 'comment-post', article: FILE, email: w.e, name: w.n, key: deviceKey(), text: tx, hp: $('sgHp').value }).then(function (d) {
+    if (!d || !d.ok) { say(m, (d && d.error) || 'Something went wrong. Please try again.', '#ff8a80'); popBusy(false); return; }
+    setWho(w); if (d.status === 'Live') { rd.comments += 1; paintCounts(); }
+    var box = pop.querySelector('.box'); var go = $('sgGo');
+    box.querySelector('textarea').hidden = true; var ib = $('sgId'); if (ib) ib.hidden = true; var as = $('sgAs'); if (as) as.hidden = true;
+    var why = box.querySelector('.btns .why'); if (why) why.hidden = true;
+    var p2 = document.createElement('p'); p2.className = 'say'; p2.textContent = d.message || 'Thank you.'; box.querySelector('.hd').after(p2);
+    m.textContent = ''; var done = go.cloneNode(false); done.textContent = 'Done'; done.disabled = false; done.addEventListener('click', closePop); go.parentNode.replaceChild(done, go);
+    emit('submitted', { action: 'comment-post' });
+  }).catch(function () { say(m, 'Something went wrong. Please try again.', '#ff8a80'); popBusy(false); });
+}
+function onLike() {
+  var w = getWho();
+  if (!w) { openPop('like'); return; }
+  if (rd.liked) openPop('unlike'); else setLike(true, w, false);
+}
+function setLike(on, w, fromPop) {
+  if (!w) return;
+  var m = fromPop ? $('sgMsg') : null; if (m) { say(m, 'Saving\u2026', '#ccc'); popBusy(true); }
+  postAction({ action: 'like-set', article: FILE, email: w.e, name: w.n, key: deviceKey(), liked: !!on }).then(function (d) {
+    if (!d || !d.ok) {
+      var t = (d && d.error) || 'Something went wrong. Please try again.';
+      if (fromPop) { say(m, t, '#ff8a80'); popBusy(false); } else openPop('note', { title: 'Like', text: t });
+      return;
+    }
+    rd.liked = !!d.liked; if (typeof d.count === 'number') rd.likes = d.count; paintCounts();
+    if (fromPop) closePop();
+  }).catch(function () { if (fromPop) { say(m, 'Something went wrong. Please try again.', '#ff8a80'); popBusy(false); } });
+}
+
+/* ── accordions: one open at a time, Close button, scroll to the opened row ── */
+var ACC = '.accordion details.item';
+function initAccordions() {
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d && d.matches && d.matches(ACC) && d.open) {
+      qsa(ACC + '[open]').forEach(function (o) { if (o !== d) o.open = false; });
+      setTimeout(function () { d.scrollIntoView({ block: 'start', behavior: 'auto' }); }, 40);
+    }
+  }, true);
+  qsa(ACC + ' .detail-body').forEach(function (body) {
+    if (body.querySelector('.close-btn')) return;
+    var det = body.closest('details'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'close-btn'; b.innerHTML = 'Close &times;';
+    b.addEventListener('click', function () { det.open = false; setTimeout(function () { det.scrollIntoView({ block: 'start', behavior: 'auto' }); }, 40); });
+    body.appendChild(b);
+  });
+  SG.on('tab', function () { qsa(ACC + '[open]').forEach(function (o) { o.open = false; }); });
+}
+function syncHeader() {
+  var h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px');
+}
+function initReading() {
+  document.documentElement.classList.add('sg-reading');
+  buildPill(); initAccordions(); syncHeader(); window.addEventListener('resize', syncHeader);
+  var bar = document.querySelector('.eng-bar'); if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+  loadCounts();
+}
+SG.openRate = function () { openPop('rate'); };
+SG.rd = rd;
+
 /* ══ TIER 2 POPUP CITATIONS (config: SIGNAL_ARTICLE.CITATIONS) and ACCORDION ══ */
 function openCitation(n) {
   var c = (CFG.CITATIONS || {})[n]; if (!c) return;
@@ -339,6 +554,7 @@ function boot() {
   var tabsOk = FLAGS.tabs ? safe('tabs', initTabs) : true;
   /* tabs are up: cancel the head fail-safe so inactive tabs may stay collapsed. If tabs failed, the fail-safe fires and everything shows. */
   if (tabsOk) { SG.ready = true; if (window.__sgFailsafe) { clearTimeout(window.__sgFailsafe); window.__sgFailsafe = null; } }
+  if (READING) safe('reading', initReading);
   if (FLAGS.modals) safe('modals', initModals);
   if (FLAGS.share) safe('share', refreshWhatsAppLink);
   if (FLAGS.citations) safe('citations', initCitations);
