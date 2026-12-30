@@ -755,14 +755,26 @@ async function share(e) {
 // How to put the site on a phone's home screen. Its own page, with only the steps for the phone in hand.
 const installed = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
 
+// One step's picture, popped up over the page. A tap anywhere closes it.
+function stepPop(text, n) {
+  const box = el('dialog', { class: 'steppop', 'aria-label': text },
+    el('p', {}, text), el('img', { src: '../art/add-' + n + '.png', alt: '' }),
+    el('button', { type: 'button' }, 'Close'));
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('close', () => box.remove());
+  document.body.append(box);
+  box.showModal();
+}
+const stepRow = (text, n) => el('li', { class: 'pic' }, el('span', {}, n + '. ' + text),
+  el('button', { class: 'plus', type: 'button', 'aria-label': 'Show picture for step ' + n, onclick: () => stepPop(text, n) }, '+'));
+
 function phoneView() {
   const android = /android/i.test(navigator.userAgent), iphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const step = (text, n) => el('li', {}, text, n && el('img', { class: 'how', src: 'step' + n + '.png?v=31', alt: '' }));
   return el('div', { class: 'tip' },
     el('h2', {}, 'Add to your phone'),
     !android && [el('h4', {}, 'iPhone (Safari)'),
-      el('ol', {}, step('Tap ≡ (or •••) at the left of the address bar at the bottom.', 1), step('Tap Share.', 2),
-        step('Tap View More.', 3), step('Tap Add to Home Screen.', 4), step('Tap Add.'))],
+      el('ul', { class: 'steps' }, ['Tap ≡ (or •••) at the left of the address bar at the bottom.', 'Tap Share.', 'Tap View More.', 'Tap Add to Home Screen.', 'Tap Add.']
+        .map((text, i) => stepRow(text, i + 1)))],
     !iphone && [el('h4', {}, 'Android (Chrome)'), el('p', {}, 'Tap ⋮, then Add to Home screen.')]);
 }
 

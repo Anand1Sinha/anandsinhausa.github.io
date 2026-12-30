@@ -157,11 +157,25 @@ const DOWN = 'M5 9l7 7 7-7';
 const CHECK = 'M5 12l5 5 9-10';
 const CLOSE = 'M6 6l12 12M18 6L6 18';
 
+// One step's picture, popped up over the page. A tap anywhere closes it.
+function stepPop(text, n) {
+  const box = el('dialog', { class: 'steppop', 'aria-label': text },
+    el('p', {}, text), el('img', { src: 'art/add-' + n + '.png', alt: '' }),
+    el('button', { type: 'button' }, 'Close'));
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('close', () => box.remove());
+  document.body.append(box);
+  box.showModal();
+}
+const stepRow = (text, n) => el('li', { class: 'pic' }, el('span', {}, n + '. ' + text),
+  el('button', { class: 'plus', type: 'button', 'aria-label': 'Show picture for step ' + n, onclick: () => stepPop(text, n) }, '+'));
+
 function homeCard(close) {
   const step = (d, text) => el('li', {}, el('span', { class: 'ring' }, icon(d)), el('b', {}, text));
   const steps = isAndroid
     ? [step(DOTS, 'Press Menu at the top right'), step(PLUS, 'Press "Add to Home screen"'), step(CHECK, 'Press "Add" or "Install"')]
-    : [step(MENU, 'Press Menu if no Share icon'), step(SHARE, 'Press Share in Navigation bar'), step(DOWN, 'Press "View More" in Share menu'), step(PLUS, 'Press "Add to Home Screen"')];
+    : ['Tap ≡ at the bottom. If you see the Share icon there, tap it and go to step 3.', 'Tap Share.', 'Tap View More.', 'Tap Add to Home Screen.', 'Tap Add.']
+      .map((text, i) => stepRow(text, i + 1));
   const box = el('dialog', { class: 'save', tabindex: '-1', autofocus: true, 'aria-label': 'Save to your Home Screen', oncancel: close },
     el('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: close }, icon(CLOSE)),
     el('div', { class: 'who' },

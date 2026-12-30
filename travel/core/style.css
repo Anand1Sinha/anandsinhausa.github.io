@@ -230,3 +230,12 @@ svg.pinmap{max-width:440px;margin:0 auto}
 .picknote{margin:4px 0 0;min-height:1.2em;text-align:center;font-size:.72rem;color:#6f635b}
 /* v46: soft taupe heading */
 .masthead{background:#ebe5df}
+/* Add-to-phone steps */
+.tip ul.steps{list-style:none;padding:0;margin:4px 0}
+.tip li.pic{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0}
+.plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #b5a89e;background:#fff;color:#3f352f;font-size:20px;line-height:1;padding:0;cursor:pointer}
+.steppop{margin:auto;width:calc(100% - 32px);max-width:360px;border:0;border-radius:16px;padding:14px;background:#fff;color:#3f352f;text-align:center}
+.steppop::backdrop{background:rgba(63,53,47,.55)}
+.steppop p{margin:0 0 10px;font-size:14px;text-align:left}
+.steppop img{display:block;width:100%;height:auto;border:1px solid #dcd6d0;border-radius:10px}
+.steppop button{margin-top:12px;border:1px solid #b5a89e;border-radius:20px;background:#fff;color:#3f352f;padding:7px 28px;font:inherit;font-size:14px}

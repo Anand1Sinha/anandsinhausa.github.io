@@ -72,7 +72,7 @@ label{display:block;font:600 12px Raleway;color:#6f635b;margin-bottom:8px}
 .card .plan{display:inline-block;margin-top:8px;border:1px solid #b5a89e;border-radius:24px;padding:9px 34px}
 #sheet .call{margin-top:12px}
 /* Save to Home Screen: a small panel at the bottom */
-.save{margin:auto auto 0;width:100%;max-width:430px;max-height:58vh;overflow:auto;border:0;border-radius:18px 18px 0 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;color:#3f352f;box-shadow:0 -4px 24px rgba(63,53,47,.18)}
+.save{margin:auto auto 0;width:100%;max-width:430px;max-height:75vh;overflow:auto;border:0;border-radius:18px 18px 0 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;color:#3f352f;box-shadow:0 -4px 24px rgba(63,53,47,.18)}
 .save:focus{outline:none}.save::backdrop{background:transparent}
 .save svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .save .x{top:4px;right:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
@@ -84,3 +84,10 @@ label{display:block;font:600 12px Raleway;color:#6f635b;margin-bottom:8px}
 .save li{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px}
 .ring{display:flex;flex:none;width:30px;height:30px;border-radius:50%;background:#f1efed;align-items:center;justify-content:center}
 .save .small{font-size:11px;color:#6f635b;text-align:center;margin-top:8px}
+.save li.pic{justify-content:space-between}
+.plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #b5a89e;background:#fff;color:#3f352f;font-size:20px;line-height:1;padding:0;cursor:pointer}
+.steppop{margin:auto;width:calc(100% - 32px);max-width:360px;border:0;border-radius:16px;padding:14px;background:#fff;color:#3f352f;text-align:center}
+.steppop::backdrop{background:rgba(63,53,47,.55)}
+.steppop p{margin:0 0 10px;font-size:14px;text-align:left}
+.steppop img{display:block;width:100%;height:auto;border:1px solid #dcd6d0;border-radius:10px}
+.steppop button{margin-top:12px;border:1px solid #b5a89e;border-radius:20px;background:#fff;color:#3f352f;padding:7px 28px;font:inherit;font-size:14px}
