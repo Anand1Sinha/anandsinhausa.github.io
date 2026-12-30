@@ -30,47 +30,10 @@ function el(tag, props, ...kids) {
 }
 const show = (...kids) => app.replaceChildren(...kids.flat(Infinity).filter(Boolean));
 
-function login(email, message) {
-  const step2 = !!email;
-  const note = el('p', { class: 'muted', role: 'status' }, message || '');
-  const input = step2
-    ? el('input', { id: 'f', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, required: true })
-    : el('input', { id: 'f', type: 'email', autocomplete: 'email', required: true });
-  const remember = el('input', { type: 'checkbox' });
-  const button = el('button', { class: 'primary', type: 'submit' }, step2 ? 'Sign in' : 'Email me a code');
-  const form = el('form', { class: 'card login', onsubmit: async e => {
-    e.preventDefault();
-    button.disabled = true;
-    note.className = 'muted';
-    note.textContent = 'Please wait…';
-    try {
-      if (!step2) {
-        const r = await api({ action: 'requestCode', email: input.value });
-        if (r.ok) return login(input.value, r.message);
-        note.textContent = r.error;
-      } else {
-        const r = await api({ action: 'verifyCode', email, code: input.value, remember: remember.checked });
-        if (r.ok) { store.set(r.token, remember.checked); return load(); }
-        note.textContent = r.error;
-      }
-      note.className = 'error';
-    } catch (err) {
-      note.className = 'error';
-      note.textContent = 'Could not reach the server.';
-    }
-    button.disabled = false;
-  } },
-    el('h1', {}, 'Our trip'),
-    el('p', { class: 'muted' }, step2 ? 'Enter the 6-digit code.' : 'Sign in with your registered email.'),
-    el('label', { for: 'f' }, step2 ? 'Code' : 'Email'),
-    input,
-    step2 && el('label', { class: 'check' }, remember, 'Remember this device for 30 days'),
-    button,
-    note,
-    step2 && el('button', { class: 'link', type: 'button', onclick: () => login() }, 'Use a different email or resend')
-  );
-  show(form);
-  input.focus();
+// The screen itself is in core/signin.js, shared with the front page.
+function login() {
+  signInScreen({ api, show, back: () => { location.href = '../'; },
+    done: (token, remember) => { store.set(token, remember); return load(); } });
 }
 
 async function load() {
