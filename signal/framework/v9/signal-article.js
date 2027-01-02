@@ -1,10 +1,10 @@
-/* The Signal Article Framework v9.1.2 — https://anandsinhausa.com/signal/framework/ */
+/* The Signal Article Framework v9.1.3 — https://anandsinhausa.com/signal/framework/ */
 (function () {
 "use strict";
 /* ══ CORE — namespace, config, safe-call wrapper, tiny event bus ══ */
 var SG = window.Signal = window.Signal || {};
 var CFG = window.SIGNAL_ARTICLE || {};
-var VERSION = '9.1.2';
+var VERSION = '9.1.3';
 SG.version = VERSION;
 SG.config = CFG;
 var FLAGS = Object.assign({
@@ -385,12 +385,18 @@ function ensurePop() {
   pop = document.createElement('div'); pop.className = 'sg-rm'; pop.id = 'sgPop';
   pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true');
   pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
+  pop.addEventListener('touchmove', function (e) { if (!/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) e.preventDefault(); }, { passive: false });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('on')) closePop(); });
   document.body.appendChild(pop); return pop;
 }
-var popY = 0, popKeep = 0;
-function holdScroll() { clearInterval(popKeep); var n = 0; popKeep = setInterval(function () { if (Math.abs((window.pageYOffset || 0) - popY) > 2) window.scrollTo(0, popY); if (++n > 12) clearInterval(popKeep); }, 60); }
-function closePop() { if (pop) pop.classList.remove('on'); document.body.style.overflow = ''; popMode = ''; window.scrollTo(0, popY); holdScroll(); }
+var popY = 0, popKeep = 0, lastY = window.pageYOffset || 0;
+/* Remember where the reader is while no popup is open (a live value is safer than sampling at tap time). */
+window.addEventListener('scroll', function () { if (!popMode) lastY = window.pageYOffset || 0; }, { passive: true });
+function holdScroll(ms) {
+  clearInterval(popKeep); var end = Date.now() + (ms || 900);
+  popKeep = setInterval(function () { if (Math.abs((window.pageYOffset || 0) - popY) > 2) window.scrollTo(0, popY); if (Date.now() > end && !popMode) clearInterval(popKeep); if (Date.now() > end + 60000) clearInterval(popKeep); }, 50);
+}
+function closePop() { if (pop) pop.classList.remove('on'); popMode = ''; window.scrollTo(0, popY); holdScroll(900); }
 function idBlock() {
   var w = getWho();
   if (w) return '<p class="as" id="sgAs">As ' + esc(w.n) + ' (' + esc(maskEmail(w.e)) + ') &middot; <a id="sgNot">Not you?</a></p>';
@@ -404,7 +410,7 @@ function readWho(msg) {
   return { n: n, e: e };
 }
 function openPop(mode, extra) {
-  var p = ensurePop(); if (!popMode) popY = window.pageYOffset || 0; popMode = mode; stars = 0; extra = extra || {};
+  var p = ensurePop(); if (!popMode) popY = lastY; popMode = mode; stars = 0; extra = extra || {};
   var title = { rate: 'Rate this article', comment: 'Add a comment', like: 'Like this article', unlike: 'Your like', note: extra.title || 'Note' }[mode];
   var h = '<div class="box"><i class="grab"></i><div class="hd"><h3 id="sgPopT">' + esc(title) + '</h3><button class="x" type="button" id="sgX" aria-label="Close">&#10005;</button></div>';
   if (mode === 'rate') {
@@ -424,7 +430,7 @@ function openPop(mode, extra) {
     h += '<p class="say">' + esc(extra.text || '') + '</p><div class="btns"><span></span><button class="send" id="sgGo" type="button">OK</button></div>';
   }
   h += '<div class="msg" id="sgMsg" role="status" aria-live="polite"></div></div>';
-  p.setAttribute('aria-labelledby', 'sgPopT'); p.innerHTML = h; p.classList.add('on'); document.body.style.overflow = 'hidden';
+  p.setAttribute('aria-labelledby', 'sgPopT'); p.innerHTML = h; p.classList.add('on');
   $('sgX').addEventListener('click', closePop);
   var not = $('sgNot'); if (not) not.addEventListener('click', function () { clearWho(); rd.liked = false; paintCounts(); openPop(mode, extra); });
   if (mode === 'rate') {
@@ -436,7 +442,10 @@ function openPop(mode, extra) {
   else if (mode === 'like') $('sgGo').addEventListener('click', function () { var m = $('sgMsg'), w = readWho(m); if (!w) return; setWho(w); setLike(true, w, true); });
   else if (mode === 'unlike') { $('sgKeep').addEventListener('click', closePop); $('sgGo').addEventListener('click', function () { setLike(false, getWho(), true); }); }
   else $('sgGo').addEventListener('click', closePop);
-  var first = p.querySelector('textarea,input:not(.hp),.send'); if (first && first.focus) try { first.focus({ preventScroll: true }); } catch (e) {} holdScroll();
+  var first = p.querySelector('textarea,input:not(.hp),.send');
+  var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  if (first && first.focus && (!touch || mode === 'comment')) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  holdScroll(1500);
   emit('modal-open', { id: 'sgPop', mode: mode });
 }
 function popBusy(on) { var b = $('sgGo'); if (b) b.disabled = on; }

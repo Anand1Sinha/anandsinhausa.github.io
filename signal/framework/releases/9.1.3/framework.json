@@ -1,0 +1,20 @@
+{
+  "name": "The Signal Article Framework",
+  "version": "9.1.3",
+  "built": "2027-01-02T09:04:07.020Z",
+  "channel": "v9",
+  "files": {
+    "signal-article.css": {
+      "bytes": 29522,
+      "gzip": 6867,
+      "sha256": "8346b8f9bae8204e894c72b68404af5a2fb1f90fe82dff142546cb14714a9d36",
+      "sri": "sha384-I11onAohz9BbqxsMm6TaEuhOHSF2oqAMz8dzYrA6poPh49tKbrtpUy40vFKnrQxR"
+    },
+    "signal-article.js": {
+      "bytes": 37883,
+      "gzip": 11462,
+      "sha256": "2b145025d6707b3911b904f6256698855ee11c0d338aa68003d5cef25feb40d8",
+      "sri": "sha384-0MsaSpalDzwTkIil9OzOAdyvk7QD+YIVJYTvMCTXxndVj/MYzsJpIHLsLjyWgvEt"
+    }
+  }
+}
