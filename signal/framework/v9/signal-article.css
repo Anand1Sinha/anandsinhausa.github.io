@@ -1,4 +1,4 @@
-/* The Signal Article Framework v9.1.0 — https://anandsinhausa.com/signal/framework/ */
+/* The Signal Article Framework v9.1.2 — https://anandsinhausa.com/signal/framework/ */
 /* ══ RESET ══ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;width:100%}
@@ -367,7 +367,7 @@ html.sg-reading{scroll-padding-top:calc(var(--hdr,74px) + 12px)}
 .sg-reading h2{font-family:Georgia,serif;font-size:24px;line-height:1.25;color:#1B2433;margin:8px 0 14px}
 .sg-reading .rd-title{font-family:Georgia,serif;font-size:29px;line-height:1.2;font-weight:700;letter-spacing:-.2px;color:#1B2433;margin:0}
 .sg-reading .subtitle{font-size:18px;line-height:1.45;color:#444;margin:10px 0 14px}
-.sg-reading .article-meta{font-size:12.5px;line-height:1.4;color:#6b6f76;margin:0 0 0;padding-bottom:16px;border-bottom:1px solid #E4E1D8;letter-spacing:0}
+.sg-reading .article-meta{font-size:12.5px;line-height:1.4;color:#6b6f76;margin:0 0 0;padding-bottom:16px;border-bottom:1px solid #E5E5EA;letter-spacing:0}
 .sg-reading .container p{font-size:18px;line-height:1.6;margin:18px 0}
 .sg-reading .rd-hero{display:block;height:auto;width:calc(100% + 40px);margin:16px -20px 0;aspect-ratio:2.3/1;object-fit:cover;background:#14213a}
 .sg-reading .rd-cap{font:11.5px 'Helvetica Neue',Arial,sans-serif;color:#6b6f76;margin:6px 0 0}
@@ -375,19 +375,22 @@ html.sg-reading{scroll-padding-top:calc(var(--hdr,74px) + 12px)}
 .sg-reading .lead-in{font-size:17px}
 /* accordions: one open at a time, Close button inside */
 .sg-reading .accordion{margin:18px 0}
-.sg-reading details.item{border-top:1px solid #E4E1D8}
-.sg-reading details.item:last-child{border-bottom:1px solid #E4E1D8}
+.sg-reading details.item{border-top:1px solid #E5E5EA}
+.sg-reading details.item:last-child{border-bottom:1px solid #E5E5EA}
 .sg-reading details.item summary{list-style:none;cursor:pointer;font:700 17px/1.35 Georgia,serif;color:#1B2433;padding:15px 28px 15px 0;position:relative}
 .sg-reading details.item summary::-webkit-details-marker{display:none}
-.sg-reading details.item summary::after{content:'+';position:absolute;right:2px;top:12px;font:400 24px 'Helvetica Neue',Arial,sans-serif;color:#8A6D1F}
+.sg-reading details.item summary::after{content:'+';position:absolute;right:2px;top:12px;font:400 24px 'Helvetica Neue',Arial,sans-serif;color:#86868b}
 .sg-reading details.item[open] summary::after{content:'\2212'}
 .sg-reading details.item .detail-body p{font-size:17px;line-height:1.6;margin:0 0 14px}
-.sg-reading .close-btn{display:block;font:700 12px 'Helvetica Neue',Arial,sans-serif;background:#f3efe2;border:1px solid #E0D9BD;border-radius:99px;padding:8px 14px;color:#5a4a10;margin:14px 0 16px;cursor:pointer}
-/* "Continue reading" box */
-.sg-reading .next-tab-nav{margin:30px 0 0;padding:16px;text-align:left;background:#FFF8DF;border:1px solid #E7D79A;border-radius:10px}
-.sg-reading .next-tab-teaser{font-size:15px;line-height:1.5;color:#5a4a10;margin:0 0 8px}
-.sg-reading .next-tab-prompt{font:italic 15px/1.5 Georgia,serif;color:#5a4a10;margin:0 0 12px}
-.sg-reading .next-tab-btn{max-width:none;width:100%;margin:0;padding:14px;border-radius:8px;background:#1a1a1a;color:#D4AF37;font-size:14px}
+.sg-reading .close-btn{display:block;font:700 12px 'Helvetica Neue',Arial,sans-serif;background:#F5F5F7;border:0;border-radius:99px;padding:8px 16px;color:#3a3a3c;margin:14px 0 16px;cursor:pointer}
+/* "Continue reading" card: quiet grey, no gold fill */
+.sg-reading .next-tab-nav{margin:32px 0 0;padding:20px 18px;text-align:left;background:#F5F5F7;border:0;border-radius:16px}
+.sg-reading .container .next-tab-nav p{margin:0}
+.sg-reading .container .next-tab-nav .next-tab-teaser{font:italic 16px/1.55 Georgia,serif;color:#3a3a3c;margin:0 0 14px}
+.sg-reading .container .next-tab-nav .next-tab-prompt{font:14px/1.45 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-style:normal;color:#6e6e73;margin:0 0 12px}
+.sg-reading .container .next-tab-nav .next-tab-prompt strong{font-weight:600;color:#1d1d1f}
+.sg-reading .next-tab-btn{max-width:none;width:100%;margin:0;padding:14px;border-radius:12px;background:#1d1d1f;color:#fff;font:600 15px -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
+.sg-reading .next-tab-btn:active{opacity:.8}
 /* the pill replaces the old bottom bar and the in-page engagement box */
 .sg-reading .eng-bar,.sg-reading .engagement-box{display:none!important}
 .sg-reading #shareToast{bottom:76px}
@@ -399,14 +402,8 @@ html.sg-reading{scroll-padding-top:calc(var(--hdr,74px) + 12px)}
 .sg-pill svg{width:18px;height:18px;fill:none;stroke:#333;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sg-pill button.liked svg{fill:#c0392b;stroke:#c0392b}
 .sg-pill button.rated svg{fill:#D4AF37;stroke:#B8941F}
-.sg-pill .sep{width:1px;height:18px;background:#E4E1D8;margin:0 2px}
 html.sg-reading:not(.sg-js) .sg-pill{display:none}
 /* more sheet */
-.sg-sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:none;align-items:flex-end}
-.sg-sheet.on{display:flex}
-.sg-sheet>div{background:#fff;width:100%;max-width:480px;margin:0 auto;border-radius:16px 16px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));font:15px/1.4 'Helvetica Neue',Arial,sans-serif}
-.sg-sheet a,.sg-sheet button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:13px 0;font:15px 'Helvetica Neue',Arial,sans-serif;color:#222;text-decoration:none;cursor:pointer}
-.sg-sheet button.sg-sub{color:#8A6D1F;font-weight:700;border-bottom:0}
 /* small popups: Rate, Comment, Like, messages */
 .sg-rm{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:none;align-items:flex-end;justify-content:center}
 .sg-rm.on{display:flex}

@@ -1,10 +1,10 @@
-/* The Signal Article Framework v9.1.0 — https://anandsinhausa.com/signal/framework/ */
+/* The Signal Article Framework v9.1.2 — https://anandsinhausa.com/signal/framework/ */
 (function () {
 "use strict";
 /* ══ CORE — namespace, config, safe-call wrapper, tiny event bus ══ */
 var SG = window.Signal = window.Signal || {};
 var CFG = window.SIGNAL_ARTICLE || {};
-var VERSION = '9.1.0';
+var VERSION = '9.1.2';
 SG.version = VERSION;
 SG.config = CFG;
 var FLAGS = Object.assign({
@@ -335,7 +335,7 @@ var ICON = {
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>',
   chat: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   send: '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
-  more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>'
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>'
 };
 var rd = { likes: 0, comments: 0, likesOn: false, commentsOn: false, liked: false, editMin: 60 };
 
@@ -346,21 +346,14 @@ function buildPill() {
     '<button type="button" id="sgLike" aria-label="Like" hidden>' + ICON.heart + '<span id="sgLikeN">0</span></button>' +
     '<button type="button" id="sgCom" aria-label="Comment" hidden>' + ICON.chat + '<span id="sgComN">0</span></button>' +
     '<button type="button" id="sgRate" aria-label="Rate this article">' + STAR + '<span>Rate</span></button>' +
-    '<button type="button" id="sgShare" aria-label="Share">' + ICON.send + '</button>' +
-    '<span class="sep"></span>' +
-    '<button type="button" id="sgMore" aria-label="More options">' + ICON.more + '</button>';
+    '<button type="button" id="sgSubscribe" aria-label="Subscribe to The Signal">' + ICON.mail + '</button>' +
+    '<button type="button" id="sgShare" aria-label="Share">' + ICON.send + '</button>';
   document.body.appendChild(p);
-  var s = document.createElement('div'); s.className = 'sg-sheet'; s.id = 'sgSheet';
-  s.innerHTML = '<div><a id="sgWa" href="#" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="sg-sub" id="sgSub">Subscribe to The Signal</button></div>';
-  document.body.appendChild(s);
   $('sgLike').addEventListener('click', onLike);
   $('sgCom').addEventListener('click', function () { openPop('comment'); });
   $('sgRate').addEventListener('click', function () { openPop('rate'); });
+  $('sgSubscribe').addEventListener('click', function () { openModal('subscribeModal'); });
   $('sgShare').addEventListener('click', handleShare);
-  $('sgMore').addEventListener('click', function () { var a = $('sgWa'); if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(articleName() + ' ' + ARTICLE_URL); s.classList.add('on'); });
-  s.addEventListener('click', function (e) { if (e.target === s) s.classList.remove('on'); });
-  $('sgWa').addEventListener('click', function () { s.classList.remove('on'); });
-  $('sgSub').addEventListener('click', function () { s.classList.remove('on'); openModal('subscribeModal'); });
 }
 function paintCounts() {
   var l = $('sgLike'), c = $('sgCom');
@@ -395,12 +388,14 @@ function ensurePop() {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('on')) closePop(); });
   document.body.appendChild(pop); return pop;
 }
-function closePop() { if (pop) pop.classList.remove('on'); document.body.style.overflow = ''; popMode = ''; }
+var popY = 0, popKeep = 0;
+function holdScroll() { clearInterval(popKeep); var n = 0; popKeep = setInterval(function () { if (Math.abs((window.pageYOffset || 0) - popY) > 2) window.scrollTo(0, popY); if (++n > 12) clearInterval(popKeep); }, 60); }
+function closePop() { if (pop) pop.classList.remove('on'); document.body.style.overflow = ''; popMode = ''; window.scrollTo(0, popY); holdScroll(); }
 function idBlock() {
   var w = getWho();
   if (w) return '<p class="as" id="sgAs">As ' + esc(w.n) + ' (' + esc(maskEmail(w.e)) + ') &middot; <a id="sgNot">Not you?</a></p>';
   return '<div id="sgId"><div class="row"><input id="sgNm" placeholder="Name" aria-label="Name" autocomplete="name"><input id="sgEm" type="email" placeholder="Email" aria-label="Email" autocomplete="email"></div>' +
-    '<p class="why">Name and email needed. Never shown to other readers.</p></div>';
+    '<p class="why">Why we ask: one reader, one voice. Your email keeps ratings and comments genuine and stops fake ones. It is never shown to anyone.</p></div>';
 }
 function readWho(msg) {
   var w = getWho(); if (w) return w;
@@ -409,7 +404,7 @@ function readWho(msg) {
   return { n: n, e: e };
 }
 function openPop(mode, extra) {
-  var p = ensurePop(); popMode = mode; stars = 0; extra = extra || {};
+  var p = ensurePop(); if (!popMode) popY = window.pageYOffset || 0; popMode = mode; stars = 0; extra = extra || {};
   var title = { rate: 'Rate this article', comment: 'Add a comment', like: 'Like this article', unlike: 'Your like', note: extra.title || 'Note' }[mode];
   var h = '<div class="box"><i class="grab"></i><div class="hd"><h3 id="sgPopT">' + esc(title) + '</h3><button class="x" type="button" id="sgX" aria-label="Close">&#10005;</button></div>';
   if (mode === 'rate') {
@@ -441,7 +436,7 @@ function openPop(mode, extra) {
   else if (mode === 'like') $('sgGo').addEventListener('click', function () { var m = $('sgMsg'), w = readWho(m); if (!w) return; setWho(w); setLike(true, w, true); });
   else if (mode === 'unlike') { $('sgKeep').addEventListener('click', closePop); $('sgGo').addEventListener('click', function () { setLike(false, getWho(), true); }); }
   else $('sgGo').addEventListener('click', closePop);
-  var first = p.querySelector('textarea,input:not(.hp),.send'); if (first && first.focus) try { first.focus(); } catch (e) {}
+  var first = p.querySelector('textarea,input:not(.hp),.send'); if (first && first.focus) try { first.focus({ preventScroll: true }); } catch (e) {} holdScroll();
   emit('modal-open', { id: 'sgPop', mode: mode });
 }
 function popBusy(on) { var b = $('sgGo'); if (b) b.disabled = on; }
